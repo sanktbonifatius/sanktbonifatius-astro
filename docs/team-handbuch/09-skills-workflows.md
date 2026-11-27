@@ -130,5 +130,5 @@ Das ist **nicht** Teil des Team-Handbuchs, sondern Claudes persönliches Gedäch
 
 ## Wo das Handbuch liegt
 
-- **Einzige gepflegte Kopie:** `docs/team-handbuch/` im Astro-Projekt (`Senior Web Developer/`), GitHub-Repo `DrWernerO/sanktbonifatius-astro`. Wird auch von Lovis gelesen/aktualisiert.
+- **Einzige gepflegte Kopie:** `docs/team-handbuch/` im Astro-Projekt (`Senior Web Developer/`), GitHub-Repo `sanktbonifatius/sanktbonifatius-astro`. Wird auch von Lovis gelesen/aktualisiert.
 - Änderungen als eigene `Doku:`-Commits, nie mit Astro-Code-Commits mischen.

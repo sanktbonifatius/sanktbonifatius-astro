@@ -41,7 +41,7 @@ WordPress liefert nur noch die Inhalte). Dieses Frontend läuft seit dem **28.06
 ## Arbeitsumgebung
 
 - **Lokaler Arbeitsordner:** `/Users/wernerotto/Claude/Code/`
-- **Astro-Projekt (Git-Repo):** `/Users/wernerotto/Claude/Code/Senior Web Developer/` — GitHub `DrWernerO/sanktbonifatius-astro`. Dieses Handbuch liegt darin unter `docs/team-handbuch/` — die **einzige** gepflegte Kopie (wird auch von Lovis gelesen/aktualisiert).
+- **Astro-Projekt (Git-Repo):** `/Users/wernerotto/Claude/Code/Senior Web Developer/` — GitHub `sanktbonifatius/sanktbonifatius-astro` (bis 27.11.2026 `DrWernerO/…`, alte Adresse leitet weiter). Dieses Handbuch liegt darin unter `docs/team-handbuch/` — die **einzige** gepflegte Kopie (wird auch von Lovis gelesen/aktualisiert).
 - **Formulare/PDFs:** `/Users/wernerotto/Documents/BONI/Formulare und Papiere/`
 - **Claude-Memory-Ordner:** `~/.claude/projects/-Users-wernerotto-Claude-Code/memory/`
 - **Claude-Modelle:** Opus/Sonnet 5.x

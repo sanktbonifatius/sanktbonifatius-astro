@@ -66,7 +66,7 @@ export default defineConfig({
 | Astro-Frontend (Entwicklung) | **lokal** (`npm run dev`, Port 4321) | für die laufende Arbeit |
 
 ### Erledigt
-- [x] GitHub-Repo angelegt (`DrWernerO/sanktbonifatius-astro`)
+- [x] GitHub-Repo angelegt (`DrWernerO/sanktbonifatius-astro`, seit 27.11.2026 umgezogen nach `sanktbonifatius/sanktbonifatius-astro`)
 - [x] Netlify-Projekt mit Repo verbunden — baut autom. bei jedem Push auf `main`
 - [x] Adapter auf `@astrojs/netlify` umgestellt (Abschnitt 13b)
 - [x] `/wp-proxy`-Rewrite für den Live-Betrieb in [`public/_redirects`](../public/_redirects) ergänzt
