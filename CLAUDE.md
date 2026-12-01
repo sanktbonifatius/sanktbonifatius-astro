@@ -16,6 +16,10 @@
 > Event-Kategorien ([`05-veranstaltungskalender.md`](docs/team-handbuch/05-veranstaltungskalender.md))
 > und der WordPress-Zugang ([`02-zugang-wordpress.md`](docs/team-handbuch/02-zugang-wordpress.md)).
 > Beim Bau einer neuen Seite dort die **Page-ID** und passende **Event-Kategorie** nachschlagen.
+>
+> **Will jemand Termine, Beiträge oder News ins WordPress hochladen?** Zuerst
+> [`11-wordpress-upload-wissen.md`](docs/team-handbuch/11-wordpress-upload-wissen.md) lesen —
+> Zugang (REST-Benutzer `Werner`, Domain `cms.`), Ablauf je Inhaltstyp, Rebuild-Regeln, Fallstricke.
 
 ## Die wichtigsten Regeln in Kürze
 

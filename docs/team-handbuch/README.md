@@ -41,6 +41,7 @@ Es beschreibt:
 | 6 | [07-seiten-inventar.md](07-seiten-inventar.md) | **alle** – WordPress-Post-IDs und Status aller Seiten (Content-Quelle für Astro) |
 | 7 | [09-skills-workflows.md](09-skills-workflows.md) | **Claude-Nutzer:innen** – `/ui-ux-pro-max`, Prompts, Vorgehen |
 | 8 | [10-churchdesk-verwaltung.md](10-churchdesk-verwaltung.md) | **technisch Aktive** – ChurchDesk-Admin: Termine, Anfrage-Seiten, Formulare, Kontaktfelder |
+| 9 | [11-wordpress-upload-wissen.md](11-wordpress-upload-wissen.md) | **Claude + Redaktion** – Termine, Beiträge, News ins WordPress hochladen: Zugang, Felder, Rebuild, Fallstricke |
 
 > Für alles Astro-Technische (Komponenten, Build, Hosting, Deployment) gilt
 > [`../ASTRO-HANDBUCH.md`](../ASTRO-HANDBUCH.md) und [`../ASTRO-QUICKREF.md`](../ASTRO-QUICKREF.md)
