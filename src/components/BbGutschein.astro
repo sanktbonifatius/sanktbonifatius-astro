@@ -3,7 +3,9 @@
 // Die drei Gutscheine gibt es NUR hier digital (im gedruckten Heft „Hallo Baby!" bewusst gestrichen).
 // Festgelegt von Frank am 25.11.2026: Buch (ein bestimmtes Kinderbuch als Geschenk, Titel noch offen —
 // NICHT „aussuchen“ schreiben; abholbar in allen drei Büchereien), Brezel + Getränk für jedes
-// Familienmitglied beim BonFriday, Kaffee im Kirchcafé nach dem Familiengottesdienst.
+// Familienmitglied beim BonFriday. Seit 01.12.2026 (Frank): Kaffee + kleines Geschenk im Kirchcafé
+// St. Bonifatius nach den Sonntagsgottesdiensten (Kaffee allein kostet dort ohnehin nichts; Kirchcafé
+// gibt es an allen Kirchorten, die Gutscheinaktion aber nur in St. Bonifatius).
 // ⚠️ Seit 27.11.2026 (Frank): KEINE Gültigkeit, kein „einmal pro Familie“, kein Kleingedrucktes — die
 // Gutscheine sind eine einladende Geste, kein Wertgutschein. Schritt 2 erst dann auf „in der Wallet
 // speichern“ umstellen, wenn die Wallet-Buttons wirklich funktionieren.
@@ -37,16 +39,16 @@ const gutscheine = [
   {
     key: 'kaffee',
     farbe: '#4A2C5E',
-    titel: 'Ein Kaffee',
-    text: 'Nach dem Familiengottesdienst geht der Kaffee auf uns.',
-    wo: ['Im Kirchcafé nach dem Familiengottesdienst'],
-    link: { href: '/bonfamily/familiengottesdienste/', label: 'Zu den Familiengottesdiensten' },
+    titel: 'Kaffee und ein kleines Geschenk',
+    text: 'Nach dem Sonntagsgottesdienst laden wir Sie im Kirchcafé auf einen Kaffee ein, und für Ihr Kind liegt ein kleines Geschenk bereit.',
+    wo: ['Im Kirchcafé St. Bonifatius, Holbeinstraße\u00a070, nach den Sonntagsgottesdiensten'],
+    link: { href: '/gottesdienst-glaube/gottesdienstordnung/', label: 'Zu den Gottesdienstzeiten' },
     icon: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
   },
 ];
 
 const schritte = [
-  { n: '1', t: 'Aussuchen', d: 'Drei kleine Willkommensgeschenke warten auf Sie: ein Buch für Ihr Kind, eine Brezel und ein Getränk für die ganze Familie beim BonFriday und ein Kaffee im Kirchcafé. Fangen Sie an, womit Sie möchten.' },
+  { n: '1', t: 'Aussuchen', d: 'Drei kleine Willkommensgeschenke warten auf Sie: ein Buch für Ihr Kind, eine Brezel und ein Getränk für die ganze Familie beim BonFriday und ein Kaffee mit einem kleinen Geschenk im Kirchcafé. Fangen Sie an, womit Sie möchten.' },
   { n: '2', t: 'Vorzeigen', d: 'Zeigen Sie diese Seite vor Ort auf Ihrem Handy oder sagen Sie kurz, dass Sie über „Hallo Baby!“ kommen. Ein Ausdruck ist nicht nötig.' },
   { n: '3', t: 'Genießen', d: 'Stöbern Sie in Ruhe, lassen Sie es sich schmecken und lernen Sie andere Familien kennen. Lassen Sie sich Zeit – wir freuen uns auf Sie!' },
 ];
