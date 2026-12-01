@@ -3,10 +3,27 @@
   "classId": "[ISSUER_ID].hallobaby",
   "state": "ACTIVE",
   "hexBackgroundColor": "#B71C2C",
+  "logo": {
+    "sourceUri": {
+      "uri": "[URL ZUM RUND-LOGO, öffentlich erreichbar, z.B. https://sanktbonifatius.de/wallet/ring.png]"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "de",
+        "value": "Pfarrei St. Bonifatius"
+      }
+    }
+  },
   "cardTitle": {
     "defaultValue": {
       "language": "de",
-      "value": "Hallo Baby!"
+      "value": "Pfarrei St. Bonifatius"
+    }
+  },
+  "subheader": {
+    "defaultValue": {
+      "language": "de",
+      "value": "Hallo Baby! · Gutschein"
     }
   },
   "header": {
@@ -15,40 +32,48 @@
       "value": "Brezel & Getränk"
     }
   },
-  "subheader": {
-    "defaultValue": {
-      "language": "de",
-      "value": "BonFriday-Gutschein"
-    }
-  },
   "textModulesData": [
     {
-      "id": "fuer",
+      "id": "vorne1",
       "header": "Für",
-      "body": "Für jedes Familienmitglied"
+      "body": "Jedes Familienmitglied"
     },
     {
-      "id": "wo",
-      "header": "Wann & wo",
-      "body": "Pfarrgarten St. Bonifatius, Holbeinstraße 70 · Termine auf sanktbonifatius.de"
+      "id": "vorne2",
+      "header": "Wo",
+      "body": "Pfarrgarten St. Bonifatius"
     },
     {
       "id": "info",
       "header": "So geht's",
-      "body": "Eine Brezel und ein Getränk für jedes Familienmitglied beim BonFriday. Kommen Sie vorbei und lernen Sie andere Familien kennen."
+      "body": "Eine Brezel und ein Getränk für jedes Familienmitglied. Zeigen Sie diesen Gutschein einfach beim BonFriday vor."
+    },
+    {
+      "id": "was",
+      "header": "Was ist der BonFriday?",
+      "body": "Ein entspannter Treffpunkt für Familien. Kommen Sie vorbei und lernen Sie andere Familien kennen."
+    },
+    {
+      "id": "ort",
+      "header": "Wo",
+      "body": "Pfarrgarten St. Bonifatius\nHolbeinstraße 70, Sachsenhausen"
+    },
+    {
+      "id": "kontakt",
+      "header": "Fragen?",
+      "body": "Zentrales Pfarrbüro St. Bonifatius, Holbeinstraße 70, 60596 Frankfurt am Main\n069 695 97 58 50\ninfo@sanktbonifatius.de"
     }
   ],
   "linksModuleData": {
     "uris": [
       {
+        "uri": "https://sanktbonifatius.de/terminkalender/",
+        "description": "Nächste Termine"
+      },
+      {
         "uri": "https://sanktbonifatius.de/bonfamily/",
-        "description": "Mehr erfahren"
+        "description": "Mehr für Familien"
       }
     ]
-  },
-  "logo": {
-    "sourceUri": {
-      "uri": "[URL ZUM BONIFATIUS-LOGO, öffentlich erreichbar]"
-    }
   }
 }

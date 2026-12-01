@@ -1,0 +1,33 @@
+{
+  "id": "[ISSUER_ID].hallobaby",
+  "issuerName": "Pfarrei St. Bonifatius Frankfurt",
+  "reviewStatus": "UNDER_REVIEW",
+  "classTemplateInfo": {
+    "cardTemplateOverride": {
+      "cardRowTemplateInfos": [
+        {
+          "twoItems": {
+            "startItem": {
+              "firstValue": {
+                "fields": [
+                  {
+                    "fieldPath": "object.textModulesData['vorne1']"
+                  }
+                ]
+              }
+            },
+            "endItem": {
+              "firstValue": {
+                "fields": [
+                  {
+                    "fieldPath": "object.textModulesData['vorne2']"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

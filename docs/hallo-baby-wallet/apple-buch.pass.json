@@ -2,14 +2,21 @@
   "formatVersion": 1,
   "passTypeIdentifier": "[PLATZHALTER: Pass Type ID, z.B. pass.de.sanktbonifatius.hallobaby]",
   "teamIdentifier": "[PLATZHALTER: Apple Team ID]",
-  "serialNumber": "hallobaby-buch-2027",
+  "serialNumber": "hallobaby-buch",
   "organizationName": "Pfarrei St. Bonifatius Frankfurt",
   "description": "Hallo Baby! – Bücherei-Gutschein",
-  "logoText": "Hallo Baby!",
   "backgroundColor": "rgb(14,110,140)",
   "foregroundColor": "rgb(255,255,255)",
   "labelColor": "rgb(255,211,211)",
   "coupon": {
+    "headerFields": [
+      {
+        "key": "aktion",
+        "label": "Willkommen",
+        "value": "Hallo Baby!",
+        "textAlignment": "PKTextAlignmentRight"
+      }
+    ],
     "primaryFields": [
       {
         "key": "angebot",
@@ -19,38 +26,48 @@
     ],
     "secondaryFields": [
       {
-        "key": "fuer",
-        "label": "Für",
-        "value": "In einer unserer Büchereien"
+        "key": "wo",
+        "label": "Wo",
+        "value": "In unseren drei Büchereien"
       }
     ],
     "auxiliaryFields": [
       {
-        "key": "wo",
-        "label": "Wann & wo",
-        "value": "St. Bonifatius So 10:45–12:30 · St. Wendel Mi 15:30–18:00, So 10:30–12:30 · Herz Jesu So 10:30–11:30"
+        "key": "zeiten",
+        "label": "Öffnungszeiten",
+        "value": "Auf der Rückseite – einfach auf ⓘ tippen"
       }
     ],
     "backFields": [
       {
         "key": "info",
         "label": "So geht's",
-        "value": "Suchen Sie sich in einer unserer Büchereien ein Buch für Ihr Kind aus. Es gehört Ihnen. Zeigen Sie diesen Gutschein einfach vor Ort vor."
+        "value": "In unseren Büchereien liegt ein Buch für Ihr Kind bereit. Es ist unser Geschenk an Sie. Zeigen Sie diesen Gutschein einfach vor Ort vor."
       },
       {
-        "key": "regel",
-        "label": "So einfach geht's",
-        "value": "Einfach auf dem Handy vorzeigen – wir freuen uns auf Sie!"
+        "key": "bonifatius",
+        "label": "Bücherei St. Bonifatius",
+        "value": "Holbeinstraße 70, Sachsenhausen\nSonntag 10:45–12:30"
       },
       {
-        "key": "mehr",
-        "label": "Mehr erfahren",
+        "key": "wendel",
+        "label": "Bücherei St. Wendel",
+        "value": "Altes Schützenhüttengäßchen 4\nMittwoch 15:30–18:00\nSonntag 10:30–12:30\nauch in den Ferien"
+      },
+      {
+        "key": "herzjesu",
+        "label": "Bücherei Herz Jesu",
+        "value": "Mathildenstraße 30, Oberrad\nSonntag 10:30–11:30"
+      },
+      {
+        "key": "link0",
+        "label": "Unsere Büchereien",
         "value": "https://sanktbonifatius.de/kultur-begegnung/buechereien/"
       },
       {
         "key": "kontakt",
         "label": "Fragen?",
-        "value": "Frank Hoffmann, 069 695 97 58 53, f.hoffmann@sanktbonifatius.de"
+        "value": "Zentrales Pfarrbüro St. Bonifatius, Holbeinstraße 70, 60596 Frankfurt am Main · 069 695 97 58 50 · info@sanktbonifatius.de"
       }
     ]
   }

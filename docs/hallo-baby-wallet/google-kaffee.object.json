@@ -3,52 +3,78 @@
   "classId": "[ISSUER_ID].hallobaby",
   "state": "ACTIVE",
   "hexBackgroundColor": "#4A2C5E",
+  "logo": {
+    "sourceUri": {
+      "uri": "[URL ZUM RUND-LOGO, öffentlich erreichbar, z.B. https://sanktbonifatius.de/wallet/ring.png]"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "de",
+        "value": "Pfarrei St. Bonifatius"
+      }
+    }
+  },
   "cardTitle": {
     "defaultValue": {
       "language": "de",
-      "value": "Hallo Baby!"
-    }
-  },
-  "header": {
-    "defaultValue": {
-      "language": "de",
-      "value": "Ein Kaffee"
+      "value": "Pfarrei St. Bonifatius"
     }
   },
   "subheader": {
     "defaultValue": {
       "language": "de",
-      "value": "Kirchcafé-Gutschein"
+      "value": "Hallo Baby! · Gutschein"
+    }
+  },
+  "header": {
+    "defaultValue": {
+      "language": "de",
+      "value": "Kaffee & ein kleines Geschenk"
     }
   },
   "textModulesData": [
     {
-      "id": "fuer",
-      "header": "Für",
-      "body": "Im Kirchcafé"
+      "id": "vorne1",
+      "header": "Wo",
+      "body": "Kirchcafé St. Bonifatius"
     },
     {
-      "id": "wo",
-      "header": "Wann & wo",
-      "body": "Nach dem Familiengottesdienst · Termine auf sanktbonifatius.de"
+      "id": "vorne2",
+      "header": "Wann",
+      "body": "Nach den Sonntagsgottesdiensten"
     },
     {
       "id": "info",
       "header": "So geht's",
-      "body": "Nach dem Familiengottesdienst geht der Kaffee auf uns. Zeigen Sie diesen Gutschein einfach im Kirchcafé vor."
+      "body": "Nach dem Sonntagsgottesdienst laden wir Sie im Kirchcafé auf einen Kaffee ein, und für Ihr Kind liegt ein kleines Geschenk bereit. Zeigen Sie diesen Gutschein einfach im Kirchcafé vor."
+    },
+    {
+      "id": "was",
+      "header": "Was ist das Kirchcafé?",
+      "body": "Nach dem Gottesdienst bei einer Tasse Kaffee zusammensitzen, ins Gespräch kommen und neue Leute kennenlernen."
+    },
+    {
+      "id": "ort",
+      "header": "Wo",
+      "body": "Kirchcafé St. Bonifatius\nHolbeinstraße 70, Sachsenhausen"
+    },
+    {
+      "id": "zeit",
+      "header": "Wann",
+      "body": "Nach den Sonntagsgottesdiensten"
+    },
+    {
+      "id": "kontakt",
+      "header": "Fragen?",
+      "body": "Zentrales Pfarrbüro St. Bonifatius, Holbeinstraße 70, 60596 Frankfurt am Main\n069 695 97 58 50\ninfo@sanktbonifatius.de"
     }
   ],
   "linksModuleData": {
     "uris": [
       {
-        "uri": "https://sanktbonifatius.de/bonfamily/familiengottesdienste/",
-        "description": "Mehr erfahren"
+        "uri": "https://sanktbonifatius.de/gottesdienst-glaube/gottesdienstordnung/",
+        "description": "Gottesdienstzeiten"
       }
     ]
-  },
-  "logo": {
-    "sourceUri": {
-      "uri": "[URL ZUM BONIFATIUS-LOGO, öffentlich erreichbar]"
-    }
   }
 }

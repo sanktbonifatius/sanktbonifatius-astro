@@ -31,7 +31,7 @@ Leitgedanken für die Website:
 - **Die drei Gutscheine** (festgelegt von Frank, 25.11.2026):
   1. **Ein Buch** für das Kind in einer unserer Büchereien
   2. **Eine Brezel und ein Getränk für jedes Familienmitglied** beim BonFriday
-  3. **Ein Kaffee** im Kirchcafé
+  3. **Kaffee und ein kleines Geschenk** im Kirchcafé St. Bonifatius nach den Sonntagsgottesdiensten (geändert von Frank, 01.12.2026: Kaffee allein kostet dort ohnehin nichts bzw. ist auf Spendenbasis; Kirchcafé gibt es an allen Kirchorten, die Gutscheinaktion aber nur in St. Bonifatius; welches Geschenk, wird noch festgelegt)
   Die Gutschein-Kreise auf den einzelnen Heftseiten wurden bewusst gestrichen – die Gutscheine gibt es **nur digital** über die Website.
 - **Einlösen:** Als Ticket in Apple Wallet bzw. Google Wallet speichern (siehe Abschnitt 2a) oder einfach die Seite auf dem Handy vorzeigen. Kein Ausdruck nötig.
 - **Tonalität:** warm, alltagsnah, nicht kirchlich-förmlich, Sie-Form. Gendern mit Sternchen (z. B. „Messdiener*innen“).
@@ -39,15 +39,15 @@ Leitgedanken für die Website:
 
 ### Texte für die drei Gutschein-Schritte (Entwurf, auf der Website noch Platzhalter)
 
-1. **Gutschein aussuchen** – In Ihrem Gutscheinheft warten drei kleine Willkommensgeschenke: ein Buch für Ihr Kind in einer unserer Büchereien, eine Brezel und ein Getränk für die ganze Familie beim BonFriday und ein Kaffee im Kirchcafé. Suchen Sie sich aus, womit Sie anfangen möchten.
+1. **Gutschein aussuchen** – In Ihrem Gutscheinheft warten drei kleine Willkommensgeschenke: ein Buch für Ihr Kind in einer unserer Büchereien, eine Brezel und ein Getränk für die ganze Familie beim BonFriday und ein Kaffee mit einem kleinen Geschenk im Kirchcafé. Suchen Sie sich aus, womit Sie anfangen möchten.
 2. **Speichern und einlösen** – Speichern Sie die Gutscheine mit einem Tipp in Ihrer Wallet auf dem Handy oder zeigen Sie einfach diese Seite vor Ort vor. Mehr braucht es nicht, auch keinen Ausdruck.
 3. **Genießen** – Stöbern Sie in Ruhe, lassen Sie es sich schmecken und lernen Sie andere Familien kennen. Lassen Sie sich Zeit – wir freuen uns auf Sie!
 
 ### Texte für die drei Gutschein-Karten (Entwurf)
 
-- **Ein Buch für Ihr Kind** – Suchen Sie sich in einer unserer Büchereien ein Buch für Ihr Kind aus. Es gehört Ihnen. Wo und wann: St. Bonifatius (Holbeinstraße 70): So 10:45–12:30 · St. Wendel (Altes Schützenhüttengäßchen 4): Mi 15:30–18:00 und So 10:30–12:30, auch in den Ferien · Herz Jesu (Mathildenstraße 30, Oberrad): So 10:30–11:30. Mehr: /kultur-begegnung/buechereien/
+- **Ein Buch für Ihr Kind** – In unseren Büchereien liegt ein Buch für Ihr Kind bereit. Es ist unser Geschenk an Sie (die Familien suchen sich **kein** Buch aus). Wo und wann: St. Bonifatius (Holbeinstraße 70): So 10:45–12:30 · St. Wendel (Altes Schützenhüttengäßchen 4): Mi 15:30–18:00 und So 10:30–12:30, auch in den Ferien · Herz Jesu (Mathildenstraße 30, Oberrad): So 10:30–11:30. Mehr: /kultur-begegnung/buechereien/
 - **Brezel und Getränk beim BonFriday** – Eine Brezel und ein Getränk für jedes Familienmitglied. Kommen Sie vorbei und lernen Sie andere Familien kennen. Wo: im Pfarrgarten von St. Bonifatius (Holbeinstraße 70). Die nächsten Termine finden Sie im Terminkalender auf sanktbonifatius.de.
-- **Ein Kaffee im Kirchcafé** – Nach dem Familiengottesdienst geht der Kaffee auf uns. Die nächsten Familiengottesdienste finden Sie im Terminkalender auf sanktbonifatius.de. Mehr: /bonfamily/familiengottesdienste/
+- **Kaffee und ein kleines Geschenk** – Nach dem Sonntagsgottesdienst laden wir Sie im Kirchcafé auf einen Kaffee ein, und für Ihr Kind liegt ein kleines Geschenk bereit. Wo: Kirchcafé St. Bonifatius (Holbeinstraße 70), nach den Sonntagsgottesdiensten. Mehr: /gottesdienst-glaube/gottesdienstordnung/
 
 ## 2a. Gutscheine als Wallet-Ticket (Apple Wallet und Google Wallet)
 
@@ -63,6 +63,8 @@ Leitgedanken für die Website:
 - **Apple:** Jeder Pass muss mit einem Pass-Type-ID-Zertifikat signiert werden. Das Zertifikat gibt es nur mit einer Mitgliedschaft im Apple Developer Program (regulär 99 $/Jahr). Gemeinnützige Organisationen können sich von der Gebühr befreien lassen. Dafür wird u. a. eine D-U-N-S-Nummer gebraucht. Der Pass selbst ist eine signierte `.pkpass`-Datei (pass.json + Bilder + Signatur). Da alle Familien den gleichen Pass bekommen, kann er einmalig erzeugt und als statische Datei unter `public/` abgelegt werden (MIME-Typ `application/vnd.apple.pkpass`). Alternativ wird er über eine API-Route erzeugt, z. B. mit der npm-Bibliothek `passkit-generator`.
 - **Google:** kostenloses Issuer-Konto in der Google Pay & Wallet Console plus ein Google-Cloud-Servicekonto. Der „Zu Google Wallet hinzufügen“-Link besteht aus `https://pay.google.com/gp/v/save/` und einem signierten JWT. Das JWT wird serverseitig signiert, also über eine API-Route analog zu `src/pages/api/baby-rueckmeldung.ts`. Der Schlüssel des Servicekontos gehört in eine Umgebungsvariable und **niemals ins Repository**.
 - **Alternative ohne eigene Technik:** ein Wallet-Pass-Dienstleister, möglichst mit Sitz in der EU und DSGVO-konform. Dort gestaltet man die Pässe im Browser und bindet nur noch Links ein. Ob dabei ein eigenes Apple-Zertifikat nötig ist, unterscheidet sich je nach Anbieter. Kosten und Datenschutz vorher prüfen.
+- **Stand 01.12.2026 (Frank):** Es gibt **kein** Apple-Developer-Konto, und 99 € pro Jahr sind für drei Gutscheine als nette Geste nicht verhältnismäßig. Google Wallet ist kostenlos. Für Apple bliebe nur die Gebührenbefreiung für gemeinnützige Organisationen (D-U-N-S-Nummer nötig, kostenlos) – noch nicht entschieden.
+- **Gestaltung abgestimmt (01.12.2026):** Inhalte, Feldaufteilung, Rückseiten/Details und Logos stehen in den Vorlagen unter `docs/hallo-baby-wallet/`, die Ansicht aller Pässe in `docs/hallo-baby-wallet/entwurf.html`. Apple: Website-Logo mit Schriftzug oben links, „Hallo Baby!“ rechts als Kopffeld; Buch-Öffnungszeiten nur auf der Rückseite. Google: nur der runde Ring als Logo, „Hallo Baby! · Gutschein“ über dem Titel, zwei Felder nebeneinander. Kontakt auf allen Pässen: Zentrales Pfarrbüro (nicht Franks Durchwahl).
 - **Reihenfolge für Claude Code:** Zuerst Gestaltung und Inhalt der drei Pässe als Mock-up auf der Seite bauen, dazu die Buttons als Platzhalter. Danach prüfen, ob die Pfarrei bzw. das Bistum schon einen Apple-Developer-Account hat. Erst dann die echte Signierung einbauen. Zugangsdaten, Zertifikate und Schlüssel gibt Frank selbst ein, sie gehören nicht in den Code.
 
 ## 3. Angebote und Zielseiten (alle URLs am 23.11.2026 geprüft)
@@ -117,7 +119,8 @@ Die Bilder sind teils sehr groß (bis 15 MB) – für die Website bitte verklein
 - [x] **Keine Gültigkeit, keine Formalien (Frank, 27.11.2026):** Die Gutscheine sind eine einladende Geste, kein Wertgutschein. Deshalb nirgends ein Gültigkeitszeitraum, kein „einmal pro Familie“, kein Kleingedrucktes – weder auf der Website noch auf den Wallet-Tickets. **Für die Website:** In `src/components/BbGutschein.astro` die Konstante `GUELTIG`, die Zeile „Gültig“ in den Gutschein-Karten und den Satz zur Gültigkeit in Schritt 3 entfernen; Schritt 3 wie oben in Abschnitt 2 formulieren.
 - [ ] Klären, wer Bücher, Brezeln/Getränke und Kaffee bereitstellt; Teams in Kirchcafé, Büchereien und BonFriday informieren
 - [x] **BonFriday:** findet im Pfarrgarten von St. Bonifatius statt. Bewusst ohne feste Termine (damit Texte und Tickets zeitlos bleiben), stattdessen Verweis auf den Terminkalender der Homepage. Auf der Website kann der Gutschein weiter auf den nächsten BonFriday-Termin verlinken (`src/lib/naechster-termin.ts`).
-- [ ] **Wallet:** Gibt es schon einen Apple-Developer-Account (Pfarrei oder Bistum) und eine D-U-N-S-Nummer? Eigenbau oder Dienstleister?
+- [ ] **Wallet:** Gestaltung fertig (01.12.2026). Kein Apple-Developer-Konto vorhanden, Jahresgebühr zu hoch. Offen: nur Google Wallet umsetzen oder Gebührenbefreiung bei Apple beantragen (D-U-N-S-Nummer)?
+- [ ] **Kirchcafé-Geschenk:** Was liegt für die Kinder im Kirchcafé bereit, und wer legt es hin?
 - [ ] **Lounge-Geschenk:** Im Lounge-Text steht noch „bei Ihrem ersten Besuch gibt es ein kleines Geschenk“ – bleibt das, und ist es ein Gutschein?
 - [ ] **Gottesdienst-Rhythmus:** Website sagt „1. und 3. Sonntag“, die Termine im Dezember liegen am 1. und 2. Sonntag – klären
 - [ ] **Büchereien:** Adressen und Zeiten geklärt (Homepage, 27.11.2026). Noch mit den Teams absprechen, dass alle drei den Buch-Gutschein einlösen.

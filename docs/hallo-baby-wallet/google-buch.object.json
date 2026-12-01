@@ -3,10 +3,27 @@
   "classId": "[ISSUER_ID].hallobaby",
   "state": "ACTIVE",
   "hexBackgroundColor": "#0E6E8C",
+  "logo": {
+    "sourceUri": {
+      "uri": "[URL ZUM RUND-LOGO, öffentlich erreichbar, z.B. https://sanktbonifatius.de/wallet/ring.png]"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "de",
+        "value": "Pfarrei St. Bonifatius"
+      }
+    }
+  },
   "cardTitle": {
     "defaultValue": {
       "language": "de",
-      "value": "Hallo Baby!"
+      "value": "Pfarrei St. Bonifatius"
+    }
+  },
+  "subheader": {
+    "defaultValue": {
+      "language": "de",
+      "value": "Hallo Baby! · Gutschein"
     }
   },
   "header": {
@@ -15,40 +32,49 @@
       "value": "Ein Buch für Ihr Kind"
     }
   },
-  "subheader": {
-    "defaultValue": {
-      "language": "de",
-      "value": "Bücherei-Gutschein"
-    }
-  },
   "textModulesData": [
     {
-      "id": "fuer",
-      "header": "Für",
-      "body": "In einer unserer Büchereien"
+      "id": "vorne1",
+      "header": "Wo",
+      "body": "In unseren drei Büchereien"
     },
     {
-      "id": "wo",
-      "header": "Wann & wo",
-      "body": "St. Bonifatius So 10:45–12:30 · St. Wendel Mi 15:30–18:00, So 10:30–12:30 · Herz Jesu So 10:30–11:30"
+      "id": "vorne2",
+      "header": "Öffnungszeiten",
+      "body": "In den Details"
     },
     {
       "id": "info",
       "header": "So geht's",
-      "body": "Suchen Sie sich in einer unserer Büchereien ein Buch für Ihr Kind aus. Es gehört Ihnen. Zeigen Sie diesen Gutschein einfach vor Ort vor."
+      "body": "In unseren Büchereien liegt ein Buch für Ihr Kind bereit. Es ist unser Geschenk an Sie. Zeigen Sie diesen Gutschein einfach vor Ort vor."
+    },
+    {
+      "id": "bonifatius",
+      "header": "Bücherei St. Bonifatius",
+      "body": "Holbeinstraße 70, Sachsenhausen\nSonntag 10:45–12:30"
+    },
+    {
+      "id": "wendel",
+      "header": "Bücherei St. Wendel",
+      "body": "Altes Schützenhüttengäßchen 4\nMittwoch 15:30–18:00\nSonntag 10:30–12:30\nauch in den Ferien"
+    },
+    {
+      "id": "herzjesu",
+      "header": "Bücherei Herz Jesu",
+      "body": "Mathildenstraße 30, Oberrad\nSonntag 10:30–11:30"
+    },
+    {
+      "id": "kontakt",
+      "header": "Fragen?",
+      "body": "Zentrales Pfarrbüro St. Bonifatius, Holbeinstraße 70, 60596 Frankfurt am Main\n069 695 97 58 50\ninfo@sanktbonifatius.de"
     }
   ],
   "linksModuleData": {
     "uris": [
       {
         "uri": "https://sanktbonifatius.de/kultur-begegnung/buechereien/",
-        "description": "Mehr erfahren"
+        "description": "Unsere Büchereien"
       }
     ]
-  },
-  "logo": {
-    "sourceUri": {
-      "uri": "[URL ZUM BONIFATIUS-LOGO, öffentlich erreichbar]"
-    }
   }
 }

@@ -2,55 +2,72 @@
   "formatVersion": 1,
   "passTypeIdentifier": "[PLATZHALTER: Pass Type ID, z.B. pass.de.sanktbonifatius.hallobaby]",
   "teamIdentifier": "[PLATZHALTER: Apple Team ID]",
-  "serialNumber": "hallobaby-kaffee-2027",
+  "serialNumber": "hallobaby-kaffee",
   "organizationName": "Pfarrei St. Bonifatius Frankfurt",
   "description": "Hallo Baby! – Kirchcafé-Gutschein",
-  "logoText": "Hallo Baby!",
   "backgroundColor": "rgb(74,44,94)",
   "foregroundColor": "rgb(255,255,255)",
   "labelColor": "rgb(255,211,211)",
   "coupon": {
+    "headerFields": [
+      {
+        "key": "aktion",
+        "label": "Willkommen",
+        "value": "Hallo Baby!",
+        "textAlignment": "PKTextAlignmentRight"
+      }
+    ],
     "primaryFields": [
       {
         "key": "angebot",
         "label": "Gutschein",
-        "value": "Ein Kaffee"
+        "value": "Kaffee & ein kleines Geschenk"
       }
     ],
     "secondaryFields": [
       {
-        "key": "fuer",
-        "label": "Für",
-        "value": "Im Kirchcafé"
+        "key": "wo",
+        "label": "Wo",
+        "value": "Im Kirchcafé St. Bonifatius, Holbeinstraße 70"
       }
     ],
     "auxiliaryFields": [
       {
-        "key": "wo",
-        "label": "Wann & wo",
-        "value": "Nach dem Familiengottesdienst · Termine auf sanktbonifatius.de"
+        "key": "wann",
+        "label": "Wann",
+        "value": "Nach den Sonntagsgottesdiensten · Termine auf sanktbonifatius.de"
       }
     ],
     "backFields": [
       {
         "key": "info",
         "label": "So geht's",
-        "value": "Nach dem Familiengottesdienst geht der Kaffee auf uns. Zeigen Sie diesen Gutschein einfach im Kirchcafé vor."
+        "value": "Nach dem Sonntagsgottesdienst laden wir Sie im Kirchcafé auf einen Kaffee ein, und für Ihr Kind liegt ein kleines Geschenk bereit. Zeigen Sie diesen Gutschein einfach im Kirchcafé vor."
       },
       {
-        "key": "regel",
-        "label": "So einfach geht's",
-        "value": "Einfach auf dem Handy vorzeigen – wir freuen uns auf Sie!"
+        "key": "was",
+        "label": "Was ist das Kirchcafé?",
+        "value": "Nach dem Gottesdienst bei einer Tasse Kaffee zusammensitzen, ins Gespräch kommen und neue Leute kennenlernen."
       },
       {
-        "key": "mehr",
-        "label": "Mehr erfahren",
-        "value": "https://sanktbonifatius.de/bonfamily/familiengottesdienste/"
+        "key": "ort",
+        "label": "Wo",
+        "value": "Kirchcafé St. Bonifatius\nHolbeinstraße 70, Sachsenhausen"
+      },
+      {
+        "key": "zeit",
+        "label": "Wann",
+        "value": "Nach den Sonntagsgottesdiensten"
+      },
+      {
+        "key": "link0",
+        "label": "Gottesdienstzeiten",
+        "value": "https://sanktbonifatius.de/gottesdienst-glaube/gottesdienstordnung/"
       },
       {
         "key": "kontakt",
         "label": "Fragen?",
-        "value": "Frank Hoffmann, 069 695 97 58 53, f.hoffmann@sanktbonifatius.de"
+        "value": "Zentrales Pfarrbüro St. Bonifatius, Holbeinstraße 70, 60596 Frankfurt am Main · 069 695 97 58 50 · info@sanktbonifatius.de"
       }
     ]
   }

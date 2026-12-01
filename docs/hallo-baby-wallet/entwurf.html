@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hallo Baby! Wallet-Entwurf</title>
+<style>
+body{margin:0;background:#EDEBE6;font-family:-apple-system,system-ui,sans-serif;color:#222;padding:24px 16px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+.cap{font-size:13px;color:#666;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:900px;margin-bottom:28px}
+.wp{border-radius:12px;color:#fff;padding:16px 16px 18px;-webkit-mask:radial-gradient(circle 5px at 8px 0,#0000 98%,#000) -8px 0/16px 100% repeat-x;mask:radial-gradient(circle 5px at 8px 0,#0000 98%,#000) -8px 0/16px 100% repeat-x}
+.head{display:flex;justify-content:space-between;align-items:flex-start;margin:4px 0 20px}
+.logo{height:44px;width:auto;display:block}
+.hf{text-align:right}
+.wl{font-size:11px;letter-spacing:.03em;margin:0;color:#FFD3D3}
+.wv{font-size:14px;margin:0 0 10px;line-height:1.35}
+.pv{font-size:24px;margin:0 0 16px;line-height:1.2}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cols .wv{font-size:12px;margin:0;white-space:nowrap}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:900px;margin-bottom:28px;align-items:start}.bk{background:#fff;border-radius:12px;padding:4px 16px}.br{border-bottom:1px solid #e5e5e5;padding:10px 0}.bl{font-size:12px;color:#777;margin:0 0 2px}.bv{font-size:14px;margin:0;line-height:1.4}
+.g{background:#0E6E8C;border-radius:18px;color:#fff;padding:18px;font-family:Roboto,system-ui,sans-serif}
+.grow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grow .wv{margin:0}.gbtn{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;font-size:13px;text-align:center}.g .wl{color:#e6eef2}.gd{background:#fff;border-radius:16px;padding:8px 18px 14px;font-family:Roboto,system-ui,sans-serif}.gr{padding:10px 0;border-bottom:1px solid #eee}.gt{font-size:14px;font-weight:600;margin:0 0 3px}.gb{font-size:14px;margin:0;line-height:1.4;color:#333}.gh{font-size:13px;color:#666;margin:14px 0 6px}.gl{display:flex;gap:10px;padding:6px 0}.gi{color:#1a73e8}.gs{font-size:11px;color:#888;margin:0;word-break:break-all}
+</style></head><body>
+<h1>Hallo Baby! – Wallet-Entwurf</h1>
+<h1 style="font-size:17px;margin-top:16px">Apple Wallet (iPhone)</h1>
+<p class="cap">Apple Wallet, Passtyp „Coupon“. Logo oben links (Website-Logo, weißer Schriftzug), „Hallo Baby!“ rechts als Kopffeld.</p>
+<div class="grid">
+ <div class="wp" style="background:#0E6E8C">
+  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wl">Willkommen</p><p class="wv" style="margin:0">Hallo Baby!</p></div></div>
+  <p class="wl">Gutschein</p><p class="pv">Ein Buch für Ihr Kind</p>
+  <p class="wl">Wo</p><p class="wv">In unseren drei Büchereien</p>
+  <p class="wl">Öffnungszeiten</p><p class="wv" style="font-size:12px;margin:0">Auf der Rückseite – einfach auf ⓘ tippen</p>
+ </div>
+ <div class="wp" style="background:#B71C2C">
+  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wl">Willkommen</p><p class="wv" style="margin:0">Hallo Baby!</p></div></div>
+  <p class="wl">Gutschein</p><p class="pv">Brezel &amp; Getränk</p>
+  <p class="wl">Für</p><p class="wv">Jedes Familienmitglied</p>
+  <p class="wl">Wann &amp; wo</p><p class="wv" style="font-size:12px;margin:0">BonFriday im Pfarrgarten St. Bonifatius, Holbeinstraße 70 · Termine auf sanktbonifatius.de</p>
+ </div>
+ <div class="wp" style="background:#4A2C5E">
+  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wl">Willkommen</p><p class="wv" style="margin:0">Hallo Baby!</p></div></div>
+  <p class="wl">Gutschein</p><p class="pv">Kaffee &amp; ein kleines Geschenk</p>
+  <p class="wl">Wo</p><p class="wv">Im Kirchcafé St. Bonifatius, Holbeinstraße 70</p>
+  <p class="wl">Wann</p><p class="wv" style="font-size:12px;margin:0">Nach den Sonntagsgottesdiensten · Termine auf sanktbonifatius.de</p>
+ </div>
+</div>
+<p class="cap">Rückseiten (Apple, nach Tipp auf ⓘ): Buch, BonFriday, Kaffee</p>
+<div class="bgrid"><div class="bk">
+ <div class="br"><p class="bl">So geht's</p><p class="bv">In unseren Büchereien liegt ein Buch für Ihr Kind bereit. Es ist unser Geschenk an Sie. Zeigen Sie diesen Gutschein einfach vor Ort vor.</p></div>
+ <div class="br"><p class="bl">Bücherei St. Bonifatius</p><p class="bv">Holbeinstraße 70<br>Sonntag 10:45–12:30</p></div>
+ <div class="br"><p class="bl">Bücherei St. Wendel</p><p class="bv">Altes Schützenhüttengäßchen 4<br>Mittwoch 15:30–18:00<br>Sonntag 10:30–12:30<br>auch in den Ferien</p></div>
+ <div class="br"><p class="bl">Bücherei Herz Jesu</p><p class="bv">Mathildenstraße 30, Oberrad<br>Sonntag 10:30–11:30</p></div>
+ <div class="br"><p class="bl">Mehr erfahren</p><p class="bv" style="color:#0a66c2">sanktbonifatius.de/kultur-begegnung/buechereien/</p></div>
+ <div class="br" style="border:0"><p class="bl">Fragen?</p><p class="bv">Zentrales Pfarrbüro St. Bonifatius<br>069 695 97 58 50<br>info@sanktbonifatius.de</p></div>
+</div><div class="bk">
+ <div class="br"><p class="bl">So geht's</p><p class="bv">Eine Brezel und ein Getränk für jedes Familienmitglied. Zeigen Sie diesen Gutschein einfach beim BonFriday vor.</p></div>
+ <div class="br"><p class="bl">Was ist der BonFriday?</p><p class="bv">Ein entspannter Treffpunkt für Familien. Kommen Sie vorbei und lernen Sie andere Familien kennen.</p></div>
+ <div class="br"><p class="bl">Wo</p><p class="bv">Pfarrgarten St. Bonifatius<br>Holbeinstraße 70, Sachsenhausen</p></div>
+ <div class="br"><p class="bl">Nächste Termine</p><p class="bv" style="color:#0a66c2">sanktbonifatius.de/terminkalender/</p></div>
+ <div class="br"><p class="bl">Mehr für Familien</p><p class="bv" style="color:#0a66c2">sanktbonifatius.de/bonfamily/</p></div>
+ <div class="br" style="border:0"><p class="bl">Fragen?</p><p class="bv">Zentrales Pfarrbüro St. Bonifatius<br>069 695 97 58 50<br>info@sanktbonifatius.de</p></div>
+</div><div class="bk">
+ <div class="br"><p class="bl">So geht's</p><p class="bv">Nach dem Sonntagsgottesdienst laden wir Sie im Kirchcafé auf einen Kaffee ein, und für Ihr Kind liegt ein kleines Geschenk bereit. Zeigen Sie diesen Gutschein einfach im Kirchcafé vor.</p></div>
+ <div class="br"><p class="bl">Was ist das Kirchcafé?</p><p class="bv">Nach dem Gottesdienst bei einer Tasse Kaffee zusammensitzen, ins Gespräch kommen und neue Leute kennenlernen.</p></div>
+ <div class="br"><p class="bl">Wo</p><p class="bv">Kirchcafé St. Bonifatius<br>Holbeinstraße 70, Sachsenhausen</p></div>
+ <div class="br"><p class="bl">Gottesdienstzeiten</p><p class="bv" style="color:#0a66c2">sanktbonifatius.de/gottesdienst-glaube/gottesdienstordnung/</p></div>
+ <div class="br" style="border:0"><p class="bl">Fragen?</p><p class="bv">Zentrales Pfarrbüro St. Bonifatius<br>069 695 97 58 50<br>info@sanktbonifatius.de</p></div>
+</div></div>
+<h1 style="margin-top:8px">Google Wallet (Android)</h1>
+<p class="cap">Passtyp „Generic“. Google zeigt oben links nur ein rundes Logo, daher der Ring allein und „Pfarrei St. Bonifatius“ als Text. Vorderseite mit zwei Feldern nebeneinander.</p>
+<div class="grid">
+<div class="g" style="background:#0E6E8C">
+ <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><img src="google-ring.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff;padding:2px"><span style="font-size:14px">Pfarrei St. Bonifatius</span></div>
+ <p class="wl">Hallo Baby! · Gutschein</p><p class="pv">Ein Buch für Ihr Kind</p>
+ <div class="grow"><div><p class="wl">Wo</p><p class="wv">In unseren drei Büchereien</p></div><div><p class="wl">Öffnungszeiten</p><p class="wv">In den Details</p></div></div>
+ <div class="gbtn">Details ansehen</div>
+</div>
+<div class="g" style="background:#B71C2C">
+ <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><img src="google-ring.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff;padding:2px"><span style="font-size:14px">Pfarrei St. Bonifatius</span></div>
+ <p class="wl">Hallo Baby! · Gutschein</p><p class="pv">Brezel &amp; Getränk</p>
+ <div class="grow"><div><p class="wl">Für</p><p class="wv">Jedes Familienmitglied</p></div><div><p class="wl">Wo</p><p class="wv">Pfarrgarten St. Bonifatius</p></div></div>
+ <div class="gbtn">Details ansehen</div>
+</div>
+<div class="g" style="background:#4A2C5E">
+ <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><img src="google-ring.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff;padding:2px"><span style="font-size:14px">Pfarrei St. Bonifatius</span></div>
+ <p class="wl">Hallo Baby! · Gutschein</p><p class="pv">Kaffee &amp; ein kleines Geschenk</p>
+ <div class="grow"><div><p class="wl">Wo</p><p class="wv">Kirchcafé St. Bonifatius</p></div><div><p class="wl">Wann</p><p class="wv">Nach den Sonntags&shy;gottesdiensten</p></div></div>
+ <div class="gbtn">Details ansehen</div>
+</div>
+</div>
+<p class="cap">Details (nach Tipp auf „Details ansehen“): Buch, BonFriday, Kaffee</p>
+<div class="bgrid">
+<div class="gd"><div class="gr"><p class="gt">So geht's</p><p class="gb">In unseren Büchereien liegt ein Buch für Ihr Kind bereit. Es ist unser Geschenk an Sie. Zeigen Sie diesen Gutschein einfach vor Ort vor.</p></div><div class="gr"><p class="gt">Bücherei St. Bonifatius</p><p class="gb">Holbeinstraße 70, Sachsenhausen<br>Sonntag 10:45–12:30</p></div><div class="gr"><p class="gt">Bücherei St. Wendel</p><p class="gb">Altes Schützenhüttengäßchen 4<br>Mittwoch 15:30–18:00<br>Sonntag 10:30–12:30<br>auch in den Ferien</p></div><div class="gr"><p class="gt">Bücherei Herz Jesu</p><p class="gb">Mathildenstraße 30, Oberrad<br>Sonntag 10:30–11:30</p></div><div class="gr"><p class="gt">Fragen?</p><p class="gb">Zentrales Pfarrbüro St. Bonifatius<br>069 695 97 58 50<br>info@sanktbonifatius.de</p></div><p class="gh">Links</p><div class="gl"><span class="gi">↗</span><div><p class="gb" style="color:#1a73e8">Unsere Büchereien</p><p class="gs">sanktbonifatius.de/kultur-begegnung/buechereien/</p></div></div></div>
+<div class="gd"><div class="gr"><p class="gt">So geht's</p><p class="gb">Eine Brezel und ein Getränk für jedes Familienmitglied. Zeigen Sie diesen Gutschein einfach beim BonFriday vor.</p></div><div class="gr"><p class="gt">Was ist der BonFriday?</p><p class="gb">Ein entspannter Treffpunkt für Familien. Kommen Sie vorbei und lernen Sie andere Familien kennen.</p></div><div class="gr"><p class="gt">Wo</p><p class="gb">Pfarrgarten St. Bonifatius<br>Holbeinstraße 70, Sachsenhausen</p></div><div class="gr"><p class="gt">Fragen?</p><p class="gb">Zentrales Pfarrbüro St. Bonifatius<br>069 695 97 58 50<br>info@sanktbonifatius.de</p></div><p class="gh">Links</p><div class="gl"><span class="gi">↗</span><div><p class="gb" style="color:#1a73e8">Nächste Termine</p><p class="gs">sanktbonifatius.de/terminkalender/</p></div></div><div class="gl"><span class="gi">↗</span><div><p class="gb" style="color:#1a73e8">Mehr für Familien</p><p class="gs">sanktbonifatius.de/bonfamily/</p></div></div></div>
+<div class="gd"><div class="gr"><p class="gt">So geht's</p><p class="gb">Nach dem Sonntagsgottesdienst laden wir Sie im Kirchcafé auf einen Kaffee ein, und für Ihr Kind liegt ein kleines Geschenk bereit. Zeigen Sie diesen Gutschein einfach im Kirchcafé vor.</p></div><div class="gr"><p class="gt">Was ist das Kirchcafé?</p><p class="gb">Nach dem Gottesdienst bei einer Tasse Kaffee zusammensitzen, ins Gespräch kommen und neue Leute kennenlernen.</p></div><div class="gr"><p class="gt">Wo</p><p class="gb">Kirchcafé St. Bonifatius<br>Holbeinstraße 70, Sachsenhausen</p></div><div class="gr"><p class="gt">Wann</p><p class="gb">Nach den Sonntagsgottesdiensten</p></div><div class="gr"><p class="gt">Fragen?</p><p class="gb">Zentrales Pfarrbüro St. Bonifatius<br>069 695 97 58 50<br>info@sanktbonifatius.de</p></div><p class="gh">Links</p><div class="gl"><span class="gi">↗</span><div><p class="gb" style="color:#1a73e8">Gottesdienstzeiten</p><p class="gs">sanktbonifatius.de/gottesdienst-glaube/gottesdienstordnung/</p></div></div></div>
+</div>
+</body></html>
