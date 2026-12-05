@@ -37,14 +37,13 @@ const seo = SEO_STATIC['/100-jahre/'];
 // Quelle der Inhalte: „Arbeitsstand.pdf" (Protokolle 16.04. und 23.06.2026) + Briefing. Nur
 // besuchertaugliche Angaben — keine Verantwortlichen, kein interner Status. Mit „vorbehaltlich"/
 // „Termin folgt" gekennzeichnet, was im Arbeitsstand noch offen oder nur Idee ist.
-// ⚠️ ZEITRAUM: Auftakt So 24.01.2027 bis Abschluss So 08.08.2027 (Briefing sprach von „Festmonat
-// August" — laut Arbeitsstand ist nur der Abschluss im August).
+// ⚠️ ZEITRAUM: Januar bis November 2027 (Auftakt So 24.01.; Höhepunkt Pontifikalamt So 08.08.; danach Saxophonorchester 04.09. und Boni-Dinner Okt./Nov.).
 // Programmsparten nach Werners Gliederung (03.10.2026): je Sparte Foto, Überschrift, Teaser; die
 // Einzeltermine klappen auf (`items`). Fotos: `fotos: [{src, alt}]` — leer = Platzhalter „Foto folgt"
 // (Fotos liegen lokal unter public/uploads/2027/jubilaeum/, Handbuch 1g). Items ohne `datum` zeigen
 // „Termin offen". Bewusst NICHT auf der Seite: Verantwortliche, Budget, Werbemedien/Presse,
 // Zeitkapsel/Mitgebsel (nicht selbsterklärend), Portraits an der Empore, Zeitstrahl-Idee, Jubiläumsfilm,
-// Boni-Quiz (entfallen, 09.11.2026), BonBons/Kaffeemobil am Schweizer Platz (Infos folgen, Werner gibt sie frei).
+// Boni-Quiz (entfallen, 09.11.2026), Details zur Begegnung am Schweizer Platz (Infos folgen, Werner gibt sie frei).
 const IMG = '/uploads/2027/jubilaeum/';
 const sparten = [
   { id: 'eroeffnung', kurz: 'Eröffnung', featured: true, ohneDetails: true, label: 'Auftakt', titel: 'Wir läuten das Jahr ein',
@@ -52,65 +51,78 @@ const sparten = [
     fotos: [{ src: IMG + 'auftakt.webp', alt: 'Gottesdienst in St. Bonifatius: Gemeinde, Ministrantinnen und Ministranten stehen im Kreis um den Altar, im Hintergrund die Orgelempore' }], fakten: ['So 24.01.2027 · 11 Uhr'],
     items: [{ datum: 'So 24.01.2027', zeit: '11 Uhr', titel: 'Eröffnungsgottesdienst und Neujahrsempfang', von: '2027-01-24', kurz: 'So 24.01.', text: 'Festlicher Gottesdienst, anschließend Neujahrsempfang.' }] },
   { id: 'jubilarin', kurz: 'Pfarrei & Patron', label: 'Geschichte', titel: 'St. Bonifatius – die Pfarrei und ihr Patron',
-    teaser: 'Wer war der Namensgeber unserer Kirche, und was sagt er uns heute? Drei BonSalons laden zum Zuhören und Diskutieren ein, beim Sofagespräch erzählen Zeitzeugen.',
+    teaser: 'Wer war der Namensgeber unserer Kirche, und was hat er uns heute noch zu sagen? Zwei BonSalons laden zum Zuhören und Diskutieren ein. Beim Sofagespräch erzählen Menschen verschiedener Generationen, was ihnen St. Bonifatius bedeutet.',
     fotos: [
       { src: IMG + 'sofagespraeche.webp', alt: 'Ein grünes Sofa mitten im Kirchraum von St. Bonifatius, im Hintergrund Altar und Fenster', pos: '50% 82%' },
+      { src: IMG + 'bonifatius.webp', alt: 'Steinfigur des Heiligen Bonifatius an der Backsteinfassade der Pfarrkirche, darüber die Kirchenfenster', h: 1049, pos: '50% 30%' },
     ],
     vorschau: [
       { wann: 'Do 25.02.2027', was: 'BonSalon: 100 Jahre St. Bonifatius in Frankfurt-Sachsenhausen' },
-      { wann: 'Mitte März 2027', was: 'BonSalon: Wie weit darf die Kirche sich in die Politik einmischen?' },
       { wann: 'Di 13.04.2027', was: 'Sofagespräch: Zeitzeugen erzählen' },
-      { wann: 'um den 05.06.2027', was: 'BonSalon: St. Bonifatius – immer noch aktuell?' },
+      { wann: 'Di 08.06.2027', was: 'BonSalon: Bonifatius – Ein Angelsachse als Apostel der Deutschen' },
     ],
-    fakten: ['BonSalon Do 25.02.2027', 'Sofagespräch Di 13.04.2027', 'BonSalons Mitte März und um den 05.06.'],
+    fakten: ['BonSalon Do 25.02.2027', 'Sofagespräch Di 13.04.2027', 'BonSalon Di 08.06.2027'],
     items: [
-      { datum: 'Do 25.02.2027', zeit: '19:30 Uhr', ort: 'Kleiner Pfarrsaal, Holbeinstraße 70', titel: 'BonSalon: 100 Jahre St. Bonifatius in Frankfurt-Sachsenhausen', von: '2027-02-25', kurz: 'Do 25.02.', ueb: 'BonSalon: 100 Jahre St. Bonifatius', href: '/termine/bonsalon-100-jahre-st-bonifatius-in-frankfurt-sachsenhausen/', text: 'Prof. Dr. Martin Belz (Universität Osnabrück) zeigt die Pfarreigeschichte als Spiegel eines Jahrhunderts – mit Diskussion.' },
-      { datum: 'Mitte März 2027', zeit: '19:30 Uhr', titel: 'BonSalon: Wie weit darf die Kirche sich in die Politik einmischen?', von: '2027-03-15', kurz: 'Mitte März', ueb: 'BonSalon: Kirche und Politik', text: 'Der Journalist Matthias Drobinski spricht darüber, wie weit sich die Kirche in die Politik einmischen darf – mit Diskussion.', offen: 'Genaues Datum folgt.' },
+      { datum: 'Do 25.02.2027', zeit: '19:30 Uhr', ort: 'Kleiner Pfarrsaal, Holbeinstraße 70', titel: 'BonSalon: 100 Jahre St. Bonifatius in Frankfurt-Sachsenhausen', von: '2027-02-25', kurz: 'Do 25.02.', ueb: 'BonSalon: 100 Jahre St. Bonifatius', href: '/termine/bonsalon-100-jahre-st-bonifatius-in-frankfurt-sachsenhausen/',
+        text: [
+          'Seelsorge, Gemeindeleben und Gottesdienst in einem spannungsvollen Jahrhundert',
+          'Die Geschichte von St. Bonifatius spiegelt deutsche Kirchen- und Zeitgeschichte – von der Weimarer Republik über den Nationalsozialismus bis heute. Wie entstand die Pfarrei in den 1920er-Jahren? Was prägte Gemeindeleben, Seelsorge und Gottesdienst? Und welche Auswirkungen hatte das Zweite Vatikanische Konzil?',
+          'Diesen Fragen geht der aus unserer Pfarrei stammende Kirchenhistoriker Prof. Dr. Martin Belz (Universität Osnabrück) in seinem Vortrag nach.',
+        ] },
       { datum: 'Di 13.04.2027', zeit: '19:30 Uhr', ort: 'Kirche St. Bonifatius', von: '2027-04-13', kurz: 'Di 13.04.', ueb: 'Sofagespräch: Zeitzeugen erzählen', titel: 'Sofagespräch. Zeitzeugen erzählen', text: 'Pfr. Werner Otto lädt Menschen verschiedener Generationen ein, die in St. Bonifatius für ihr Leben und ihren Glauben wichtige Erfahrungen gemacht haben, zu erzählen – auf dem Sofa in der Kirche.' },
-      { datum: 'um den 05.06.2027', zeit: '19:30 Uhr', titel: 'BonSalon: St. Bonifatius – immer noch aktuell?', von: '2027-06-05', kurz: 'um den 05.06.', ueb: 'BonSalon: St. Bonifatius – aktuell?', text: 'Prof. Niccolò Steiner SJ stellt die schillernde Figur des Pfarrpatrons vor und spricht mit Pfr. Werner Otto darüber, was der Heilige den heutigen „Bonifatianern“ zu sagen hätte.', offen: 'Genaues Datum folgt.' },
+      { datum: 'Di 08.06.2027', zeit: '19:30 Uhr', ort: 'Kleiner Pfarrsaal', titel: 'BonSalon: Bonifatius – Ein Angelsachse als Apostel der Deutschen', von: '2027-06-08', kurz: 'Di 08.06.', ueb: 'BonSalon: Ein Angelsachse als Apostel der Deutschen',
+        text: [
+          '„St. Bonifatius – immer noch aktuell?“ Mehr als die Axt an der Donareiche: Zum 100-jährigen Jubiläum blicken wir auf den gelehrten Mönch, Missionar und Bischof aus Südengland als selbstbewussten Organisator, Netzwerker und Reformer – den idealen Patron einer Gemeinde in den Aufbrüchen der Weimarer Demokratie. Prof. Niccolò Steiner SJ stellt diese schillernde Figur vor und spricht mit Pfr. Werner Otto darüber, was der Heilige den heutigen „Bonifatianern“ zu sagen hätte.',
+        ] },
     ] },
   { id: 'mitmachen', kurz: 'Mitmachen', slot: 'mitmachen', items: [] },
+  { id: 'kultur', kurz: 'Kultur', label: 'Kultur', titel: 'Der Kirchraum klingt',
+    teaser: 'Neue Musik für Saxophon, Haydns sieben letzte Worte und das Frankfurter Saxophonorchester: drei Abende, an denen unsere Kirche klingt.',
+    fotos: [{ src: IMG + 'kultur.webp', alt: 'Silberne Orgelpfeifen der Orgel von St. Bonifatius, grün und violett angestrahlt', h: 935 }],
+    vorschau: [
+      { wann: 'So 31.01.2027', was: 'Kompositionsnetzwerk Saxophon' },
+      { wann: 'Di 23.03.2027', was: 'Haydn: Die sieben letzten Worte unseres Erlösers am Kreuze' },
+      { wann: 'Sa 04.09.2027', was: 'Jubiläumskonzert mit dem Frankfurter Saxophonorchester' },
+    ],
+    fakten: ['So 31.01.2027 · 18 Uhr', 'Di 23.03.2027 · 19:30 Uhr', 'Sa 04.09.2027 · 19:30 Uhr'],
+    items: [
+      { datum: 'So 31.01.2027', zeit: '18 Uhr', ort: 'St. Bonifatius', von: '2027-01-31', kurz: 'So 31.01.', ueb: 'Kompositionsnetzwerk Saxophon', titel: 'Kompositionsnetzwerk Saxophon',
+        text: [
+          'Ein Konzert für das Saxophon und ausschließlich mit Welturaufführungen! Am 31. Januar 2027 ist das Kompositionsnetzwerk SAXOPHON wieder zu Gast in St. Bonifatius. Die Komponisten sind anwesend und moderieren persönlich den kurzweiligen Konzertabend voller neuer und aufregender Musik.',
+          'Der Eintritt ist frei, um Spenden wird gebeten.',
+        ] },
+      { datum: 'Di 23.03.2027', zeit: '19:30 Uhr', ort: 'St. Bonifatius', von: '2027-03-23', kurz: 'Di 23.03.', ueb: 'Haydn: Die sieben letzten Worte unseres Erlösers am Kreuze', titel: 'Haydn: Die sieben letzten Worte unseres Erlösers am Kreuze – Fassung für Streichquartett', text: 'Sieben Sätze, die ein Leben auf den Punkt bringen – in Töne gefasst von Joseph Haydn. Ein Streichquartett aus Mitgliedern des Frankfurter Opernorchesters und weiteren Musikern spielt dieses Meisterwerk der Stille und der Intensität. Zwischen den Sätzen gibt Pfr. Dr. Werner Otto kurze geistliche Impulse zum Innehalten. Ein Abend für alle, die Musik nicht nur hören, sondern spüren wollen.' },
+      { datum: 'Sa 04.09.2027', zeit: '19:30 Uhr', ort: 'St.-Bonifatius-Kirche', von: '2027-09-04', kurz: 'Sa 04.09.', ueb: 'Jubiläumskonzert des Frankfurter Saxophonorchesters', titel: 'Jubiläumskonzert mit dem Frankfurter Saxophonorchester',
+        text: [
+          'Seit über 20 Jahren widmet sich das Frankfurter Saxophonorchester aus 13 engagierten Saxophonistinnen und Saxophonisten der klassischen Musik – ausschließlich interpretiert auf Saxophonen vom Sopran-, Alt- und Tenor- bis hin zu Bariton- und Bass-Saxophon. Bisher kannte man diesen unvergleichlichen Sound nur aus den Fiat Lux-Gottesdiensten – jetzt kommt das FSO zu einem einmaligen Konzert nach St. Bonifatius und bietet ein abwechslungsreiches Programm von Bach bis ins 21. Jahrhundert, das speziell an die räumlichen Begebenheiten dieses faszinierenden Raumes angepasst ist. Ein Abend, den man auf keinen Fall verpassen sollte! Eintritt frei, um Spenden wird gebeten.',
+          'Leitung: Bastian Fiebig, Mitglied unserer Gemeinde.',
+        ] },
+    ] },
   { id: 'gespraech', kurz: 'Begegnung', label: 'Begegnung', titel: 'Begegnen und anstoßen',
-    teaser: 'Beim BonBistro treffen Sie Menschen aus unserer Gemeinde: fünf Freitagabende im Schülercafé ORCA, an denen jeweils eine andere Gruppe einlädt. Dazu wartet am Schweizer Platz eine überraschende Begegnung.',
+    teaser: 'Beim BonBistro treffen Sie Menschen aus unserer Gemeinde: fünf Freitagabende im Schülercafé ORCA, an denen jeweils eine andere Gruppe einlädt. Irgendwo im Stadtteil wartet eine überraschende Begegnung am Schweizer Platz. Und im Herbst heißt es: Ran an den Kochlöffel!',
     fotos: [{ src: IMG + 'bonbistro.webp', alt: 'Abendstimmung vor dem Schülercafé ORCA: orange Fassade mit leuchtender Aufschrift „Bon Bistro“, Lichterkette, Tische mit Kerzen und Weingläsern, im Hintergrund der Kirchturm', w: 1400, h: 933 }],
     vorschau: [
       { wann: 'Fr 12.02., 12.03., 09.04., 14.05. und 04.06.2027', was: 'BonBistro im Schülercafé ORCA' },
+      { wann: 'Oktober/November 2027', was: 'Ran an den Kochlöffel – Das perfekte Boni-Dinner 2027' },
     ],
-    fakten: ['BonBistro ab Fr 12.02.2027 · 19:30 Uhr', 'Überraschung am Schweizer Platz: Termin folgt'],
+    fakten: ['BonBistro ab Fr 12.02.2027 · 19:30 Uhr', 'Boni-Dinner Oktober/November 2027'],
     items: [
-      { datum: 'Fr 12.02.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: Jugendliche Firmbewerber', von: '2027-02-12', kurz: 'Fr 12.02.', ueb: 'BonBistro (Firmbewerber)' },
-      { datum: 'Fr 12.03.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: Bücherei-Team', von: '2027-03-12', kurz: 'Fr 12.03.', ueb: 'BonBistro (Bücherei-Team)' },
-      { datum: 'Fr 09.04.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: Jugendkirche JONA', von: '2027-04-09', kurz: 'Fr 09.04.', ueb: 'BonBistro (Jugendkirche JONA)' },
-      { datum: 'Fr 14.05.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: Gottesdienst-Teams', von: '2027-05-14', kurz: 'Fr 14.05.', ueb: 'BonBistro (Gottesdienst-Teams)' },
-      { datum: 'Fr 04.06.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: Frauengruppen', von: '2027-06-04', kurz: 'Fr 04.06.', ueb: 'BonBistro (Frauengruppen)' },
+      { datum: 'Fr 12.02.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: die jugendlichen Firmbewerber', von: '2027-02-12', kurz: 'Fr 12.02.', ueb: 'BonBistro (Firmbewerber)' },
+      { datum: 'Fr 12.03.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: das Bücherei-Team', von: '2027-03-12', kurz: 'Fr 12.03.', ueb: 'BonBistro (Bücherei-Team)' },
+      { datum: 'Fr 09.04.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: die Jugendkirche JONA', von: '2027-04-09', kurz: 'Fr 09.04.', ueb: 'BonBistro (Jugendkirche JONA)' },
+      { datum: 'Fr 14.05.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: die Gottesdienst-Teams', von: '2027-05-14', kurz: 'Fr 14.05.', ueb: 'BonBistro (Gottesdienst-Teams)' },
+      { datum: 'Fr 04.06.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: die Frauen-Gruppen', von: '2027-06-04', kurz: 'Fr 04.06.', ueb: 'BonBistro (Frauen-Gruppen)' },
       { titel: 'Eine überraschende Begegnung am Schweizer Platz', offen: 'Infos folgen zu gegebener Zeit.' },
-    ] },
-  { id: 'entdecken', kurz: 'Kirche entdecken', label: 'Entdecken', titel: 'Die Kirche mit neuen Augen',
-    teaser: 'Eine Ausstellung mit Zeitstrahl und historischen Bildern zeigt ein bewegtes Jahrhundert. Der Virtuelle Kirchenführer zeigt Ihre Kirche aus neuen Blickwinkeln, mit Schatzkammer und Heiligenwand voller Texte und Videos von Gemeindemitgliedern. Er ist schon zur Hälfte begehbar und wächst weiter.',
-    fotos: [{ src: IMG + 'kirchenfuehrer.webp', alt: 'Blick in das Kirchenschiff von St. Bonifatius: weit geschwungene graue Gewölbebögen, in der Mitte ein Kronleuchter, vorn der Altarraum', h: 1062, pos: '50% 60%' }],
-    vorschau: [
-      { wann: 'ab Ende Januar 2027', was: 'Ausstellung in der Kirche' },
-      { wann: 'laufend erweitert', was: 'Virtueller Kirchenführer' },
-    ],
-    fakten: ['Ausstellung ab Ende Januar', 'Digital · wird laufend erweitert'],
-    items: [
-      { datum: 'ab Ende Januar 2027', titel: 'Ausstellung in der Kirche', von: '2027-01-31', kurz: 'ab Ende Januar', text: 'Ein Zeitstrahl ordnet die Geschichte des Hauses ein – von der Stadt- und Bistumsgeschichte bis heute – dazu historische Bilder. Beginn kurz nach der Eröffnung.', offen: 'Genaues Datum folgt.' },
-    ],
-    cta: { href: '/100-jahre/rundgang/', text: 'Zum Virtuellen Kirchenführer' } },
-  { id: 'kultur', kurz: 'Kultur', label: 'Kultur', titel: 'Der Kirchraum klingt',
-    teaser: 'Das Streichquartett der Frankfurter Oper spielt Haydn, das Frankfurter Saxophonorchester gibt ein Jubiläumskonzert: zwei Abende, an denen unsere Kirche klingt.',
-    fotos: [{ src: IMG + 'kultur.jpg', alt: 'Silberne Orgelpfeifen der Orgel von St. Bonifatius, grün und violett angestrahlt', h: 935 }],     vorschau: [
-      { wann: 'Di 23.03.2027', was: 'Haydn: Die sieben letzten Worte unseres Erlösers am Kreuze, Streichquartett der Frankfurter Oper' },
-      { wann: 'Sa 04.09.2027', was: 'Jubiläumskonzert des Frankfurter Saxophonorchesters' },
-    ],
-fakten: ['Di 23.03.2027 · 19:30 Uhr', 'Sa 04.09.2027 · 19:30 Uhr'],
-    items: [
-      { datum: 'Di 23.03.2027', zeit: '19:30 Uhr', ort: 'St. Bonifatius', von: '2027-03-23', kurz: 'Di 23.03.', ueb: 'Haydn: Die sieben letzten Worte unseres Erlösers am Kreuze', titel: 'Haydn: Die sieben letzten Worte unseres Erlösers am Kreuze – Streichquartett der Frankfurter Oper', text: 'Sieben Sätze, die ein Leben auf den Punkt bringen – in Töne gefasst von Joseph Haydn. Das Streichquartett der Frankfurter Oper spielt dieses Meisterwerk der Stille und der Intensität. Zwischen den Sätzen gibt Pfr. Dr. Werner Otto kurze geistliche Impulse zum Innehalten. Ein Abend für alle, die Musik nicht nur hören, sondern spüren wollen.' },
-      { datum: 'Sa 04.09.2027', zeit: '19:30 Uhr', ort: 'St.-Bonifatius-Kirche', von: '2027-09-04', kurz: 'Sa 04.09.', ueb: 'Jubiläumskonzert des Frankfurter Saxophonorchesters', titel: 'Jubiläumskonzert des Frankfurter Saxophonorchesters', text: 'Leitung: Bastian Fiebig, Mitglied unserer Gemeinde.' },
+      { datum: 'Oktober/November 2027', ort: 'jeweils bei den Gastgebern aus der Dinner-Gruppe', titel: 'Ran an den Kochlöffel – Das perfekte Boni-Dinner 2027',
+        text: [
+          'Werde selbst zum Gastgeber, kreiere dein eigenes Menü und überrasche deine Mitstreiter mit Genuss und Kreativität. Fünf Menschen, fünf Abende und jede Menge Spannung: Wer zaubert das beste Menü und holt sich die meisten Punkte? Sei dabei, fiebere mit und finde heraus, wer in Sachsenhausen den Kochlöffel am besten schwingt!',
+          'Anmeldung über ChurchDesk bis 01.07.2027.',
+        ] },
     ] },
   { id: 'generation', kurz: 'Nächste Generation', label: 'Für Kinder und Jugendliche', titel: 'Die nächste Generation feiert den Hl. Bonifatius',
-    teaser: 'Auch die Jüngsten und die Jugendlichen feiern mit: Der Kindergarten führt das Bonifatius-Musical auf, die Jugendkirche ist für einen Beitrag angefragt. Was genau kommt, verraten wir bald.',
+    teaser: 'Auch die Jüngsten und die Jugendlichen feiern mit: Der Kindergarten führt das Bonifatius-Musical auf, und die Jugendkirche ist für einen Beitrag angefragt. Was genau kommt, verraten wir bald.',
     fotos: [
+      { src: IMG + 'familie-kinder.webp', alt: 'Ein Kleinkind mit Strohhut läuft lachend mit ausgestreckten Armen auf eine Frau zu' },
       { src: IMG + 'jugend-gruppe.webp', alt: 'Eine Gruppe Jugendlicher liegt lachend im Kreis auf einer Decke im Gras, von oben fotografiert', h: 1050 },
     ],
     vorschau: [
@@ -122,22 +134,34 @@ fakten: ['Di 23.03.2027 · 19:30 Uhr', 'Sa 04.09.2027 · 19:30 Uhr'],
       { datum: 'So 20.06.2027', zeit: '11 Uhr', titel: 'Familiengottesdienst mit dem Kindergarten: Bonifatius-Musical', von: '2027-06-20', kurz: 'So 20.06.', ueb: 'Bonifatius-Musical (Kindergarten)', text: 'Aufführung des Bonifatius-Musicals im Gottesdienst mit dem Kindergarten.' },
       { titel: 'Beitrag der Jugendkirche', offen: 'Format und Termin stehen noch nicht fest.' },
     ] },
+  { id: 'entdecken', kurz: 'Kirche entdecken', label: 'Entdecken', titel: 'Die Kirche mit neuen Augen',
+    teaser: 'Unsere Pfarrkirche mit neuen Augen: In der Kirche zeigt eine Ausstellung mit Zeitstrahl und historischen Bildern ein bewegtes Jahrhundert. Und unser Virtueller Kirchenführer zeigt Ihre Kirche aus ganz neuen Blickwinkeln, mit Infos zu Orten und Kunstwerken, der Schatzkammer und der Heiligenwand mit Texten und Videos von Gemeindemitgliedern. Er ist schon zur Hälfte begehbar und wird laufend erweitert.',
+    fotos: [{ src: IMG + 'kirchenfuehrer.webp', alt: 'Blick in das Kirchenschiff von St. Bonifatius: weit geschwungene graue Gewölbebögen, in der Mitte ein Kronleuchter, vorn der Altarraum', h: 1062, pos: '50% 60%' }],
+    vorschau: [
+      { wann: 'ab Ende Januar 2027', was: 'Ausstellung in der Kirche' },
+      { wann: 'laufend erweitert', was: 'Virtueller Kirchenführer' },
+    ],
+    fakten: ['Ausstellung ab Ende Januar', 'Digital · wird laufend erweitert'],
+    items: [
+      { datum: 'ab Ende Januar 2027', titel: 'Ausstellung in der Kirche', von: '2027-01-31', kurz: 'ab Ende Januar', text: 'Ein Zeitstrahl ordnet die Geschichte des Hauses ein – von der Stadt- und Bistumsgeschichte bis heute – dazu historische Bilder. Beginn kurz nach der Eröffnung.', offen: 'Genaues Datum folgt.' },
+    ],
+    cta: { href: '/100-jahre/rundgang/', text: 'Zum Virtuellen Kirchenführer' } },
   { id: 'pause', kurz: 'Pause für die Seele', label: 'Spirituell', titel: 'Eine Pause für die Seele',
     teaser: 'Sechs Wochen Fastenzeit innehalten: jeden Tag ein kurzer Impuls, einmal pro Woche eine kleine Gruppe. Ökumenisch, ohne Vorkenntnisse, mitten im Alltag.',
-    fotos: [{ src: IMG + 'pause-40-tage.jpg', alt: 'Pause für die Seele – Vierzig Tage, die gut tun.', contain: true, w: 1400, h: 788 }], mediaBg: '#581c5a',
+    fotos: [{ src: IMG + 'pause-40-tage.webp', alt: 'Pause für die Seele – Vierzig Tage, die gut tun.', contain: true, w: 1400, h: 788 }], mediaBg: '#581c5a',
     fakten: ['14.02.–27.03.2027', '20 € Teilnahmegebühr'],
     items: [{ datum: '14.02.–27.03.2027', titel: 'Exerzitien im Alltag „Pause für die Seele“', von: '2027-02-14', bis: '2027-03-27', kurz: '14.02.–27.03.', ueb: 'Exerzitien „Pause für die Seele“', text: 'Start am Sa 13.02., Bergfest am So 07.03.2027. Die Teilnahme kostet 20 Euro.' }],
     cta: { href: '/exerzitien2027/', text: 'Zur Projektseite' } },
-  { id: 'abschluss', kurz: 'Abschluss', featured: true, ohneDetails: true, label: 'Höhepunkt', titel: 'Ein Fest, wie es sich gehört',
-    teaser: 'Zum Schluss wird gefeiert: Am 8. August 2027 halten wir das Pontifikalamt mit Bischof Dr. Georg Bätzing, danach folgt ein Sommerfest für alle. Das Programm folgt.',
-    fotos: [{ src: IMG + 'festgottesdienst.jpg', alt: 'Ein lächelnder Bischof mit Mitra und Bischofsstab im Kreis von Gottesdienstbesuchern', h: 795 }], fakten: ['So 08.08.2027 · 11 Uhr'],
+  { id: 'abschluss', kurz: 'Festtag', featured: true, ohneDetails: true, label: 'Höhepunkt', titel: 'Ein Fest, wie es sich gehört',
+    teaser: 'Ein Höhepunkt des Jahres: Am 8. August 2027 halten wir das Pontifikalamt mit Bischof Dr. Georg Bätzing und feiern danach ein Sommerfest für alle – unter anderem mit Kirchenfenster-Gestalten für Kinder. Das Programm des Sommerfests folgt.',
+    fotos: [{ src: IMG + 'festgottesdienst.webp', alt: 'Ein lächelnder Bischof mit Mitra und Bischofsstab im Kreis von Gottesdienstbesuchern', h: 795 }], fakten: ['So 08.08.2027 · 11 Uhr'],
     items: [{ datum: 'So 08.08.2027', zeit: '11 Uhr', titel: 'Pontifikalamt mit Bischof Dr. Georg Bätzing', von: '2027-08-08', kurz: 'So 08.08.', ueb: 'Pontifikalamt mit Bischof Dr. Georg Bätzing, danach Sommerfest', text: 'Anschließend Sommerfest für alle.', offen: 'Programm des Sommerfests folgt.' }] },
 ];
 
 // Terminübersicht (vor den FAQ) = alle Items mit `von`, automatisch aus den Sparten; Items ohne
 // Termin erscheinen nur in der Fußzeile „Termin folgt".
 const termine = sparten.flatMap((b) => b.items.filter((i) => i.von).map((i) => ({ ...i, anker: b.id })));
-const termineOffen = ['BonSalons: genaue Termine', 'Überraschende Begegnung am Schweizer Platz', 'Beitrag der Jugendkirche', 'Virtueller Kirchenführer'];
+const termineOffen = ['Überraschende Begegnung am Schweizer Platz', 'Beitrag der Jugendkirche', 'Boni-Dinner: einzelne Abende', 'Virtueller Kirchenführer'];
 
 // PDFs: `pdf: '/uploads/2027/jubilaeum/<datei>.pdf'` eintragen, sobald die Datei vorliegt.
 const downloads = [
