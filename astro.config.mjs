@@ -63,7 +63,10 @@ export default defineConfig({
         // Versteckte Bildseite, noindex — siehe src/pages/pastoral-der-zukunft.astro
         && !page.includes('/pastoral-der-zukunft/')
         // Versteckte Formularseite Ehevorbereitungsprotokoll, noindex — siehe src/pages/evp.astro
-        && !page.includes('/evp/'),
+        && !page.includes('/evp/')
+        // Entwurf Orgelpatenschaft St. Aposteln (nur per Direktlink fürs Kollegen-Feedback), noindex
+        // — siehe src/pages/kirchorte/st-aposteln/orgelpatenschaft.astro
+        && !page.includes('/orgelpatenschaft/'),
     }),
   ],
   vite: {

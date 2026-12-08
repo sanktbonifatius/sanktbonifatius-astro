@@ -1,0 +1,625 @@
+---
+// Orgelpatenschaft St. Aposteln — ENTWURF (Dez. 2026, Frank). Noch nicht im Menü, noindex.
+// Pfeifen-„Sitzplan": Orgel nach Teilwerk → Register → Ton, jede Pfeife anklickbar.
+// Daten + Platzhalter (Preise, Pedalumfang, Spendenziel) in src/data/orgel-aposteln.js.
+// Status „vergeben/reserviert" sind im Entwurf BEISPIELDATEN; eigene Reservierungen werden nur im
+// Browser (localStorage) gemerkt — es wird nichts gespeichert oder verschickt.
+// Später: Speicherung via Netlify Blobs (wie qr-counter) + API-Route + passwortgeschützte Verwaltung.
+// Eigene Klassen: astro-op-*.
+import Base from '../../../layouts/Base.astro';
+import {
+  TOENE, TEILWERKE, PREISSTUFEN, SPENDENZIEL, MINDESTBETRAG, RESERVIERUNG_TAGE, CHURCHDESK_ORGEL,
+} from '../../../data/orgel-aposteln.js';
+
+const daten = { TOENE, TEILWERKE, PREISSTUFEN, SPENDENZIEL, MINDESTBETRAG, RESERVIERUNG_TAGE };
+const euro = (n) => n.toLocaleString('de-DE') + ' €';
+---
+<Base title="Orgelpatenschaft St. Aposteln – Werden Sie Pate einer Orgelpfeife" noindex={true}
+  description="Die Orgel von St. Aposteln in Frankfurt-Sachsenhausen wird restauriert. Suchen Sie sich eine Pfeife aus und übernehmen Sie die Patenschaft.">
+
+
+  <!-- HERO -->
+  <section class="astro-op-hero">
+    <svg class="astro-op-hero__pipes" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      {Array.from({ length: 23 }, (_, i) => {
+        const d = Math.abs(i - 11);
+        const h = 290 - d * 19;
+        const x = 22 + i * 24.5;
+        return (
+          <g>
+            <rect x={x} y={300 - h} width="17" height={h} rx="8" fill="rgba(255,255,255,.09)" />
+            <rect x={x + 4} y={300 - h * 0.22} width="9" height="5" rx="2" fill="rgba(0,0,0,.25)" />
+          </g>
+        );
+      })}
+    </svg>
+    <div class="astro-op-hero__content">
+      <p class="astro-op-hero__eyebrow">Kirche St. Aposteln · Frankfurt-Sachsenhausen</p>
+      <h1 class="astro-op-hero__title">Werden Sie Orgelpate</h1>
+      <p class="astro-op-hero__sub">Unsere Orgel muss restauriert werden. Suchen Sie sich eine ihrer rund
+        1.600 Pfeifen aus und sorgen Sie mit Ihrer Spende dafür, dass sie wieder klingt.</p>
+      <div class="astro-op-hero__btns">
+        <a href="#auswahl" class="astro-op-btn astro-op-btn--prim">Pfeife aussuchen</a>
+        <a href="#so-gehts" class="astro-op-btn astro-op-btn--sec">So funktioniert’s</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="astro-op-draft" role="note">
+    <strong>Entwurf</strong> – Preise, Spendenziel und Belegung sind Platzhalter bzw. Beispieldaten.
+    Reservierungen werden noch nicht gespeichert oder verschickt.
+  </div>
+
+  <!-- FORTSCHRITT -->
+  <section class="astro-op-progress" aria-label="Spendenstand">
+    <div class="astro-op-progress__inner">
+      <div class="astro-op-progress__nums">
+        <div><span class="astro-op-progress__big" id="op-summe">–</span><span class="astro-op-progress__lbl">von {euro(SPENDENZIEL)} Spendenziel</span></div>
+        <div><span class="astro-op-progress__big" id="op-vergeben">–</span><span class="astro-op-progress__lbl">Pfeifen haben schon Paten</span></div>
+        <div><span class="astro-op-progress__big" id="op-frei">–</span><span class="astro-op-progress__lbl">Pfeifen sind noch frei</span></div>
+      </div>
+      <div class="astro-op-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="op-bar">
+        <span id="op-bar-fill"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SO GEHT'S -->
+  <section class="astro-op-sec" id="so-gehts">
+    <div class="astro-op-sec__inner">
+      <span class="astro-op-tag">So funktioniert’s</span>
+      <h2 class="astro-op-h2">In drei Schritten zur eigenen Pfeife</h2>
+      <ol class="astro-op-steps">
+        <li><span class="astro-op-steps__nr">1</span><h3>Pfeife aussuchen</h3><p>Große Basspfeife oder winzige Flötenpfeife: Klicken Sie unten auf eine freie Pfeife. Bei jeder steht ein Richtwert für die Spende.</p></li>
+        <li><span class="astro-op-steps__nr">2</span><h3>Reservieren</h3><p>Mit Name und E-Mail reservieren Sie die Pfeife für {RESERVIERUNG_TAGE} Tage. Den Betrag wählen Sie selbst.</p></li>
+        <li><span class="astro-op-steps__nr">3</span><h3>Spenden</h3><p>Online oder per Überweisung. Sobald Ihre Spende da ist, gehört die Patenschaft Ihnen, und Sie bekommen eine Spendenquittung.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- AUSWAHL -->
+  <section class="astro-op-sec astro-op-sec--alt" id="auswahl">
+    <div class="astro-op-sec__inner astro-op-sec__inner--wide">
+      <span class="astro-op-tag">Die Orgel</span>
+      <h2 class="astro-op-h2">Welche Pfeife soll es sein?</h2>
+      <p class="astro-op-lead">Die Orgel hat drei Teile. Jede Zeile ist ein Register, also eine Klangfarbe. Links stehen die tiefen, großen Pfeifen, nach rechts werden sie immer kleiner und höher.</p>
+
+      <div class="astro-op-tabs" role="tablist" aria-label="Teil der Orgel">
+        {TEILWERKE.map((t, i) => (
+          <button type="button" role="tab" class="astro-op-tab" data-teil={t.id} aria-selected={i === 0 ? 'true' : 'false'}>
+            <span class="astro-op-tab__name">{t.name}</span>
+            <span class="astro-op-tab__sub">{t.zusatz}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="astro-op-toolbar">
+        <ul class="astro-op-legend" aria-label="Legende">
+          <li><span class="astro-op-swatch astro-op-swatch--frei"></span>frei</li>
+          <li><span class="astro-op-swatch astro-op-swatch--res"></span>reserviert</li>
+          <li><span class="astro-op-swatch astro-op-swatch--verg"></span>hat schon Paten</li>
+          <li><span class="astro-op-swatch astro-op-swatch--mein"></span>Ihre Reservierung</li>
+        </ul>
+        <button type="button" class="astro-op-btn astro-op-btn--ghost" id="op-zufall">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          Pfeife vorschlagen lassen
+        </button>
+      </div>
+
+      <p class="astro-op-teiltext" id="op-teiltext"></p>
+      <div class="astro-op-regs" id="op-regs" aria-label="Register wählen"></div>
+      <div class="astro-op-werk" id="op-werk" role="tabpanel" aria-live="polite"></div>
+      <p class="astro-op-hint">Tipp: Die Pfeifenreihe lässt sich seitlich wischen.</p>
+    </div>
+  </section>
+
+  <!-- RICHTWERTE -->
+  <section class="astro-op-sec">
+    <div class="astro-op-sec__inner">
+      <span class="astro-op-tag">Richtwerte</span>
+      <h2 class="astro-op-h2">Was kostet eine Pfeife?</h2>
+      <p class="astro-op-lead">Große Pfeifen brauchen mehr Arbeit als kleine. Die Beträge sind Richtwerte, Sie können jeden Betrag ab {MINDESTBETRAG} € spenden.</p>
+      <div class="astro-op-prices">
+        {PREISSTUFEN.map((p) => (
+          <div class="astro-op-price">
+            <span class="astro-op-price__name">{p.name}</span>
+            <span class="astro-op-price__betrag">{euro(p.betrag)}</span>
+            <span class="astro-op-price__info">{p.info}</span>
+          </div>
+        ))}
+      </div>
+      <p class="astro-op-small">Sie möchten ein ganzes Register übernehmen, gemeinsam als Familie, Kita-Gruppe oder Firma? Sprechen Sie uns gern an.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="astro-op-sec astro-op-sec--alt">
+    <div class="astro-op-sec__inner">
+      <span class="astro-op-tag">Fragen</span>
+      <h2 class="astro-op-h2">Gut zu wissen</h2>
+      <div class="astro-op-faq">
+        <details><summary>Bekomme ich eine Spendenquittung?</summary><p>Ja. Die Pfarrei St. Bonifatius stellt Ihnen nach Eingang der Spende eine Zuwendungsbestätigung aus.</p></details>
+        <details><summary>Wie lange ist meine Pfeife reserviert?</summary><p>{RESERVIERUNG_TAGE} Tage. Kommt bis dahin keine Spende an, wird die Pfeife wieder frei.</p></details>
+        <details><summary>Wird mein Name auf der Seite gezeigt?</summary><p>Nur wenn Sie das ausdrücklich möchten. Sonst steht bei Ihrer Pfeife einfach „hat einen Paten“.</p></details>
+        <details><summary>Kann ich auch mehrere Pfeifen übernehmen?</summary><p>Gern. Reservieren Sie einfach nacheinander die Pfeifen, die Ihnen gefallen.</p></details>
+        <details><summary>Was passiert mit dem Geld?</summary><p>Jeder Euro fließt in die Restaurierung der Orgel von St. Aposteln.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIALOG -->
+  <dialog class="astro-op-dialog" id="op-dialog" aria-labelledby="op-d-title">
+    <button type="button" class="astro-op-dialog__close" id="op-d-close" aria-label="Schließen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="astro-op-dialog__head">
+      <div class="astro-op-dialog__pipe" id="op-d-pipe"><span></span></div>
+      <div>
+        <p class="astro-op-dialog__eyebrow" id="op-d-eyebrow"></p>
+        <h3 class="astro-op-dialog__title" id="op-d-title"></h3>
+        <p class="astro-op-dialog__meta" id="op-d-meta"></p>
+      </div>
+    </div>
+    <div id="op-d-body"></div>
+  </dialog>
+
+  <script type="application/json" id="op-daten" set:html={JSON.stringify(daten)}></script>
+</Base>
+
+<script>
+  // @ts-nocheck
+  const D = JSON.parse(document.getElementById('op-daten').textContent);
+  const CHURCHDESK = 'https://donate.churchdesk.com/de/1/h_P0X6elQW';
+  const IBAN = 'DE55 5105 0015 0162 0103 28';
+  const LS_KEY = 'astro-op-reservierungen';
+  const euro = (n) => Number(n).toLocaleString('de-DE') + ' €';
+
+  // ---- Pfeifen erzeugen ----
+  const pfeifen = new Map();
+  const werke = {};
+  for (const t of D.TEILWERKE) {
+    werke[t.id] = [];
+    t.register.forEach((r, ri) => {
+      const choere = r.choere || 1;
+      const reg = { name: r.name, reihen: [] };
+      werke[t.id].push(reg);
+      for (let c = 0; c < choere; c++) {
+        const reihe = { register: r.name, chor: choere > 1 ? c + 1 : 0, choere, pfeifen: [] };
+        const basis = r.fuss * Math.pow(2 / 3, c);
+        for (let i = 0; i < t.toene; i++) {
+          const fuss = basis * Math.pow(2, -i / 12);
+          const stufe = D.PREISSTUFEN.find((p) => fuss >= p.abFuss);
+          const id = `${t.id}-${String(ri + 1).padStart(2, '0')}${choere > 1 ? '.' + (c + 1) : ''}-${String(i + 1).padStart(2, '0')}`;
+          const p = { id, teil: t, ri, register: r.name, chor: reihe.chor, choere, ton: D.TOENE[i], fuss, stufe, status: demoStatus(id) };
+          reihe.pfeifen.push(p);
+          pfeifen.set(id, p);
+        }
+        reg.reihen.push(reihe);
+      }
+    });
+  }
+
+  // Beispiel-Belegung (deterministisch), nur für den Entwurf
+  function demoStatus(id) {
+    let h = 2166136261;
+    for (const ch of id) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+    const v = (h >>> 0) % 100;
+    return v < 13 ? 'verg' : v < 18 ? 'res' : 'frei';
+  }
+
+  let meine = {};
+  try { meine = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { meine = {}; }
+  for (const id of Object.keys(meine)) if (pfeifen.has(id)) pfeifen.get(id).status = 'mein';
+  const speichern = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(meine)); } catch (e) {} };
+
+  const cmFuss = (f) => {
+    const cm = f * 30.48;
+    return cm >= 100 ? (cm / 100).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' m' : Math.round(cm) + ' cm';
+  };
+  const statusText = { frei: 'frei', res: 'reserviert', verg: 'hat schon Paten', mein: 'von Ihnen reserviert' };
+
+  // ---- Fortschritt ----
+  function fortschritt() {
+    let summe = 0, verg = 0, frei = 0;
+    for (const p of pfeifen.values()) {
+      if (p.status === 'verg') { verg++; summe += p.stufe.betrag; }
+      if (p.status === 'frei') frei++;
+    }
+    document.getElementById('op-summe').textContent = euro(summe);
+    document.getElementById('op-vergeben').textContent = verg.toLocaleString('de-DE');
+    document.getElementById('op-frei').textContent = frei.toLocaleString('de-DE');
+    const pct = Math.min(100, (summe / D.SPENDENZIEL) * 100);
+    document.getElementById('op-bar-fill').style.width = pct + '%';
+    document.getElementById('op-bar').setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  // ---- Auswahl: Teilwerk-Reiter → Register-Kacheln → Pfeifen des gewählten Registers ----
+  const werkEl = document.getElementById('op-werk');
+  const regsEl = document.getElementById('op-regs');
+  let aktiv = D.TEILWERKE[0].id;
+  let aktivReg = 1; // Principal 8' als Einstieg
+  const LOG_MAX = Math.log2(16 * 30.48), LOG_MIN = Math.log2(0.6);
+
+  function klang(name) {
+    if (/Mixtur|Cymbel/.test(name)) return 'Klangkrone: mehrere kleine Pfeifen pro Ton geben der Orgel Glanz.';
+    if (/Trompete|Posaune|Schalmey/.test(name)) return 'Zungenregister: kräftig und strahlend, wie ein Blasinstrument.';
+    if (/Quinte|Nasard|Terz/.test(name)) return 'Färbt den Klang und mischt sich mit den anderen Registern.';
+    if (/Principal|Octave/.test(name)) return 'Prinzipal: der klare, typische Orgelklang.';
+    return 'Flötenregister: weich, rund und warm.';
+  }
+
+  const regFrei = (reg) => reg.reihen.reduce((n, r) => n + r.pfeifen.filter((p) => p.status === 'frei').length, 0);
+  const regGesamt = (reg) => reg.reihen.reduce((n, r) => n + r.pfeifen.length, 0);
+
+  function kacheln() {
+    regsEl.innerHTML = '';
+    werke[aktiv].forEach((reg, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'astro-op-reg';
+      b.setAttribute('aria-pressed', String(i === aktivReg));
+      const frei = regFrei(reg);
+      b.innerHTML = `<span class="astro-op-reg__name">${reg.name}</span><span class="astro-op-reg__frei">${frei ? frei + ' frei' : 'alle vergeben'}</span>`;
+      b.addEventListener('click', () => { aktivReg = i; zeichnen(); });
+      regsEl.appendChild(b);
+    });
+  }
+
+  function zeichnen() {
+    kacheln();
+    const reg = werke[aktiv][aktivReg];
+    const frei = regFrei(reg), gesamt = regGesamt(reg);
+    werkEl.innerHTML = `<div class="astro-op-detail__head">
+        <div><h3 class="astro-op-detail__title">${reg.name}</h3><p class="astro-op-detail__klang">${klang(reg.name)}</p></div>
+        <span class="astro-op-detail__count"><strong>${frei}</strong> von ${gesamt} Pfeifen frei</span>
+      </div>`;
+    const mehr = reg.reihen.length > 1;
+    for (const reihe of reg.reihen) {
+      const row = document.createElement('div');
+      row.className = 'astro-op-row' + (mehr ? ' astro-op-row--chor' : '');
+      if (mehr) row.insertAdjacentHTML('beforeend', `<span class="astro-op-row__chor">Chor ${reihe.chor}</span>`);
+      const scroller = document.createElement('div');
+      scroller.className = 'astro-op-row__pipes';
+      const rowMax = Math.log2(reihe.pfeifen[0].fuss * 30.48);
+      const rowMin = Math.log2(reihe.pfeifen[reihe.pfeifen.length - 1].fuss * 30.48);
+      const rowScale = Math.max(0, (rowMax - LOG_MIN) / (LOG_MAX - LOG_MIN));
+      const hoch = mehr ? 50 + 30 * rowScale : 70 + 110 * rowScale;
+      for (const p of reihe.pfeifen) {
+        const col = document.createElement('span');
+        col.className = 'astro-op-col';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `astro-op-pipe astro-op-pipe--${p.status}`;
+        b.dataset.id = p.id;
+        const rel = (Math.log2(p.fuss * 30.48) - rowMin) / (rowMax - rowMin || 1);
+        b.style.setProperty('--h', (20 + hoch * rel).toFixed(1) + 'px');
+        b.title = `Ton ${p.ton} · ${statusText[p.status]}`;
+        b.setAttribute('aria-label', `${reg.name}${reihe.chor ? ' Chor ' + reihe.chor : ''}, Ton ${p.ton}, ${statusText[p.status]}`);
+        col.appendChild(b);
+        // Orientierung: nur die C-Töne beschriften
+        if (/^c/i.test(p.ton) && !/^cis/i.test(p.ton)) col.insertAdjacentHTML('beforeend', `<span class="astro-op-col__ton">${p.ton}</span>`);
+        scroller.appendChild(col);
+      }
+      row.appendChild(scroller);
+      werkEl.appendChild(row);
+    }
+  }
+
+  werkEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.astro-op-pipe');
+    if (b) oeffnen(pfeifen.get(b.dataset.id));
+  });
+
+  function teilWaehlen(id) {
+    aktiv = id;
+    document.querySelectorAll('.astro-op-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.teil === id)));
+    document.getElementById('op-teiltext').textContent = D.TEILWERKE.find((x) => x.id === id).text;
+  }
+  document.querySelectorAll('.astro-op-tab').forEach((tab) => {
+    tab.addEventListener('click', () => { teilWaehlen(tab.dataset.teil); aktivReg = 0; zeichnen(); });
+  });
+  teilWaehlen(aktiv);
+
+  document.getElementById('op-zufall').addEventListener('click', () => {
+    const freie = [...pfeifen.values()].filter((p) => p.status === 'frei');
+    if (!freie.length) return;
+    const p = freie[Math.floor(Math.random() * freie.length)];
+    teilWaehlen(p.teil.id);
+    aktivReg = p.ri;
+    zeichnen();
+    const b = werkEl.querySelector(`[data-id="${p.id}"]`);
+    b.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    b.classList.add('astro-op-pipe--flash');
+    setTimeout(() => { b.classList.remove('astro-op-pipe--flash'); oeffnen(p); }, 700);
+  });
+
+  // ---- Dialog ----
+  const dlg = document.getElementById('op-dialog');
+  const body = document.getElementById('op-d-body');
+  document.getElementById('op-d-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  function kopf(p) {
+    document.getElementById('op-d-eyebrow').textContent = `${p.teil.name} · Pfeife ${p.id}`;
+    document.getElementById('op-d-title').textContent = p.register + (p.chor ? ` (Chor ${p.chor})` : '');
+    document.getElementById('op-d-meta').textContent = `Ton ${p.ton} · etwa ${cmFuss(p.fuss)} lang · ${p.stufe.name}`;
+    const pipe = document.getElementById('op-d-pipe');
+    pipe.className = `astro-op-dialog__pipe astro-op-dialog__pipe--${p.status}`;
+  }
+
+  function oeffnen(p) {
+    kopf(p);
+    if (p.status === 'frei') formular(p);
+    else if (p.status === 'mein') bestaetigung(p, meine[p.id]);
+    else {
+      body.innerHTML = `<p class="astro-op-dialog__status">Diese Pfeife ${p.status === 'verg' ? 'hat schon einen Paten oder eine Patin' : 'ist gerade reserviert'}. Danke dafür!</p>
+        <button type="button" class="astro-op-btn astro-op-btn--prim astro-op-btn--full" id="op-d-andere">Andere freie Pfeife vorschlagen</button>`;
+      body.querySelector('#op-d-andere').addEventListener('click', () => { dlg.close(); document.getElementById('op-zufall').click(); });
+    }
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function formular(p) {
+    body.innerHTML = `
+      <form class="astro-op-form" novalidate>
+        <div class="astro-op-form__richt">
+          <span>Richtwert für diese Pfeife</span><strong>${euro(p.stufe.betrag)}</strong>
+        </div>
+        <label>Ihr Spendenbetrag in €
+          <input type="number" name="betrag" min="${D.MINDESTBETRAG}" step="1" value="${p.stufe.betrag}" required inputmode="numeric">
+          <small>Sie können frei wählen, ab ${D.MINDESTBETRAG} €.</small>
+        </label>
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+        <label><span>Widmung <span class="astro-op-opt">(freiwillig)</span></span>
+          <input type="text" name="widmung" maxlength="80" placeholder="z. B. Für unsere Enkelin Lea">
+        </label>
+        <label class="astro-op-check"><input type="checkbox" name="oeffentlich"><span>Mein Name und die Widmung dürfen auf dieser Seite bei der Pfeife stehen.</span></label>
+        <label class="astro-op-check"><input type="checkbox" name="ds" required><span>Ich habe die <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen.</span></label>
+        <p class="astro-op-form__err" hidden></p>
+        <button type="submit" class="astro-op-btn astro-op-btn--prim astro-op-btn--full">Pfeife ${D.RESERVIERUNG_TAGE} Tage reservieren</button>
+      </form>`;
+    const f = body.querySelector('form');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const err = f.querySelector('.astro-op-form__err');
+      const betrag = Number(f.betrag.value);
+      let msg = '';
+      if (!(betrag >= D.MINDESTBETRAG)) msg = `Bitte einen Betrag ab ${D.MINDESTBETRAG} € eingeben.`;
+      else if (!f.name.value.trim()) msg = 'Bitte Ihren Namen eingeben.';
+      else if (!f.email.checkValidity() || !f.email.value) msg = 'Bitte eine gültige E-Mail-Adresse eingeben.';
+      else if (!f.ds.checked) msg = 'Bitte bestätigen Sie die Datenschutzerklärung.';
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      const res = { betrag, datum: Date.now() };
+      meine[p.id] = res; speichern();
+      p.status = 'mein';
+      zeichnen(); fortschritt(); kopf(p);
+      bestaetigung(p, res);
+    });
+  }
+
+  function bestaetigung(p, res) {
+    const zweck = `Orgelpate ${p.id}`;
+    const bis = new Date((res?.datum || Date.now()) + D.RESERVIERUNG_TAGE * 864e5).toLocaleDateString('de-DE');
+    body.innerHTML = `
+      <div class="astro-op-ok">
+        <p class="astro-op-ok__title">Danke! Die Pfeife ist für Sie reserviert, bis ${bis}.</p>
+        <p>Bitte spenden Sie ${res ? euro(res.betrag) : 'Ihren Betrag'} und geben Sie als Verwendungszweck an:</p>
+        <p class="astro-op-ok__zweck">${zweck}</p>
+        <a class="astro-op-btn astro-op-btn--prim astro-op-btn--full" href="${CHURCHDESK}" target="_blank" rel="noopener">Jetzt online spenden</a>
+        <p class="astro-op-ok__oder">oder per Überweisung</p>
+        <dl class="astro-op-ok__bank">
+          <dt>Empfänger</dt><dd>Katholische Kirchengemeinde St. Bonifatius Frankfurt am Main</dd>
+          <dt>IBAN</dt><dd>${IBAN}</dd>
+          <dt>Zweck</dt><dd>${zweck}</dd>
+        </dl>
+        <p class="astro-op-small">Im Entwurf wird keine E-Mail verschickt. Später käme hier eine Bestätigung mit diesen Angaben per Mail.</p>
+        <button type="button" class="astro-op-linkbtn" id="op-d-storno">Reservierung aufheben</button>
+      </div>`;
+    body.querySelector('#op-d-storno').addEventListener('click', () => {
+      delete meine[p.id]; speichern();
+      p.status = 'frei';
+      zeichnen(); fortschritt(); kopf(p); formular(p);
+    });
+  }
+
+  zeichnen();
+  fortschritt();
+</script>
+
+<style is:global>
+.astro-op-draft {
+  background: #fff4d6; color: #5a4300; border-bottom: 1px solid #ecd9a0;
+  padding: 10px 16px; text-align: center; font-size: 14px; line-height: 1.45;
+}
+
+/* HERO */
+.astro-op-hero {
+  position: relative; width: 100vw; left: 50%; margin-left: -50vw;
+  min-height: 460px; display: flex; align-items: center; overflow: hidden;
+  background: linear-gradient(135deg, #012802 0%, #013903 35%, #016006 70%, #024f03 100%);
+  color: #fff;
+}
+.astro-op-hero__pipes { position: absolute; right: -40px; bottom: 0; width: min(620px, 70vw); height: 100%; }
+.astro-op-hero__content { position: relative; max-width: 1180px; width: 100%; margin: 0 auto; padding: 72px 24px; }
+.astro-op-hero__eyebrow { color: #e3c47e; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; margin: 0 0 14px; }
+.astro-op-hero__title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 0 0 18px; color: #fff; }
+.astro-op-hero__sub { font-size: clamp(17px, 2vw, 20px); line-height: 1.55; max-width: 560px; margin: 0 0 28px; color: rgba(255,255,255,.9); }
+.astro-op-hero__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.astro-op-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 16px;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: inherit;
+  transition: transform .15s, background .15s;
+}
+.astro-op-btn:hover { transform: translateY(-1px); }
+.astro-op-btn--prim { background: #9a2d2d; color: #fff; }
+.astro-op-btn--prim:hover { background: #82231f; color: #fff; }
+.astro-op-btn--sec { border-color: rgba(255,255,255,.7); color: #fff; }
+.astro-op-btn--ghost { background: #fff; border-color: #016006; color: #016006; padding: 9px 18px; font-size: 15px; }
+.astro-op-btn--full { width: 100%; }
+
+/* FORTSCHRITT */
+.astro-op-progress { background: #fff; border-bottom: 1px solid #e0d8cf; }
+.astro-op-progress__inner { max-width: 1180px; margin: 0 auto; padding: 28px 24px; }
+.astro-op-progress__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.astro-op-progress__big { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(24px, 3.4vw, 34px); color: #016006; font-weight: 700; }
+.astro-op-progress__lbl { font-size: 14px; color: #6b5c52; }
+.astro-op-progress__bar { height: 14px; background: #e6f4e8; border-radius: 99px; overflow: hidden; }
+.astro-op-progress__bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #016006, #2f8f3a); border-radius: 99px; transition: width .8s ease; }
+
+/* SEKTIONEN */
+.astro-op-sec { background: #f7f3ef; padding: 72px 0; }
+.astro-op-sec--alt { background: #fff; }
+.astro-op-sec__inner { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.astro-op-sec__inner--wide { max-width: 1180px; }
+.astro-op-tag { display: inline-block; background: #e6f4e8; color: #016006; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
+.astro-op-h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4vw, 40px); color: #1e1512; margin: 0 0 14px; line-height: 1.15; }
+.astro-op-lead { font-size: 18px; line-height: 1.6; color: #4a3d35; max-width: 720px; margin: 0 0 28px; }
+.astro-op-small { font-size: 14px; color: #6b5c52; line-height: 1.5; }
+
+.astro-op-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.astro-op-steps li { background: #fff; border: 1px solid #e0d8cf; border-radius: 14px; padding: 24px; box-shadow: 0 4px 20px rgba(30,21,18,.06); }
+.astro-op-steps__nr { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #016006; color: #fff; font-weight: 700; margin-bottom: 12px; }
+.astro-op-steps h3 { margin: 0 0 8px; font-size: 19px; color: #1e1512; }
+.astro-op-steps p { margin: 0; color: #4a3d35; line-height: 1.55; }
+
+/* AUSWAHL */
+.astro-op-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.astro-op-tab {
+  flex: 1 1 160px; text-align: left; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+  background: #f7f3ef; border: 2px solid #e0d8cf; font-family: inherit; color: #1e1512;
+}
+.astro-op-tab[aria-selected="true"] { background: #016006; border-color: #016006; color: #fff; }
+.astro-op-tab__name { display: block; font-weight: 700; font-size: 17px; }
+.astro-op-tab__sub { display: block; font-size: 13px; opacity: .8; }
+
+.astro-op-toolbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.astro-op-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 0; font-size: 14px; color: #4a3d35; }
+.astro-op-legend li { display: flex; align-items: center; gap: 7px; }
+.astro-op-swatch { width: 12px; height: 22px; border-radius: 6px 6px 2px 2px; display: inline-block; }
+
+.astro-op-teiltext { color: #6b5c52; font-style: italic; margin: 12px 0 14px; }
+.astro-op-regs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.astro-op-reg {
+  display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit;
+  background: #fff; border: 1.5px solid #e0d8cf; color: #1e1512; transition: border-color .15s, background .15s;
+}
+.astro-op-reg:hover { border-color: #016006; }
+.astro-op-reg[aria-pressed="true"] { background: #016006; border-color: #016006; color: #fff; }
+.astro-op-reg[aria-pressed="true"] .astro-op-reg__frei { color: #d6ecd8; }
+.astro-op-reg__name { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.astro-op-reg__frei { font-size: 13px; color: #6b5c52; white-space: nowrap; }
+.astro-op-werk { background: linear-gradient(#faf7f3, #f1ebe3); border: 1px solid #e0d8cf; border-radius: 14px; padding: 18px 20px 16px; }
+.astro-op-detail__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 20px; margin-bottom: 6px; }
+.astro-op-detail__title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; margin: 0; color: #1e1512; }
+.astro-op-detail__klang { margin: 2px 0 0; color: #6b5c52; font-size: 15px; }
+.astro-op-detail__count { font-size: 15px; color: #4a3d35; }
+.astro-op-detail__count strong { color: #016006; font-size: 20px; }
+.astro-op-row { position: relative; padding-top: 10px; }
+.astro-op-row--chor + .astro-op-row--chor { margin-top: 4px; }
+.astro-op-row__chor { display: block; font-size: 13px; font-weight: 600; color: #6b5c52; margin-bottom: 2px; }
+.astro-op-row__pipes {
+  display: flex; align-items: flex-end; gap: 2px; overflow-x: auto; padding: 6px 2px 0;
+  scrollbar-width: thin;
+}
+.astro-op-col { flex: 1 0 11px; min-width: 11px; display: flex; flex-direction: column; align-items: stretch; position: relative; padding-bottom: 20px; }
+.astro-op-col::before { /* Windlade */
+  content: ''; position: absolute; left: -1px; right: -1px; bottom: 14px; height: 6px; background: #8a6a4a;
+}
+.astro-op-col__ton { position: absolute; left: 0; bottom: -2px; font-size: 11px; color: #6b5c52; white-space: nowrap; }
+
+/* PFEIFE */
+.astro-op-pipe {
+  width: 100%; height: var(--h); flex: 0 0 auto;
+  border: 0; padding: 0; cursor: pointer; position: relative;
+  border-radius: 7px 7px 1px 1px;
+  transition: transform .12s, filter .12s;
+}
+.astro-op-pipe::after { /* Labium / Mund */
+  content: ''; position: absolute; left: 22%; right: 22%; bottom: 18%; height: 3px;
+  background: rgba(0,0,0,.35); border-radius: 2px;
+}
+.astro-op-pipe--frei, .astro-op-swatch--frei { background: linear-gradient(90deg, #a9aeb3, #eef0f2 45%, #c3c7cb 70%, #9ca1a6); }
+.astro-op-pipe--res, .astro-op-swatch--res { background: repeating-linear-gradient(135deg, #d9b56a 0 4px, #b88a3a 4px 8px); cursor: default; }
+.astro-op-pipe--verg, .astro-op-swatch--verg { background: linear-gradient(90deg, #013903, #2f8f3a 45%, #016006); cursor: default; }
+.astro-op-pipe--mein, .astro-op-swatch--mein { background: linear-gradient(90deg, #6e1d1d, #c24a4a 45%, #9a2d2d); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #9a2d2d; }
+.astro-op-pipe--frei:hover, .astro-op-pipe--frei:focus-visible { transform: translateY(-4px); filter: brightness(1.05) drop-shadow(0 3px 4px rgba(1,96,6,.35)); outline: 2px solid #016006; outline-offset: 1px; }
+.astro-op-pipe--res:hover, .astro-op-pipe--verg:hover { filter: brightness(1.1); }
+.astro-op-pipe--flash { animation: astro-op-flash .35s ease-in-out 2; outline: 3px solid #9a2d2d; }
+@keyframes astro-op-flash { 50% { transform: translateY(-10px); } }
+
+.astro-op-hint { display: none; font-size: 13px; color: #6b5c52; margin-top: 10px; }
+
+/* RICHTWERTE */
+.astro-op-prices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+.astro-op-price { background: #fff; border: 1px solid #e0d8cf; border-radius: 14px; padding: 18px 14px; text-align: center; }
+.astro-op-price__name { display: block; font-weight: 700; color: #1e1512; font-size: 15px; }
+.astro-op-price__betrag { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; color: #016006; margin: 6px 0 4px; }
+.astro-op-price__info { display: block; font-size: 13px; color: #6b5c52; }
+
+/* FAQ */
+.astro-op-faq details { border-bottom: 1px solid #e0d8cf; padding: 16px 0; }
+.astro-op-faq summary { cursor: pointer; font-weight: 700; font-size: 17px; color: #1e1512; }
+.astro-op-faq p { margin: 10px 0 0; color: #4a3d35; line-height: 1.6; }
+
+/* DIALOG */
+.astro-op-dialog {
+  position: fixed; inset: 0; margin: auto; height: fit-content;
+  width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 32px); border: 0; border-radius: 18px;
+  padding: 26px 24px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.3); color: #1e1512;
+}
+.astro-op-dialog::backdrop { background: rgba(1,40,2,.55); }
+.astro-op-dialog__close { position: absolute; top: 12px; right: 12px; background: none; border: 0; cursor: pointer; color: #6b5c52; padding: 6px; }
+.astro-op-dialog__head { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 18px; padding-right: 28px; }
+.astro-op-dialog__pipe { width: 22px; height: 70px; flex: 0 0 22px; border-radius: 10px 10px 2px 2px; position: relative; }
+.astro-op-dialog__pipe span { position: absolute; left: 25%; right: 25%; bottom: 18%; height: 4px; background: rgba(0,0,0,.35); border-radius: 2px; }
+.astro-op-dialog__pipe--frei { background: linear-gradient(90deg, #a9aeb3, #eef0f2 45%, #c3c7cb 70%, #9ca1a6); }
+.astro-op-dialog__pipe--res { background: repeating-linear-gradient(135deg, #d9b56a 0 4px, #b88a3a 4px 8px); }
+.astro-op-dialog__pipe--verg { background: linear-gradient(90deg, #013903, #2f8f3a 45%, #016006); }
+.astro-op-dialog__pipe--mein { background: linear-gradient(90deg, #6e1d1d, #c24a4a 45%, #9a2d2d); }
+.astro-op-dialog__eyebrow { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #016006; font-weight: 700; }
+.astro-op-dialog__title { margin: 2px 0 4px; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; }
+.astro-op-dialog__meta { margin: 0; color: #6b5c52; font-size: 14px; }
+.astro-op-dialog__status { line-height: 1.55; margin: 0 0 18px; }
+
+.astro-op-form { display: grid; gap: 14px; }
+.astro-op-form label { display: grid; gap: 5px; font-weight: 600; font-size: 15px; }
+.astro-op-form input[type="text"], .astro-op-form input[type="email"], .astro-op-form input[type="number"] {
+  font: inherit; font-weight: 400; padding: 11px 12px; border: 1.5px solid #d4c9bd; border-radius: 10px; width: 100%; box-sizing: border-box;
+}
+.astro-op-form input:focus { outline: 2px solid #016006; border-color: #016006; }
+.astro-op-form small { font-weight: 400; color: #6b5c52; font-size: 13px; }
+.astro-op-opt { font-weight: 400; color: #6b5c52; }
+.astro-op-form .astro-op-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; line-height: 1.45; }
+.astro-op-check input { margin-top: 3px; width: 17px; height: 17px; flex: 0 0 auto; accent-color: #016006; }
+.astro-op-form__richt { display: flex; justify-content: space-between; align-items: center; background: #e6f4e8; border-radius: 10px; padding: 12px 14px; }
+.astro-op-form__richt strong { font-size: 20px; color: #016006; }
+.astro-op-form__err { color: #9a2d2d; font-weight: 600; margin: 0; }
+
+.astro-op-ok__title { font-weight: 700; font-size: 18px; color: #016006; margin-top: 0; }
+.astro-op-ok__zweck { font-family: ui-monospace, Menlo, monospace; background: #f7f3ef; border: 1px dashed #b88a3a; border-radius: 10px; padding: 10px; text-align: center; font-size: 17px; font-weight: 700; }
+.astro-op-ok__oder { text-align: center; color: #6b5c52; font-size: 14px; margin: 14px 0 6px; }
+.astro-op-ok__bank { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 15px; }
+.astro-op-ok__bank dt { color: #6b5c52; }
+.astro-op-ok__bank dd { margin: 0; font-weight: 600; }
+.astro-op-linkbtn { background: none; border: 0; color: #9a2d2d; text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; padding: 0; }
+
+@media (max-width: 860px) {
+  .astro-op-steps { grid-template-columns: 1fr; }
+  .astro-op-prices { grid-template-columns: repeat(2, 1fr); }
+  .astro-op-col { flex: 0 0 12px; }
+  .astro-op-hint { display: block; }
+  .astro-op-werk { padding: 14px 12px 12px; }
+}
+@media (max-width: 560px) {
+  .astro-op-progress__nums { grid-template-columns: 1fr 1fr; }
+  .astro-op-progress__nums > div:first-child { grid-column: 1 / -1; }
+  .astro-op-sec { padding: 52px 0; }
+  .astro-op-hero { min-height: 400px; }
+  .astro-op-hero__content { padding: 56px 16px; }
+  .astro-op-sec__inner, .astro-op-progress__inner { padding-left: 16px; padding-right: 16px; }
+}
+</style>
