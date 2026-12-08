@@ -536,3 +536,7 @@
 # Jubiläumsseite 100 Jahre Pfarrkirche (Briefing: Kurzadresse /100). Rundgang-Prototyp liegt unter /100-jahre/rundgang/.
 /100                   /100-jahre/                                  301
 /100/                  /100-jahre/                                  301
+
+# Tippfehler im gedruckten Pfarrbrief (Dez. 2026): /meineboni/ statt /meinboni/ – Beitragsseite „Ihr St. Bonifatius“.
+/meineboni             /meinboni/                                   301
+/meineboni/            /meinboni/                                   301
