@@ -33,7 +33,7 @@ const { sparten = [] } = Astro.props;
           )}
           {b.items && b.items.length > 0 && !b.ohneDetails && (
             <details class="astro-jub-sp__more">
-              <summary>Alle Termine und Infos</summary>
+              <summary>Alle Termine und weiterführende Informationen</summary>
               <ul class="astro-jub-sp__rows">
                 {b.items.map((i) => (
                   <li class="astro-jub-sp__row">
@@ -44,6 +44,7 @@ const { sparten = [] } = Astro.props;
                     <div class="astro-jub-sp__what">
                       <h3 class="astro-jub-sp__title">{i.href ? <a href={i.href}>{i.titel}</a> : i.titel}</h3>
                       {(Array.isArray(i.text) ? i.text : i.text ? [i.text] : []).map((t) => <p class="astro-jub-sp__text">{t}</p>)}
+                      {i.link && <p class="astro-jub-sp__text"><a class="astro-jub-sp__link" href={i.link.href} target="_blank" rel="noopener">{i.link.text}<span class="astro-jub-sr"> (öffnet in neuem Tab)</span></a></p>}
                       {i.offen && <p class="astro-jub-sp__open">{i.offen}</p>}
                     </div>
                   </li>
@@ -94,6 +95,7 @@ const { sparten = [] } = Astro.props;
 .astro-jub-sp__media{position:relative;display:grid;gap:3px;min-height:280px;background:var(--bf-bg-alt)}
 .astro-jub-sp__media img{display:block;width:100%;height:100%;object-fit:cover}
 .astro-jub-sp__media img.is-contain{object-fit:contain;height:auto;align-self:center}
+.astro-jub-sp__link{color:var(--bf-accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .astro-jub-sp__extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
 .astro-jub-sp__extra img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:10px}
 .astro-jub-sp__ph{display:flex;align-items:center;justify-content:center;min-height:280px;background:linear-gradient(135deg,#efe7de 0%,#e3d4c6 100%)}

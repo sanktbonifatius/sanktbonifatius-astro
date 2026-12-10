@@ -37,7 +37,7 @@ const seo = SEO_STATIC['/100-jahre/'];
 // Quelle der Inhalte: „Arbeitsstand.pdf" (Protokolle 16.04. und 23.06.2026) + Briefing. Nur
 // besuchertaugliche Angaben — keine Verantwortlichen, kein interner Status. Mit „vorbehaltlich"/
 // „Termin folgt" gekennzeichnet, was im Arbeitsstand noch offen oder nur Idee ist.
-// ⚠️ ZEITRAUM: Januar bis November 2027 (Auftakt So 24.01.; Höhepunkt Pontifikalamt So 08.08.; danach Saxophonorchester 04.09. und Boni-Dinner Okt./Nov.).
+// ⚠️ ZEITRAUM: ganzes Jahr 2027 (Auftakt So 24.01.; Höhepunkt Pontifikalamt So 08.08.; danach Saxophonorchester 04.09. und Boni-Dinner Okt./Nov.).
 // Programmsparten nach Werners Gliederung (03.10.2026): je Sparte Foto, Überschrift, Teaser; die
 // Einzeltermine klappen auf (`items`). Fotos: `fotos: [{src, alt}]` — leer = Platzhalter „Foto folgt"
 // (Fotos liegen lokal unter public/uploads/2027/jubilaeum/, Handbuch 1g). Items ohne `datum` zeigen
@@ -77,7 +77,7 @@ const sparten = [
     ] },
   { id: 'mitmachen', kurz: 'Mitmachen', slot: 'mitmachen', items: [] },
   { id: 'kultur', kurz: 'Kultur', label: 'Kultur', titel: 'Der Kirchraum klingt',
-    teaser: 'Neue Musik für Saxophon, Haydns sieben letzte Worte und das Frankfurter Saxophonorchester: drei Abende, an denen unsere Kirche klingt.',
+    teaser: 'Drei Abende, an denen unsere Kirche erklingt: Neue Kompositionen für Saxophon, ein Streicherkonzert (mit Musik von Haydn) und das Frankfurter Saxophonorchester.',
     fotos: [{ src: IMG + 'kultur.webp', alt: 'Silberne Orgelpfeifen der Orgel von St. Bonifatius, grün und violett angestrahlt', h: 935 }],
     vorschau: [
       { wann: 'So 31.01.2027', was: 'Kompositionsnetzwerk Saxophon' },
@@ -103,7 +103,7 @@ const sparten = [
     fotos: [{ src: IMG + 'bonbistro.webp', alt: 'Abendstimmung vor dem Schülercafé ORCA: orange Fassade mit leuchtender Aufschrift „Bon Bistro“, Lichterkette, Tische mit Kerzen und Weingläsern, im Hintergrund der Kirchturm', w: 1400, h: 933 }],
     vorschau: [
       { wann: 'Fr 12.02., 12.03., 09.04., 14.05. und 04.06.2027', was: 'BonBistro im Schülercafé ORCA' },
-      { wann: 'Oktober/November 2027', was: 'Ran an den Kochlöffel – Das perfekte Boni-Dinner 2027' },
+      { wann: 'Oktober/November 2027', was: 'Ran an den Kochlöffel – Das perfekte Boni-Dinner' },
     ],
     fakten: ['BonBistro ab Fr 12.02.2027 · 19:30 Uhr', 'Boni-Dinner Oktober/November 2027'],
     items: [
@@ -113,26 +113,25 @@ const sparten = [
       { datum: 'Fr 14.05.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: die Gottesdienst-Teams', von: '2027-05-14', kurz: 'Fr 14.05.', ueb: 'BonBistro (Gottesdienst-Teams)' },
       { datum: 'Fr 04.06.2027', zeit: 'ab 19:30 Uhr', ort: 'Schülercafé ORCA, Holbeinstraße 70', titel: 'BonBistro – es laden ein: die Frauen-Gruppen', von: '2027-06-04', kurz: 'Fr 04.06.', ueb: 'BonBistro (Frauen-Gruppen)' },
       { titel: 'Eine überraschende Begegnung am Schweizer Platz', offen: 'Infos folgen zu gegebener Zeit.' },
-      { datum: 'Oktober/November 2027', ort: 'jeweils bei den Gastgebern aus der Dinner-Gruppe', titel: 'Ran an den Kochlöffel – Das perfekte Boni-Dinner 2027',
+      { datum: 'Oktober/November 2027', ort: 'jeweils bei den Gastgebern aus der Dinner-Gruppe', titel: 'Ran an den Kochlöffel – Das perfekte Boni-Dinner',
         text: [
-          'Werde selbst zum Gastgeber, kreiere dein eigenes Menü und überrasche deine Mitstreiter mit Genuss und Kreativität. Fünf Menschen, fünf Abende und jede Menge Spannung: Wer zaubert das beste Menü und holt sich die meisten Punkte? Sei dabei, fiebere mit und finde heraus, wer in Sachsenhausen den Kochlöffel am besten schwingt!',
-          'Anmeldung über ChurchDesk bis 01.07.2027.',
-        ] },
+          'Werde selbst zum Gastgeber, kreiere dein eigenes Menü und überrasche deine Mitstreiter mit Genuss und Kreativität. Fünf Menschen, fünf Abende und jede Menge Spannung: Wer zaubert das beste Menü und holt sich die meisten Punkte? Sei dabei und finde heraus, wer in Sachsenhausen den Kochlöffel am besten schwingt! Anmeldung über ChurchDesk bis zum 01.07.2027',
+          'Alle weiteren Informationen zum Ablauf und Konzept findest du direkt im Anmeldelink. Wir freuen uns auf dich!',
+        ],
+        link: { href: 'https://forms.churchdesk.com/f/xs1laSE_Iq', text: 'Hier anmelden' } },
     ] },
   { id: 'generation', kurz: 'Nächste Generation', label: 'Für Kinder und Jugendliche', titel: 'Die nächste Generation feiert den Hl. Bonifatius',
-    teaser: 'Auch die Jüngsten und die Jugendlichen feiern mit: Der Kindergarten führt das Bonifatius-Musical auf, und die Jugendkirche ist für einen Beitrag angefragt. Was genau kommt, verraten wir bald.',
+    teaser: 'Auch die Jüngsten feiern mit: Der Kindergarten führt im Familiengottesdienst das Bonifatius-Musical auf.',
     fotos: [
       { src: IMG + 'familie-kinder.webp', alt: 'Ein Kleinkind mit Strohhut läuft lachend mit ausgestreckten Armen auf eine Frau zu' },
       { src: IMG + 'jugend-gruppe.webp', alt: 'Eine Gruppe Jugendlicher liegt lachend im Kreis auf einer Decke im Gras, von oben fotografiert', h: 1050 },
     ],
     vorschau: [
       { wann: 'So 20.06.2027', was: 'Bonifatius-Musical (Kindergarten)' },
-      { wann: 'Termin folgt', was: 'Beitrag der Jugendkirche' },
     ],
-    fakten: ['So 20.06.2027 · 11 Uhr', 'Jugendkirche: Termin folgt'],
+    fakten: ['So 20.06.2027 · 11 Uhr'],
     items: [
       { datum: 'So 20.06.2027', zeit: '11 Uhr', titel: 'Familiengottesdienst mit dem Kindergarten: Bonifatius-Musical', von: '2027-06-20', kurz: 'So 20.06.', ueb: 'Bonifatius-Musical (Kindergarten)', text: 'Aufführung des Bonifatius-Musicals im Gottesdienst mit dem Kindergarten.' },
-      { titel: 'Beitrag der Jugendkirche', offen: 'Format und Termin stehen noch nicht fest.' },
     ] },
   { id: 'entdecken', kurz: 'Kirche entdecken', label: 'Entdecken', titel: 'Die Kirche mit neuen Augen',
     teaser: 'Unsere Pfarrkirche mit neuen Augen: In der Kirche zeigt eine Ausstellung mit Zeitstrahl und historischen Bildern ein bewegtes Jahrhundert. Und unser Virtueller Kirchenführer zeigt Ihre Kirche aus ganz neuen Blickwinkeln, mit Infos zu Orten und Kunstwerken, der Schatzkammer und der Heiligenwand mit Texten und Videos von Gemeindemitgliedern. Er ist schon zur Hälfte begehbar und wird laufend erweitert.',
@@ -161,7 +160,7 @@ const sparten = [
 // Terminübersicht (vor den FAQ) = alle Items mit `von`, automatisch aus den Sparten; Items ohne
 // Termin erscheinen nur in der Fußzeile „Termin folgt".
 const termine = sparten.flatMap((b) => b.items.filter((i) => i.von).map((i) => ({ ...i, anker: b.id })));
-const termineOffen = ['Überraschende Begegnung am Schweizer Platz', 'Beitrag der Jugendkirche', 'Boni-Dinner: einzelne Abende', 'Virtueller Kirchenführer'];
+const termineOffen = ['Überraschende Begegnung am Schweizer Platz', 'Boni-Dinner: einzelne Abende', 'Virtueller Kirchenführer'];
 
 // PDFs: `pdf: '/uploads/2027/jubilaeum/<datei>.pdf'` eintragen, sobald die Datei vorliegt.
 const downloads = [
