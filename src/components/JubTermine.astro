@@ -46,7 +46,7 @@ const heute = new Date().toISOString().slice(0, 10);
 </script>
 
 <style is:global>
-.astro-jub-ter{background:var(--bf-bg)}
+.astro-jub-ter{background:var(--bf-bg);scroll-margin-top:72px} /* Hero-Schnellwahl #termine: Überschrift nicht unter der festen Nav */
 .astro-jub-ter__list{list-style:none;margin:0 auto;padding:0;max-width:960px;columns:2;column-gap:40px}
 .astro-jub-ter__item{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--bf-border);break-inside:avoid;align-items:baseline}
 .astro-jub-ter__date{font-family:var(--jub-serif);font-size:16px;font-weight:700;color:var(--bf-accent);line-height:1.3}
