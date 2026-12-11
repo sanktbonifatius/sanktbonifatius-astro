@@ -20,6 +20,7 @@ export const WS = {
   einladung:
     'Das NOX Wasserhäuschen und die Pfarrei Sankt Bonifatius laden euch zum gemeinsamen Singen und netten Beisammensein ein. Wir freuen uns auf einen besinnlichen, wundervollen Abend mit euch.',
   eintritt: 'Eintritt frei',
+  liedtexte: 'Liedtexte erhaltet ihr vor Ort in Papier- oder digitaler Form.',
   angebot: ['Glühwein vom Winzer', 'Heißer Apfelwein', 'Leckere Suppe'],
   // Nur Link, keine eingebettete Karte (keine Datenübertragung an Google beim Seitenaufruf)
   routeUrl:

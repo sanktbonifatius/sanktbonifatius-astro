@@ -48,7 +48,7 @@ export const GET: APIRoute = () => {
     `DTEND;TZID=Europe/Berlin:${d}T${t(WS.ende)}`,
     `SUMMARY:${esc(WS.titel)}`,
     `LOCATION:${esc(`${WS.ort}, ${WS.strasse}, ${WS.plz} ${WS.stadt}`)}`,
-    `DESCRIPTION:${esc(`${WS.einladung}\n\n${WS.eintritt}.\n\nFür euer leibliches Wohl ist gesorgt: ${WS.angebot.join(', ')}.\n\n${WS.seitenUrl}`)}`,
+    `DESCRIPTION:${esc(`${WS.einladung}\n\n${WS.eintritt}. ${WS.liedtexte}\n\nFür euer leibliches Wohl ist gesorgt: ${WS.angebot.join(', ')}.\n\n${WS.seitenUrl}`)}`,
     `URL:${WS.seitenUrl}`,
     'END:VEVENT',
     'END:VCALENDAR',

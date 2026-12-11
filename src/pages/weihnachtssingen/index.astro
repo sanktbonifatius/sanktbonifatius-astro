@@ -51,6 +51,7 @@ const seo = SEO_STATIC['/weihnachtssingen/'];
         <span>{WS.ort}</span><span class="astro-ws__punkt" aria-hidden="true">·</span><span>{WS.strasse}</span><span class="astro-ws__punkt" aria-hidden="true">·</span><span>{WS.plz} {WS.stadtteil}</span>
       </p>
       <p class="astro-ws__eintritt">{WS.eintritt}</p>
+      <p class="astro-ws__liedtexte">{WS.liedtexte}</p>
 
       <div class="astro-ws__aktionen">
         <a class="astro-ws__btn astro-ws__btn--voll" href="/weihnachtssingen/kalender.ics" download="weihnachtssingen-nox.ics">
@@ -128,7 +129,8 @@ const seo = SEO_STATIC['/weihnachtssingen/'];
 .astro-ws__termin-zeile{display:flex;flex-wrap:wrap;row-gap:10px;justify-content:center;align-items:stretch;margin:0;font-weight:900;text-transform:uppercase;font-size:clamp(18px,4.6vw,44px);line-height:1.05}
 .astro-ws__termin-zelle{flex:0 0 auto;padding:0 clamp(10px,2.4vw,26px);white-space:nowrap}
 .astro-ws__termin-zelle + .astro-ws__termin-zelle{border-left:2px solid #fff}
-.astro-ws__eintritt{margin:0 auto clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,1.9vw,22px)}
+.astro-ws__liedtexte{max-width:34em;margin:0 auto clamp(28px,4vw,40px);font-size:clamp(16px,1.6vw,18px);line-height:1.5}
+.astro-ws__eintritt{margin:0 auto 10px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,1.9vw,22px)}
 .astro-ws__adresse{margin:0 auto 14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(13px,1.5vw,17px);line-height:1.6}
 .astro-ws__punkt{margin:0 .5em}
 
