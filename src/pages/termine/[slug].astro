@@ -54,14 +54,29 @@ const church = CHURCH[m.church] || m.church || '';
 const place = [m.location, church && !(m.location || '').includes(church) ? church : ''].filter(Boolean).join(', ');
 const metaParts = [dateText, m.times, place].filter(Boolean); // kompakte Meta-Zeile
 const heroStyle = event.image ? `background-image:url('${event.image}')` : '';
+// Plakat-Termine: Das Terminbild ist selbst ein Plakat (Titel, Datum, Ort schon im Bild). Dann
+// zeigen wir es ganz, ohne Abdunkeln und ohne Überschrift darüber (Wunsch Werner, 2026-12-11);
+// die H1 bleibt für Suchmaschinen/Screenreader unsichtbar erhalten. Wert = Hintergrundfarbe
+// passend zum Bildrand, damit das Bild nahtlos in die volle Breite übergeht.
+const PLAKAT_TERMINE = {
+  'grosses-weihnachtssingen-am-nox': '#ac1424',
+};
+const plakatBg = event.image ? PLAKAT_TERMINE[slug] : undefined;
 ---
 <Base seo={seo} title={title}>
-  <header class={`astro-evd-hero${event.image ? '' : ' astro-evd-hero--plain'}`} style={heroStyle}>
-    <div class="astro-evd-hero__inner">
-      <p class="astro-evd-hero__eyebrow">Termin</p>
-      <h1 class="astro-evd-hero__title">{title}</h1>
-    </div>
-  </header>
+  {plakatBg ? (
+    <header class="astro-evd-plakat" style={`background-color:${plakatBg}`}>
+      <img class="astro-evd-plakat__img" src={event.image} alt="" width="1500" height="1000" fetchpriority="high" />
+      <h1 class="astro-evd-sr">{title}</h1>
+    </header>
+  ) : (
+    <header class={`astro-evd-hero${event.image ? '' : ' astro-evd-hero--plain'}`} style={heroStyle}>
+      <div class="astro-evd-hero__inner">
+        <p class="astro-evd-hero__eyebrow">Termin</p>
+        <h1 class="astro-evd-hero__title">{title}</h1>
+      </div>
+    </header>
+  )}
 
   <section class="astro-evd">
     <div class="astro-evd__inner">
@@ -91,6 +106,10 @@ const heroStyle = event.image ? `background-image:url('${event.image}')` : '';
 .astro-evd-hero__eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-gold-deco);margin:0 0 12px}
 .astro-evd-hero__title{font-family:'Playfair Display',serif;font-weight:700;line-height:1.1;color:#fff;
   font-size:clamp(32px,4.6vw,56px);margin:0;max-width:900px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+/* Plakat-Termine: Bild ganz sichtbar, unter der festen Navigation (80px), ohne Abdunkeln */
+.astro-evd-plakat{position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;padding-top:80px;line-height:0}
+.astro-evd-plakat__img{display:block;width:100%;max-width:960px;height:auto;margin:0 auto}
+.astro-evd-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .astro-evd{background:#fff;padding:40px 0 64px}
 .astro-evd__inner{max-width:760px;margin:0 auto;padding:0 24px}
 .astro-evd__subtitle{font-family:'Playfair Display',serif;font-size:clamp(19px,2.2vw,24px);line-height:1.4;
