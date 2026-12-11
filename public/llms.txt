@@ -1,7 +1,7 @@
 # Pfarrei Sankt Bonifatius Frankfurt
 > Katholische Pfarrei in Frankfurt am Main (Sachsenhausen und Oberrad) mit vier Kirchorten. Angebote: Gottesdienste, Taufe, Trauung, Erstkommunion, Firmung, Beichte, Krankensalbung, Begleitung im Trauerfall, Ehrenamt, Gemeinschaft und katholische Kitas.
 
-Stand: 26. November 2026
+Stand: 11. Dezember 2026
 
 ## Ueber uns
 Die Pfarrei Sankt Bonifatius gehoert zum Bistum Limburg und begleitet Menschen in allen Lebensphasen - von der Taufe bis zur Beerdigung. Wir sind offen fuer Zugezogene, Familien, spirituell Suchende und Menschen in Lebenswenden.
@@ -38,6 +38,7 @@ Die Pfarrei Sankt Bonifatius gehoert zum Bistum Limburg und begleitet Menschen i
 - /bonfamily/ - BonFamily: Familienprogramm, Kinder- und Familiengottesdienste
 - /kontakt/engagement/ - Ehrenamtliches Engagement
 - /engagiert-leben/ - Soziales: Kleider Cafe, Offener Kuehlschrank, Hilfenetz, Sozialberatung
+- /weihnachtssingen/ - Grosses Weihnachtssingen am NOX Wasserhaeuschen (Holbeinstrasse 63, 60596 Frankfurt-Sachsenhausen): Dienstag, 22. Dezember 2026, 18-19 Uhr, Eintritt frei, Kooperation mit dem NOX
 
 ## Pfarrei
 - /ueberuns/pastoralteam/ - Das Pastoralteam: Priester, Diakone, Gemeindereferenten
