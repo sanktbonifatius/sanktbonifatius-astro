@@ -65,12 +65,24 @@ export const QR_LINKS = {
     quelle: 'brief-gutscheinheft',
     kampagne: 'baby-eltern-2026',
   },
-  // Plakat „Großes Weihnachtssingen am NOX" (Auftrag Werner, 2026-12-11), Ziel ist die
-  // Veranstaltungsseite /weihnachtssingen/. Druckvorlage des Codes: public/uploads/2026/12/
-  // qr-weihnachtssingen.svg/.png. TODO: Zeile in Franks Excel nachtragen.
+  // „Großes Weihnachtssingen am NOX" (Auftrag Werner, 2026-12-11), Ziel ist die
+  // Veranstaltungsseite /weihnachtssingen/. Ursprünglich fürs Plakat angelegt; seit 2026-12-12
+  // wird dieser Code über die Social-Media-Kanäle beworben (Werner) — das Plakat bekommt den
+  // eigenen Code 'weihnachtssingen-plakat' (unten), damit sich beide Wege getrennt zählen lassen.
+  // Druckvorlage: public/uploads/2026/12/qr-weihnachtssingen.svg/.png.
+  // TODO: Zeile in Franks Excel nachtragen.
   'weihnachtssingen': {
+    titel: 'Social Media Großes Weihnachtssingen am NOX',
+    aktiv: true, // Werner, 2026-12-12: läuft über Social Media
+    ziel: '/weihnachtssingen/',
+    quelle: 'social-media',
+    kampagne: 'weihnachtssingen-nox-2026',
+  },
+  // Eigener Code nur fürs Plakat (Auftrag Werner, 2026-12-12). Druckvorlage:
+  // public/uploads/2026/12/qr-weihnachtssingen-plakat.svg/.png. TODO: Zeile in Franks Excel nachtragen.
+  'weihnachtssingen-plakat': {
     titel: 'Plakat Großes Weihnachtssingen am NOX',
-    aktiv: true, // Werner, 2026-12-11: Code kommt aufs Plakat
+    aktiv: true, // Werner, 2026-12-12: Code kommt aufs Plakat
     ziel: '/weihnachtssingen/',
     quelle: 'plakat',
     kampagne: 'weihnachtssingen-nox-2026',
