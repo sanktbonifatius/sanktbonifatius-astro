@@ -8,7 +8,18 @@
 // Alle Fotos liegen als <img> im Dokument (nicht als CSS-Hintergrund, Checkliste Abschnitt 3);
 // nur das erste lädt mit hoher Priorität, die übrigen lazy.
 const IMG = '/uploads/startseite/';
+// ADVENT (vorübergehend, Werner 2026-12-13): zusätzliche Lasche „Advent" VOR den vier Kirchorten,
+// beim Laden sichtbar (Adventskranz im Altarraum von St. Bonifatius), Dreiklang „… Mitten im
+// Advent." Nach Weihnachten auf `false` setzen — dann ist alles wie vorher. Kontrast: eigener
+// Verlauf (.astro-hn--advent), am 2026-12-13 bei 375/1024/1200/1440 px nachgemessen (WCAG AA).
+const ADVENT = true;
+const DREIKLANG = ADVENT
+  ? ['Mitten in Frankfurt.', 'Mitten im Leben.', 'Mitten im Advent.']
+  : ['Mitten in Frankfurt.', 'Mitten im Leben.', 'Mitten im Glauben.'];
+const adventLasche = { id: 'ad', name: 'Advent', img: 'hero-advent2', mobil: 'hero-advent2-mobil', w: 1600, h: 1067,
+  advent: true, alt: 'Adventskranz mit drei brennenden violetten Kerzen vor dem warm beleuchteten Altar mit Kreuz in St. Bonifatius' };
 const orte = [
+  ...(ADVENT ? [adventLasche] : []),
   { id: 'bo', name: 'St. Bonifatius', img: 'hero-pfarrkirche', w: 1600, h: 1066,
     alt: 'Luftbild der Pfarrkirche St. Bonifatius in Sachsenhausen, dahinter die Frankfurter Skyline' },
   { id: 'hj', name: 'Herz Jesu', img: 'hero-herzjesu-drohne', w: 1600, h: 900,
@@ -18,11 +29,11 @@ const orte = [
     alt: 'Luftbild der St.-Wendel-Kirche in Sachsenhausen mit rundem Steinbau und freistehendem Turm, dahinter die Frankfurter Skyline' },
 ];
 ---
-<section class="astro-hn" id="astro-hn" aria-labelledby="astro-hn-h1" data-ort="bo">
+<section class={'astro-hn' + (ADVENT ? ' astro-hn--advent' : '')} id="astro-hn" aria-labelledby="astro-hn-h1" data-ort={orte[0].id}>
   <div class="astro-hn__bgs">
     {orte.filter((o) => o.img).map((o, i) => (
-      <picture class={`astro-hn__pic astro-hn__pic--${o.id}${i === 0 ? ' is-on' : ''}`} data-ort={o.id}>
-        <source media="(max-width:860px)" srcset={`${IMG}${o.img}-800.webp`} type="image/webp" />
+      <picture class={`astro-hn__pic astro-hn__pic--${o.advent ? 'advent' : o.id}${i === 0 ? ' is-on' : ''}`} data-ort={o.id}>
+        <source media="(max-width:860px)" srcset={`${IMG}${o.mobil || o.img + '-800'}.webp`} type="image/webp" />
         <img src={`${IMG}${o.img}-1600.webp`} width={o.w} height={o.h} alt={i === 0 ? o.alt : ''} data-alt={o.alt}
           loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
       </picture>
@@ -41,7 +52,7 @@ const orte = [
     <div class="astro-hn__txt">
       <h1 id="astro-hn-h1">
         <span class="astro-hn__eyebrow"><span class="astro-hn__et"><span class="astro-hn__dk">Katholische </span>Pfarrei Sankt Bonifatius Frankfurt<span class="astro-hn__dk"> · Sachsenhausen &amp; Oberrad</span></span></span>
-        <span>Mitten in Frankfurt.</span><span>Mitten im Leben.</span><span>Mitten im Glauben.</span>
+        {DREIKLANG.map((z) => <span>{z}</span>)}
       </h1>
       <p class="astro-hn__lead">Vier Kirchen, offen für alle, die suchen, feiern, fragen oder mit anpacken.</p>
     </div>
@@ -124,6 +135,30 @@ const orte = [
   .astro-hn__orte button{flex:none;width:auto;writing-mode:horizontal-tb;transform:none;font-size:12px;letter-spacing:.02em;padding:6px 9px;min-height:36px;border:1px solid rgba(255,255,255,.2);border-radius:14px 0 0 14px}
   .astro-hn__orte button:first-child{border-top:1px solid rgba(255,255,255,.2)}
   .astro-hn__orte button[aria-pressed="true"]{box-shadow:none;border-color:var(--hn-gold)}
+}
+
+/* ADVENT: Foto (3:2) mit hell angestrahlter Wand und hellen Vorhängen, unten dunkle Altarstufen.
+   Ohne Farbverstärkung (sonst brennt die Wand aus). Desktop: ganzes Foto in voller Höhe rechts,
+   linker Rand läuft weich ins Dunkle aus → Dreiklang steht auf dunklem Grund neben dem Kranz.
+   Verläufe kontrastgeprüft (WCAG AA, auch die kleine goldene Zeile). */
+.astro-hn__pic--advent img{filter:none;object-position:50% 100%}
+@media (min-width:861px){
+  .astro-hn__pic--advent img{width:auto;height:100%;max-width:none;inset:0 0 0 auto;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%);mask-image:linear-gradient(90deg,transparent 0,#000 10%)}
+}
+.astro-hn--advent[data-ort="ad"]::after{background:
+  linear-gradient(90deg,rgba(20,10,2,.70) 0%,rgba(20,10,2,.56) 42%,rgba(20,10,2,0) 55%),
+  linear-gradient(0deg,rgba(20,10,2,.35) 0%,rgba(20,10,2,0) 55%)}
+/* Advent: Eyebrow wie am Handy gekürzt, damit sie nicht über Kerzen/helle Wand läuft und der
+   dunkle Verlauf schmal bleiben kann (Werner: „links zu viel abgedunkelt", 2026-12-13). */
+.astro-hn--advent[data-ort="ad"] h1 .astro-hn__dk{display:none}
+@media (max-width:860px){
+  .astro-hn__pic--advent img{object-position:50% 100%}
+  .astro-hn--advent[data-ort="ad"]::after{background:linear-gradient(0deg,rgba(20,10,2,.88) 0%,rgba(20,10,2,.62) 50%,rgba(20,10,2,.10) 100%)}
+  /* Fünf statt vier Laschen: etwas kompakter, damit sie in einer Reihe bleiben (sonst rutscht
+     „St. Wendel" in eine zweite Reihe über das Foto). Höhe 36 px bleibt. */
+  .astro-hn--advent .astro-hn__orte{gap:3px;padding-left:4px}
+  .astro-hn--advent .astro-hn__orte button{font-size:11.5px;padding:6px 7px;letter-spacing:0}
 }
 
 @media (prefers-reduced-motion:reduce){.astro-hn__pic{transition:none}}
