@@ -6,6 +6,10 @@
 // (Standard: w.otto@sanktbonifatius.de, bis auf Weiteres). Ohne SMTP-Konfiguration läuft ein
 // DEV-Modus: das PDF wird unter ./.evp-eingaben/ gespeichert (gitignored).
 //
+// Unterlagen (seit 2026-12-13): freiwillig hochgeladene Dateien im Feld `unterlagen` (PDF/JPG/PNG,
+// Fotos verkleinert der Browser vorher) werden zusätzlich an dieselbe Mail angehängt. Grenzen:
+// max. 10 Dateien, zusammen 4,5 MB (Netlify-Funktionen nehmen pro Anfrage nur ca. so viel an).
+//
 // Datenschutz: Formularinhalte werden NIE geloggt (console.* nur ohne Personendaten).
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
@@ -24,6 +28,22 @@ const EMPFAENGER_STD = 'w.otto@sanktbonifatius.de';
 const MIN_AUSFUELLZEIT_MS = 3000;
 // Absicherung gegen übergroße Eingaben (KDG-Daten, Mail-Größe)
 const MAX_FELDLAENGE = 500;
+const MAX_DATEIEN = 10;
+const MAX_GESAMT_BYTES = 4.5 * 1024 * 1024;
+const ERLAUBTE_TYPEN: Record<string, string> = {
+  pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+};
+
+/** Prüft Dateiendung + Anfangsbytes (PDF/JPEG/PNG), damit nur echte Dokumente angehängt werden. */
+function dateiTyp(name: string, kopf: Uint8Array): string | null {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (!ERLAUBTE_TYPEN[ext]) return null;
+  const istPdf = kopf[0] === 0x25 && kopf[1] === 0x50 && kopf[2] === 0x44 && kopf[3] === 0x46; // %PDF
+  const istJpg = kopf[0] === 0xff && kopf[1] === 0xd8;
+  const istPng = kopf[0] === 0x89 && kopf[1] === 0x50 && kopf[2] === 0x4e && kopf[3] === 0x47;
+  if (ext === 'pdf' ? istPdf : ext === 'png' ? istPng : istJpg) return ERLAUBTE_TYPEN[ext];
+  return null;
+}
 
 function istBot(d: Record<string, string>): boolean {
   if (d.webseite?.trim()) return true;
@@ -59,7 +79,7 @@ function personText(d: Record<string, string>, p: string): string {
 }
 
 /** Lesbarer Mailtext als Kurzfassung (das vollständige Formular liegt als PDF im Anhang). */
-function mailText(d: Record<string, string>): string {
+function mailText(d: Record<string, string>, unterlagen: string[]): string {
   const z = (label: string, v?: string) => (v && v.trim() ? `${label}: ${v.trim()}\n` : '');
   return (
     'Neue Angaben zum Ehevorbereitungsprotokoll über sanktbonifatius.de/evp\n' +
@@ -73,16 +93,22 @@ function mailText(d: Record<string, string>): string {
     z('Gewünscht mit', d.seelsorger) +
     '\n— Kontakt für Rückfragen —\n' +
     z('Telefon', d.kontakt_telefon) +
-    z('E-Mail', d.kontakt_email)
+    z('E-Mail', d.kontakt_email) +
+    '\n— Hochgeladene Unterlagen —\n' +
+    (unterlagen.length
+      ? unterlagen.map((n) => `- ${n}\n`).join('') + '(im Anhang; Fehlendes wird nachgereicht)\n'
+      : 'keine – werden nachgereicht bzw. zum Traugespräch mitgebracht\n')
   );
 }
 
 export const POST: APIRoute = async ({ request }) => {
   // 1) Daten einlesen (FormData), Feldlängen begrenzen
   let d: Record<string, string>;
+  const dateien: File[] = [];
   try {
     const fd = await request.formData();
     d = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, MAX_FELDLAENGE) : '']));
+    for (const v of fd.getAll('unterlagen')) if (v instanceof File && v.size > 0) dateien.push(v);
   } catch {
     return jsonAntwort(false, 'Die Daten konnten nicht gelesen werden.', 400);
   }
@@ -100,6 +126,25 @@ export const POST: APIRoute = async ({ request }) => {
   if (!/^\S+@\S+\.\S+$/.test((d.kontakt_email || '').trim())) {
     return jsonAntwort(false, 'Bitte eine gültige E-Mail-Adresse für Rückfragen angeben.', 400);
   }
+
+  // 3b) Unterlagen prüfen (freiwillig): Anzahl, Gesamtgröße, nur echte PDF/JPG/PNG
+  if (dateien.length > MAX_DATEIEN) {
+    return jsonAntwort(false, `Bitte höchstens ${MAX_DATEIEN} Unterlagen auf einmal hochladen.`, 400);
+  }
+  if (dateien.reduce((a, f) => a + f.size, 0) > MAX_GESAMT_BYTES) {
+    return jsonAntwort(false, 'Die Unterlagen sind zusammen zu groß (höchstens 4 MB). Bitte reichen Sie einzelne Dateien später nach.', 413);
+  }
+  const anlagen: { filename: string; content: Buffer; contentType: string }[] = [];
+  for (const [i, f] of dateien.entries()) {
+    const buf = Buffer.from(await f.arrayBuffer());
+    const typ = dateiTyp(f.name, buf.subarray(0, 4));
+    if (!typ) {
+      return jsonAntwort(false, `Die Datei „${f.name.slice(0, 80)}" ist kein PDF, JPG oder PNG. Bitte entfernen Sie sie.`, 400);
+    }
+    const name = (f.name || 'datei').replace(/[^\wäöüÄÖÜß.-]+/g, '_').slice(-80);
+    anlagen.push({ filename: `Unterlage_${i + 1}_${name}`, content: buf, contentType: typ });
+  }
+  const unterlagenNamen = anlagen.map((a) => a.filename);
 
   // 4) PDF erzeugen
   let pdfBytes: Uint8Array;
@@ -125,6 +170,8 @@ export const POST: APIRoute = async ({ request }) => {
       const ziel = path.join(dir, `${Date.now()}_${dateiname}`);
       fs.writeFileSync(ziel, pdfBytes);
       fs.writeFileSync(path.join(dir, `${Date.now()}_${dateinameA3}`), a3Bytes);
+      fs.writeFileSync(path.join(dir, `${Date.now()}_mailtext.txt`), mailText(d, unterlagenNamen));
+      for (const a of anlagen) fs.writeFileSync(path.join(dir, `${Date.now()}_${a.filename}`), a.content);
       console.warn('[evp] DEV-Modus: keine SMTP-Daten — PDF gespeichert unter', ziel);
       return jsonAntwort(true, 'Angaben verarbeitet (Testmodus: PDF lokal gespeichert, kein Mailversand).');
     } catch {
@@ -145,10 +192,11 @@ export const POST: APIRoute = async ({ request }) => {
       to: E.EVP_TO || EMPFAENGER_STD,
       replyTo: d.kontakt_email.trim(),
       subject: `Ehevorbereitungsprotokoll: ${nm(d, 'mann')} / ${nm(d, 'frau')}`,
-      text: mailText(d),
+      text: mailText(d, unterlagenNamen),
       attachments: [
         { filename: dateiname, content: Buffer.from(pdfBytes), contentType: 'application/pdf' },
         { filename: dateinameA3, content: Buffer.from(a3Bytes), contentType: 'application/pdf' },
+        ...anlagen,
       ],
     });
     return jsonAntwort(true, 'Vielen Dank! Ihre Angaben sind eingegangen. Wir melden uns bei Ihnen.');

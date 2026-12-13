@@ -1,10 +1,18 @@
 ---
 // Liste der mitzubringenden Dokumente — steht nur auf der Dankeseite nach dem Versenden (EvpForm);
 // auf der Begrüßungsseite bewusst nicht (wirkt dort erschlagend). Eigene Klassen `astro-evpm`.
+// Seit 2026-12-13 zusätzlich im Upload-Block von Schritt 3 (Prop `kompakt`: ohne Überschrift/Intro,
+// als aufklappbare Liste neben dem Datei-Upload).
+interface Props { kompakt?: boolean; titel?: string; intro?: string }
+const {
+  kompakt = false,
+  titel = 'Bitte bringen Sie zum Traugespräch folgende Dokumente mit.',
+  intro = 'Wenn die Unterlagen Ihnen noch nicht vorliegen, können sie auch nachgereicht werden.',
+} = Astro.props;
 ---
-<div class="astro-evpm">
-  <h2 class="astro-evpm__h2">Bitte bringen Sie zum Traugespräch folgende Dokumente mit.</h2>
-  <p class="astro-evpm__intro">Wenn die Unterlagen Ihnen noch nicht vorliegen, können sie auch nachgereicht werden.</p>
+<div class={`astro-evpm${kompakt ? ' astro-evpm--kompakt' : ''}`}>
+  {!kompakt && <h2 class="astro-evpm__h2">{titel}</h2>}
+  {!kompakt && <p class="astro-evpm__intro" id="astro-evpm-intro">{intro}</p>}
 
   <h3 class="astro-evpm__h3">Für alle</h3>
   <ul class="astro-evpm__list">
@@ -39,5 +47,7 @@
 .astro-evpm__list li{margin:0 0 6px;padding-left:4px}
 .astro-evpm__list li::marker{color:#9a2d2d}
 .astro-evpm__foot{font-size:15.5px;color:#3d3530;line-height:1.55;margin:20px 0 0}
-@media(max-width:600px){.astro-evpm{padding:20px 16px}}
+.astro-evpm--kompakt{padding:4px 0 0;box-shadow:none;background:transparent}
+.astro-evpm--kompakt .astro-evpm__h3:first-child{margin-top:8px}
+@media(max-width:600px){.astro-evpm{padding:20px 16px}.astro-evpm--kompakt{padding:4px 0 0}}
 </style>

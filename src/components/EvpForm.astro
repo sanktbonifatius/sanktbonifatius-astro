@@ -11,6 +11,12 @@
 // Bedienung: 3 Schritte (Bräutigam → Braut → Absenden), ohne JavaScript sind alle Schritte sichtbar.
 // Bedingte Felder: Attribut data-if="feldname=Wert|Wert2" (per Skript ein-/ausgeblendet; ausgeblendete
 // Felder sind deaktiviert und werden nicht übertragen).
+//
+// Unterlagen-Upload (seit 2026-12-13, Wunsch Werner): Schritt 3 hat einen freiwilligen Block
+// „Unterlagen" (Taufbuchauszug usw., Liste aus EvpMitbringen). Dateien werden im Skript gesammelt
+// (mehrmals auswählen möglich, z. B. jedes Handyfoto einzeln), Fotos vor dem Senden im Browser
+// verkleinert (max. 2000 px, JPEG) und als Feld `unterlagen` mitgeschickt; die API hängt sie an die
+// EVP-Mail an. Grenze insgesamt 4 MB — Netlify-Funktionen nehmen pro Anfrage nur ca. 4,5 MB an.
 
 import EvpMitbringen from './EvpMitbringen.astro';
 
@@ -268,6 +274,25 @@ const konfessionen = [
         </fieldset>
 
         <fieldset class="astro-evp__fs">
+          <legend class="astro-evp__legend">Unterlagen (freiwillig)</legend>
+          <p class="astro-evp__hint">Sie können Ihre Unterlagen gleich hier mitschicken &#8211; als PDF oder Foto. Was noch fehlt, reichen Sie einfach später nach oder bringen es zum Traugespräch mit.</p>
+          <details class="astro-evp__docs">
+            <summary>Welche Unterlagen werden benötigt?</summary>
+            <EvpMitbringen kompakt />
+          </details>
+          <div class="astro-evp__up">
+            <input type="file" id="astro-evp-files" class="astro-evp__file" name="unterlagen" accept=".pdf,application/pdf,image/jpeg,image/png" multiple />
+            <label for="astro-evp-files" class="astro-evp__btn astro-evp__btn--ghost astro-evp__upbtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Dateien auswählen
+            </label>
+            <small class="astro-evp__upinfo">PDF, JPG oder PNG &#8211; mehrmals auswählen ist möglich. Fotos werden automatisch verkleinert. Zusammen bis 4 MB.</small>
+            <ul class="astro-evp__files" id="astro-evp-filelist" aria-live="polite"></ul>
+            <p class="astro-evp__uperr" id="astro-evp-uperr" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="astro-evp__fs">
           <legend class="astro-evp__legend">Kontakt für Rückfragen</legend>
           <div class="astro-evp__grid">
             <label class="astro-evp__f">E-Mail-Adresse *<input type="email" name="kontakt_email" required autocomplete="email" /></label>
@@ -293,7 +318,8 @@ const konfessionen = [
     <div class="astro-evp__done" id="astro-evp-done" hidden>
       <h2 class="astro-evp__h2">Vielen Dank!</h2>
       <p>Ihre Angaben sind bei uns eingegangen. Wir melden uns bei Ihnen.</p>
-      <div class="astro-evp__done-mb"><EvpMitbringen /></div>
+      <p class="astro-evp__done-files" id="astro-evp-done-files" hidden></p>
+      <div class="astro-evp__done-mb"><EvpMitbringen titel="Diese Unterlagen werden benötigt" intro="Was Sie noch nicht mitgeschickt haben, können Sie nachreichen oder zum Traugespräch mitbringen." /></div>
     </div>
   </div>
 </section>
@@ -347,6 +373,24 @@ const konfessionen = [
 .astro-evp__done-mb{margin:26px 0 0;border:1px solid #ece3d8;border-radius:14px}
 .astro-evp__done-mb .astro-evpm{box-shadow:none}
 .astro-evp__done p{font-size:17px;color:#3d3530;margin:10px 0 0}
+.astro-evp__docs{background:#f7f3ef;border-radius:10px;padding:0 16px;margin:0 0 16px}
+.astro-evp__docs summary{cursor:pointer;font-size:15px;font-weight:600;color:#9a2d2d;min-height:46px;display:flex;align-items:center}
+.astro-evp__docs[open]{padding-bottom:14px}
+.astro-evp__up{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 18px}
+.astro-evp__file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.astro-evp__upbtn{display:inline-flex;align-items:center;gap:10px}
+.astro-evp__file:focus-visible+.astro-evp__upbtn{outline:3px solid #f3b8b8;outline-offset:2px}
+.astro-evp__upinfo{display:block}
+.astro-evp__files{list-style:none;margin:4px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}
+.astro-evp__files:empty{display:none}
+.astro-evp__files li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7f3ef;border-radius:8px;padding:6px 6px 6px 14px;font-size:15px;color:#2c2420}
+.astro-evp__files li span{overflow-wrap:anywhere}
+.astro-evp__files li em{font-style:normal;color:#6b5c52;font-size:13.5px;white-space:nowrap;margin-left:6px}
+.astro-evp__rm{flex:none;min-width:44px;min-height:44px;border:none;border-radius:8px;background:transparent;color:#9a2d2d;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.astro-evp__rm:hover{background:#efe4dc}
+.astro-evp__rm:focus-visible{outline:3px solid #f3b8b8}
+.astro-evp__uperr{margin:0;color:#c62828;font-size:14.5px}
+.astro-evp__done-files{font-weight:600}
 .astro-evp__hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 /* Mit Skript: nur der aktuelle Schritt ist sichtbar */
 .astro-evp--js .astro-evp__step{display:none}
@@ -362,6 +406,7 @@ const konfessionen = [
   .astro-evp__steps li{flex-direction:column;gap:4px;padding:8px 6px;font-size:12.5px;text-align:center}
   .astro-evp__nav{flex-direction:column-reverse}
   .astro-evp__btn{width:100%}
+  .astro-evp__upbtn{justify-content:center}
 }
 </style>
 
@@ -440,6 +485,73 @@ const konfessionen = [
     else show(cur - 1);
   });
 
+  // ── Unterlagen-Upload: Dateien sammeln, Liste zeigen, Fotos vor dem Senden verkleinern ──
+  const MAX_GESAMT = 4 * 1024 * 1024;      // Netlify nimmt pro Anfrage nur ca. 4,5 MB an
+  const MAX_DATEIEN = 10;
+  const ERLAUBT = /\.(pdf|jpe?g|png)$/i;
+  const fileInput = document.getElementById('astro-evp-files');
+  const fileList  = document.getElementById('astro-evp-filelist');
+  const upErr     = document.getElementById('astro-evp-uperr');
+  let gewaehlt = [];
+
+  const mb = function(b){ return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1024 / 1024).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB'; };
+  function upFehler(t){ upErr.hidden = !t; upErr.textContent = t || ''; }
+
+  function renderFiles(){
+    fileList.innerHTML = '';
+    gewaehlt.forEach(function(f, i){
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = f.name;
+      const gr = document.createElement('em');
+      gr.textContent = '(' + mb(f.size) + ')';
+      name.appendChild(gr);
+      const rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'astro-evp__rm'; rm.textContent = 'Entfernen';
+      rm.setAttribute('aria-label', f.name + ' entfernen');
+      rm.addEventListener('click', function(){ gewaehlt.splice(i, 1); renderFiles(); upFehler(''); });
+      li.appendChild(name); li.appendChild(rm);
+      fileList.appendChild(li);
+    });
+  }
+
+  fileInput.addEventListener('change', function(){
+    upFehler('');
+    Array.from(fileInput.files || []).forEach(function(f){
+      if(!ERLAUBT.test(f.name) && !/^(application\/pdf|image\/(jpeg|png))$/.test(f.type)){
+        upFehler('„' + f.name + '" hat ein anderes Format. Bitte nur PDF, JPG oder PNG.'); return;
+      }
+      if(gewaehlt.length >= MAX_DATEIEN){ upFehler('Bitte höchstens ' + MAX_DATEIEN + ' Dateien auswählen.'); return; }
+      if(!gewaehlt.some(function(g){ return g.name === f.name && g.size === f.size; })) gewaehlt.push(f);
+    });
+    fileInput.value = '';
+    renderFiles();
+  });
+
+  // Foto (JPG/PNG) auf max. 2000 px Kantenlänge als JPEG verkleinern; bei Fehler Original behalten.
+  function verkleinern(f){
+    if(!/^image\/(jpeg|png)$/.test(f.type) || f.size < 600 * 1024) return Promise.resolve(f);
+    return new Promise(function(resolve){
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = function(){
+        const k = Math.min(1, 2000 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){
+          if(!b || b.size >= f.size) return resolve(f);
+          resolve(new File([b], f.name.replace(/\.(png|jpe?g)$/i, '') + '.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(f); };
+      img.src = url;
+    });
+  }
+
   function setMsg(ok, text){
     msg.hidden = false;
     msg.style.background = ok ? '#e8f5e9' : '#ffebee';
@@ -455,8 +567,29 @@ const konfessionen = [
     btn.textContent = 'Wird gesendet…';
     try {
       updateConditions();
-      const res = await fetch('/api/evp-anmeldung', { method: 'POST', body: new FormData(form) }).then(function(r){ return r.json(); });
+      const fd = new FormData(form);
+      fd.delete('unterlagen');
+      let dateien = [];
+      if(gewaehlt.length){
+        btn.textContent = 'Unterlagen werden vorbereitet…';
+        dateien = await Promise.all(gewaehlt.map(verkleinern));
+        const summe = dateien.reduce(function(a, f){ return a + f.size; }, 0);
+        if(summe > MAX_GESAMT){
+          setMsg(false, 'Die Unterlagen sind zusammen zu groß (' + mb(summe) + ', erlaubt sind 4 MB). Bitte entfernen Sie einzelne Dateien und reichen Sie diese später nach.');
+          fileList.scrollIntoView({ block: 'center' });
+          btn.disabled = false; btn.textContent = 'Angaben versenden';
+          return;
+        }
+        dateien.forEach(function(f){ fd.append('unterlagen', f, f.name); });
+        btn.textContent = 'Wird gesendet…';
+      }
+      const res = await fetch('/api/evp-anmeldung', { method: 'POST', body: fd }).then(function(r){ return r.json(); });
       if(res && res.success){
+        const df = document.getElementById('astro-evp-done-files');
+        if(dateien.length){
+          df.textContent = dateien.length === 1 ? 'Ihre Unterlage ist ebenfalls angekommen.' : 'Ihre ' + dateien.length + ' Unterlagen sind ebenfalls angekommen.';
+          df.hidden = false;
+        }
         form.hidden = true;
         document.getElementById('astro-evp-steps').hidden = true;
         document.getElementById('astro-evp-done').hidden = false;
