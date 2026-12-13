@@ -1,39 +1,174 @@
 ---
-// Abschluss-Kontakt-Band „Jetzt Kontakt aufnehmen" (WP-Block `tr-kontakt`). Eigene Klassen
-// `astro-tr-kontakt`. Inhalt 1:1 aus WP-Seite 47394. id="tr-kontakt" als Sprungziel aus dem Hero-Button.
+// Kontaktfenster „Jetzt Kontakt aufnehmen" der Seite „Kirchliche Trauung". Eigene Klassen `astro-tr-kontakt`.
+// id="tr-kontakt" als Sprungziel aus Hero-Button und Anmeldeschritt 1.
+//
+// Seit 2026-12-13 (Werner): Kontaktformular (Name, E-Mail, Nachricht Pflicht; Telefon freiwillig)
+// statt reiner Mail-Buttons. ÜBERMITTLUNG wie Willkommen/Taufe (Handbuch 13b): eigene API-Route
+// `/api/trauung-kontakt` (src/pages/api/trauung-kontakt.ts) schickt per SMTP
+// (formular@mail.sanktbonifatius.de) eine Text-Mail ans Zentrale Pfarrbüro (info@, via TRAUUNG_TO
+// überschreibbar). Alternative: Mail-Link aufs Pfarrbüro.
+// Datenschutz: method="post" auch ohne JavaScript — Eingaben landen NIE in der URL.
+//
+// 🔑 Feldnamen (tr_name, tr_email, tr_telefon, tr_nachricht) sind VERTRAG mit der API-Route.
 ---
 <section class="astro-tr-kontakt" id="tr-kontakt">
   <div class="astro-tr-kontakt__inner">
-    <p class="astro-tr-kontakt__eyebrow">Sakrament der Ehe</p>
-    <h2>Jetzt Kontakt aufnehmen</h2>
-    <p class="astro-tr-kontakt__sub">
-      Wir freuen uns auf Ihre Nachricht. Das Zentrale Pfarrb&uuml;ro steht Ihnen f&uuml;r alle Fragen
-      rund um Ihre kirchliche Trauung zur Verf&uuml;gung. Unser Pastoralteam beantwortet Ihre Fragen
-      pers&ouml;nlich und begleitet Sie herzlich auf dem Weg zu Ihrer Trauung.
-    </p>
-    <div class="astro-tr-kontakt__actions">
-      <a class="astro-tr-kontakt__btn" href="mailto:pfarrer@sanktbonifatius.de">Per E-Mail schreiben</a>
-      <a class="astro-tr-kontakt__btn astro-tr-kontakt__btn--ghost" href="/kontakt/pfarrbuero/">Zum Pfarrb&uuml;ro</a>
+    <div class="astro-tr-kontakt__head">
+      <p class="astro-tr-kontakt__eyebrow">Sakrament der Ehe</p>
+      <h2>Jetzt Kontakt aufnehmen</h2>
+      <p class="astro-tr-kontakt__sub">
+        Schreiben Sie uns &#8211; gern schon mit Ihrem Wunschtermin und Kirchort. Das Zentrale
+        Pfarrb&uuml;ro leitet Ihre Anfrage weiter, und ein Seelsorger meldet sich bei Ihnen.
+      </p>
     </div>
-    <p class="astro-tr-kontakt__note">
-      Weitere <a href="/segen-sakramente/">Kasualien und Gottesdienste</a> der Pfarrei finden Sie auf unserer Website.
+
+    <div class="astro-tr-kontakt__done" id="tr-danke" tabindex="-1">
+      <p class="astro-tr-kontakt__done-hl">Herzlichen Dank f&uuml;r Ihre Nachricht!</p>
+      <p>Ein Seelsorger meldet sich bald bei Ihnen.</p>
+    </div>
+    <div class="astro-tr-kontakt__fail" id="tr-fehler" tabindex="-1">
+      <p>Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie uns an <a href="mailto:info@sanktbonifatius.de">info@sanktbonifatius.de</a>.</p>
+    </div>
+
+    <form id="astro-tr-form" class="astro-tr-kontakt__form" method="post" action="/api/trauung-kontakt" novalidate>
+      <div class="astro-tr-kontakt__grid">
+        <label class="astro-tr-kontakt__f">
+          <span>Name <span class="astro-tr-kontakt__req" aria-hidden="true">*</span></span>
+          <input type="text" name="tr_name" autocomplete="name" maxlength="120" required />
+        </label>
+        <label class="astro-tr-kontakt__f">
+          <span>E-Mail <span class="astro-tr-kontakt__req" aria-hidden="true">*</span></span>
+          <input type="email" name="tr_email" autocomplete="email" maxlength="160" required />
+        </label>
+        <label class="astro-tr-kontakt__f astro-tr-kontakt__f--wide">
+          <span>Telefon <span class="astro-tr-kontakt__opt">(freiwillig)</span></span>
+          <input type="tel" name="tr_telefon" autocomplete="tel" maxlength="40" />
+        </label>
+        <label class="astro-tr-kontakt__f astro-tr-kontakt__f--wide">
+          <span>Ihre Nachricht <span class="astro-tr-kontakt__req" aria-hidden="true">*</span></span>
+          <textarea name="tr_nachricht" rows="5" maxlength="4000" required placeholder="z. B. Wunschtermin, Kirchort, Ihre Fragen …"></textarea>
+        </label>
+      </div>
+
+      <p class="astro-tr-kontakt__privacy">
+        <span class="astro-tr-kontakt__req" aria-hidden="true">*</span> Pflichtfeld. Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten.
+        Mehr in der <a href="/datenschutz/#formulare">Datenschutzerkl&auml;rung</a>.
+      </p>
+
+      <button type="submit" class="astro-tr-kontakt__submit">Nachricht senden</button>
+      <div class="astro-tr-kontakt__msg" id="astro-tr-msg" role="status" aria-live="polite"></div>
+
+      <!-- Anti-Spam wie Willkommen/Taufe: Honeypot + Zeit-Check (Server verwirft still). -->
+      <div class="astro-tr-kontakt__hp" aria-hidden="true">
+        <label>Bitte dieses Feld leer lassen<input type="text" name="webseite" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <input type="hidden" name="astro_ts" id="astro-tr-ts" value="" />
+    </form>
+
+    <p class="astro-tr-kontakt__alt">
+      Lieber direkt per E-Mail? Schreiben Sie an das Zentrale Pfarrb&uuml;ro:
+      <a href="mailto:info@sanktbonifatius.de">info@sanktbonifatius.de</a>
     </p>
   </div>
 </section>
 
 <style is:global>
-.astro-tr-kontakt{position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;background:linear-gradient(135deg,#4a2e1a,#3a2315);padding:72px 0;text-align:center;overflow:hidden;scroll-margin-top:96px}
-.astro-tr-kontakt__inner{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 40px}
-.astro-tr-kontakt__eyebrow{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:rgba(255,255,255,.65);font-size:.95rem;margin:0 0 12px;letter-spacing:.04em}
-.astro-tr-kontakt h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,44px);color:#fff;margin:0 0 20px;font-weight:700}
-.astro-tr-kontakt__sub{color:rgba(255,255,255,.82);font-size:1.05rem;max-width:600px;margin:0 auto 36px;line-height:1.7}
-.astro-tr-kontakt__actions{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
-.astro-tr-kontakt__btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:50px;font-size:16px;font-weight:700;text-decoration:none;background:#fff;color:#9a2d2d;transition:background .2s,color .2s}
-.astro-tr-kontakt__btn:hover{background:#f3e7d4;color:#7e2424}
-.astro-tr-kontakt__btn--ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-.astro-tr-kontakt__btn--ghost:hover{background:rgba(255,255,255,.12);color:#fff}
-.astro-tr-kontakt__note{color:rgba(255,255,255,.65);font-size:.92rem;margin:30px 0 0}
-.astro-tr-kontakt__note a{color:#c8a96e;text-decoration:none;font-weight:600}
-.astro-tr-kontakt__note a:hover{text-decoration:underline}
-@media(max-width:600px){.astro-tr-kontakt{padding:56px 0}.astro-tr-kontakt__inner{padding:0 20px}}
+.astro-tr-kontakt{background:#ede4d5;padding:72px 0;scroll-margin-top:96px}
+.astro-tr-kontakt__inner{max-width:720px;margin:0 auto;padding:0 24px}
+.astro-tr-kontakt__head{text-align:center;margin:0 0 30px}
+.astro-tr-kontakt__eyebrow{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#6f5c30;font-size:.95rem;margin:0 0 10px;letter-spacing:.04em}
+.astro-tr-kontakt h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,40px);color:#1e1512;margin:0 0 14px;font-weight:700}
+.astro-tr-kontakt__sub{color:#5a4a3a;font-size:1.02rem;max-width:600px;margin:0 auto;line-height:1.7}
+.astro-tr-kontakt__form{background:#fff;border-radius:14px;padding:30px 28px 32px;display:flex;flex-direction:column;gap:20px;box-shadow:0 8px 28px rgba(30,21,18,.06)}
+.astro-tr-kontakt__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 18px}
+.astro-tr-kontakt__f{display:flex;flex-direction:column;font-size:15px;font-weight:600;color:#3d3530;gap:6px}
+.astro-tr-kontakt__f--wide{grid-column:1 / -1}
+.astro-tr-kontakt__req{color:#9a2d2d}
+.astro-tr-kontakt__opt{font-weight:400;color:#746753}
+.astro-tr-kontakt__f input,.astro-tr-kontakt__f textarea{font-family:inherit;font-size:16px;font-weight:400;color:#2c2420;padding:12px;border:1px solid #b9ab99;border-radius:8px;background:#fff;min-height:48px}
+.astro-tr-kontakt__f textarea{resize:vertical}
+.astro-tr-kontakt__f input:focus,.astro-tr-kontakt__f textarea:focus{outline:none;border-color:#9a2d2d;box-shadow:0 0 0 3px rgba(154,45,45,.18)}
+.astro-tr-kontakt__f [aria-invalid="true"]{border-color:#b71c1c}
+.astro-tr-kontakt__privacy{font-size:14px;line-height:1.55;color:#4a3f37;margin:0}
+.astro-tr-kontakt__privacy a,.astro-tr-kontakt__alt a{color:#9a2d2d;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.astro-tr-kontakt__submit{display:block;width:100%;min-height:54px;padding:16px;border:none;border-radius:50px;background:#9a2d2d;color:#fff;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:background .2s}
+.astro-tr-kontakt__submit:hover{background:#7e2424}
+.astro-tr-kontakt__submit:focus-visible{outline:3px solid #2c2420;outline-offset:3px}
+.astro-tr-kontakt__submit:disabled{opacity:.65;cursor:default}
+.astro-tr-kontakt__msg:empty{display:none}
+.astro-tr-kontakt__msg{padding:14px 16px;border-radius:8px;font-size:15px;line-height:1.5}
+.astro-tr-kontakt__msg--ok{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
+.astro-tr-kontakt__msg--err{background:#ffebee;border:1px solid #ef9a9a;color:#b71c1c}
+.astro-tr-kontakt__alt{text-align:center;color:#5a4a3a;font-size:15px;line-height:1.6;margin:22px 0 0}
+/* Rückmeldung ohne JavaScript: API leitet auf #tr-danke bzw. #tr-fehler zurück → per :target einblenden. */
+.astro-tr-kontakt__done,.astro-tr-kontakt__fail{display:none;border-radius:12px;padding:20px 22px;margin:0 0 20px;font-size:16px;line-height:1.5;scroll-margin-top:100px}
+.astro-tr-kontakt__done{background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20}
+.astro-tr-kontakt__fail{background:#ffebee;border:1px solid #ef9a9a;color:#b71c1c}
+.astro-tr-kontakt__fail a{color:inherit;font-weight:600;text-decoration:underline}
+.astro-tr-kontakt__done:target,.astro-tr-kontakt__fail:target{display:block}
+.astro-tr-kontakt__done p,.astro-tr-kontakt__fail p{margin:0}
+.astro-tr-kontakt__done-hl{font-weight:700;margin:0 0 4px!important}
+.astro-tr-kontakt__done:target ~ .astro-tr-kontakt__form{display:none}
+.astro-tr-kontakt__hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){
+  .astro-tr-kontakt{padding:56px 0}
+  .astro-tr-kontakt__inner{padding:0 16px}
+  .astro-tr-kontakt__form{padding:22px 16px 24px}
+  .astro-tr-kontakt__grid{grid-template-columns:1fr}
+}
 </style>
+
+<script>
+(function () {
+  const form = document.getElementById('astro-tr-form') as HTMLFormElement | null;
+  if (!form) return;
+  const msg = document.getElementById('astro-tr-msg') as HTMLElement;
+  const btn = form.querySelector('.astro-tr-kontakt__submit') as HTMLButtonElement;
+  const ts = document.getElementById('astro-tr-ts') as HTMLInputElement;
+  if (ts) ts.value = String(Date.now());
+
+  function setMsg(ok: boolean, text: string) {
+    msg.className = 'astro-tr-kontakt__msg ' + (ok ? 'astro-tr-kontakt__msg--ok' : 'astro-tr-kontakt__msg--err');
+    msg.textContent = text;
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    // Pflichtfelder prüfen und das erste leere/ungültige Feld markieren.
+    const pflicht = Array.from(form.querySelectorAll('[required]')) as (HTMLInputElement | HTMLTextAreaElement)[];
+    let erstes: HTMLElement | null = null;
+    for (const el of pflicht) {
+      const ok = el.value.trim() !== '' && el.checkValidity();
+      el.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !erstes) erstes = el;
+    }
+    if (erstes) {
+      setMsg(false, 'Bitte füllen Sie Name, E-Mail (gültige Adresse) und Nachricht aus.');
+      erstes.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet …';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      }).then((r) => r.json());
+      if (res && res.success) {
+        setMsg(true, res.data || 'Herzlichen Dank für Ihre Nachricht!');
+        form.reset();
+        if (ts) ts.value = String(Date.now());
+      } else {
+        setMsg(false, (res && res.data) || 'Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.');
+      }
+    } catch {
+      setMsg(false, 'Verbindungsfehler. Bitte versuchen Sie es noch einmal oder schreiben Sie uns an info@sanktbonifatius.de.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Nachricht senden';
+    }
+  });
+})();
+</script>

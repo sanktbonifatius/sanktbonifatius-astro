@@ -28,6 +28,7 @@ pnpm-debug.log*
 .baby-eingaben/
 .evp-eingaben/
 .jubilaeum-eingaben/
+.trauung-eingaben/
 
 # macOS-specific files
 .DS_Store

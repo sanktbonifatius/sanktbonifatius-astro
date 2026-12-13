@@ -1,0 +1,52 @@
+---
+// „Die Vorzüge einer kirchlichen Trauung" — eigene Sektion seit 2026-12-13 (Werner: Vorteile
+// zusammenfassen, andere Farbe als der Info-Abschnitt). Ersetzt die frühere 7-Punkte-Liste in
+// TrauungInfo.astro; Inhalte daraus zu vier Kacheln verdichtet. Eigene Klassen `astro-tr-vor`.
+// Hintergrund: mittleres Karamellbraun (2026-12-13 auf Wunsch Werner aufgehellt; weißer Text ≥ 4,5:1).
+const VORTEILE = [
+  { icon: 'person', title: 'Pers&ouml;nlich begleitet',
+    text: 'Ein Mitglied unseres Seelsorgeteams nimmt sich Zeit f&uuml;r Vorbereitung und Beratung &#8211; mit langj&auml;hriger Erfahrung.' },
+  { icon: 'feder', title: 'Gemeinsam gestaltet',
+    text: 'Eigene Liedw&uuml;nsche, biblische Lesungen und eine pers&ouml;nlich auf Sie abgestimmte Ansprache.' },
+  { icon: 'kirche', title: 'Der passende Rahmen',
+    text: 'Stille Zeremonie im kleinen Kreis oder festliche Trauungsmesse &#8211; in drei Kirchen mit eigener Atmosph&auml;re.' },
+  { icon: 'herz', title: 'Ohne Kosten',
+    text: 'F&uuml;r die kirchliche Trauung entstehen keine Kosten. Sie sind mit der Kirchensteuer abgegolten.' },
+];
+const ICONS: Record<string, string> = {
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  feder: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  kirche: '<path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M10 21v-5h4v5"/><path d="M3 21h18"/>',
+  herz: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+};
+---
+<section class="astro-tr-vor">
+  <div class="astro-tr-vor__inner">
+    <h2 class="astro-tr-vor__title">Die Vorz&uuml;ge einer kirchlichen Trauung</h2>
+    <div class="astro-tr-vor__grid">
+      {VORTEILE.map((v) => (
+        <div class="astro-tr-vor__item">
+          <span class="astro-tr-vor__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[v.icon]} />
+          </span>
+          <h3 set:html={v.title} />
+          <p set:html={v.text} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.astro-tr-vor{position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;background:linear-gradient(135deg,#92643f,#7f5437);padding:72px 0}
+.astro-tr-vor__inner{max-width:1140px;margin:0 auto;padding:0 48px}
+.astro-tr-vor__title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.2vw,34px);color:#fff;font-weight:700;text-align:center;margin:0 0 40px}
+.astro-tr-vor__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.astro-tr-vor__item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:26px 22px;text-align:center}
+.astro-tr-vor__icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);color:#f3dca4;margin:0 0 14px}
+.astro-tr-vor__icon svg{width:26px;height:26px}
+.astro-tr-vor__item h3{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;color:#fff;font-weight:700;margin:0 0 8px}
+.astro-tr-vor__item p{color:rgba(255,255,255,.94);font-size:.95rem;line-height:1.6;margin:0}
+@media(max-width:960px){.astro-tr-vor__grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.astro-tr-vor{padding:56px 0}.astro-tr-vor__inner{padding:0 20px}.astro-tr-vor__grid{grid-template-columns:1fr;gap:14px}.astro-tr-vor__item{display:grid;grid-template-columns:48px 1fr;column-gap:16px;text-align:left;padding:20px}.astro-tr-vor__icon{grid-row:span 2;width:48px;height:48px;margin:0}.astro-tr-vor__item h3{margin:2px 0 6px}}
+</style>
