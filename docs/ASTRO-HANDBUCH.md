@@ -1612,3 +1612,11 @@ Technik wie Taufe (Abschnitt 13b), Sichtbarkeit wie `/willkommen/` und `/baby/`.
 - **Versand:** gleiche SMTP-Variablen wie Taufe; Empfänger `EVP_TO` (Netlify-Env), Standard `w.otto@sanktbonifatius.de`
   (bis auf Weiteres). Anti-Spam wie Taufe (Honeypot + 3-s-Zeitcheck). Pflicht: Namen beider Brautleute + E-Mail für Rückfragen.
   Inhalte werden nie geloggt. DEV-Modus ohne SMTP: PDF unter `./.evp-eingaben/` (gitignored).
+- **Unterlagen-Upload (seit 2026-12-13):** Schritt 3 hat den freiwilligen Block „Unterlagen" mit aufklappbarer
+  Liste der benötigten Dokumente (`EvpMitbringen kompakt`). Dateien (PDF/JPG/PNG, max. 10) sammelt das Skript in
+  einer eigenen Liste (mehrmals auswählen möglich, einzeln entfernbar); Fotos ab 600 KB verkleinert der Browser vor
+  dem Senden auf max. 2000 px (JPEG 82 %). Grenze zusammen **4 MB** im Browser, 4,5 MB in der API — Netlify-Funktionen
+  nehmen pro Anfrage nur ca. 4,5 MB an (Body wird base64-codiert, Limit 6 MB). Die API prüft Endung **und**
+  Anfangsbytes (`%PDF`, JPEG, PNG) und hängt die Dateien als `Unterlage_<n>_<name>` an dieselbe Mail; der Mailtext
+  listet sie („keine – werden nachgereicht", wenn leer). Dankeseite nennt die Zahl der mitgeschickten Unterlagen;
+  Fehlendes kann nachgereicht werden.
