@@ -54,7 +54,7 @@ Die **vollständige Seiten-Liste mit WordPress-IDs** steht im Team-Handbuch:
 Voraussetzung: **Git** und **Node.js 22+**.
 
 ```sh
-git clone https://github.com/DrWernerO/sanktbonifatius-astro.git
+git clone https://github.com/sanktbonifatius/sanktbonifatius-astro.git
 cd sanktbonifatius-astro
 npm install
 npm run dev
