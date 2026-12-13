@@ -8,6 +8,11 @@
 // PDF-Zusammenfassung und verschickt sie inkl. Anhänge per Mail — analog zur Taufanmeldung
 // (src/pages/api/taufe-anmeldung.ts), aber ohne amtliche Formularvorlage.
 //
+// Dateigrenze (seit 2026-12-13): zusammen max. 4 MB, vor dem Absenden geprüft; Fotos (JPG/PNG) werden
+// im Browser auf max. 2000 px verkleinert. Grund: Netlify-Funktionen nehmen pro Anfrage nur ca. 4,5 MB
+// Dateien an (6 MB inkl. base64-Aufschlag) — größere Bewerbungen scheiterten vorher still als
+// „Verbindungsfehler". Gleiche Technik wie der Unterlagen-Upload im EVP-Formular (EvpForm.astro).
+//
 // 🔑 Feldnamen sind VERTRAG: müssen mit dem Mapping in src/pages/api/kita-bewerbung.ts
 // übereinstimmen. NICHT umbenennen.
 const { jobTitle, jobSlug } = Astro.props;
@@ -37,7 +42,7 @@ const { jobTitle, jobSlug } = Astro.props;
       </label>
 
       <label class="astro-bwform__f astro-bwform__f--wide">
-        Lebenslauf, Anschreiben, Zeugnisse (PDF, Word oder Bild, max. 4&nbsp;MB je Datei)
+        Lebenslauf, Anschreiben, Zeugnisse (PDF, Word oder Bild, zusammen max. 4&nbsp;MB &#8211; Fotos werden automatisch verkleinert)
         <input type="file" name="bew_dateien" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple />
       </label>
 
@@ -92,7 +97,33 @@ const { jobTitle, jobSlug } = Astro.props;
   const msg = document.getElementById('astro-bwform-msg');
   const btn = form.querySelector('.astro-bwform__submit');
   const ENDPOINT = '/api/kita-bewerbung';
-  const MAX_FILE_MB = 4;
+  const MAX_GESAMT = 4 * 1024 * 1024;   // Netlify nimmt pro Anfrage nur ca. 4,5 MB Dateien an
+  const MAIL_ALT = 'bewerbungen-kita@sanktbonifatius.de';
+  const mb = (b) => (b / 1024 / 1024).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB';
+
+  // Foto (JPG/PNG) auf max. 2000 px Kantenlänge als JPEG verkleinern; bei Fehler Original behalten.
+  function verkleinern(f){
+    if(!/^image\/(jpeg|png)$/.test(f.type) || f.size < 600 * 1024) return Promise.resolve(f);
+    return new Promise(function(resolve){
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = function(){
+        const k = Math.min(1, 2000 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){
+          if(!b || b.size >= f.size) return resolve(f);
+          resolve(new File([b], f.name.replace(/\.(png|jpe?g)$/i, '') + '.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(f); };
+      img.src = url;
+    });
+  }
 
   // Anti-Spam: Ladezeitpunkt für den Zeit-Check im Backend (siehe kita-bewerbung.ts).
   const tsField = document.getElementById('astro-bwform-ts');
@@ -110,21 +141,28 @@ const { jobTitle, jobSlug } = Astro.props;
     e.preventDefault();
     if(!form.reportValidity()) return;
 
-    const fileInput = form.querySelector('input[type="file"]');
-    if (fileInput && fileInput.files) {
-      for (const f of fileInput.files) {
-        if (f.size > MAX_FILE_MB * 1024 * 1024) {
-          setMsg(false, `"${f.name}" ist größer als ${MAX_FILE_MB} MB. Bitte eine kleinere Datei wählen.`);
-          return;
-        }
-      }
-    }
-
     btn.disabled = true;
-    btn.textContent = 'Wird gesendet…';
     try {
       const data = new FormData(form);
-      const res = await fetch(ENDPOINT, { method: 'POST', body: data }).then((r) => r.json());
+      const fileInput = form.querySelector('input[type="file"]');
+      const roh = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+      if (roh.length) {
+        btn.textContent = 'Dateien werden vorbereitet…';
+        const dateien = await Promise.all(roh.map(verkleinern));
+        const summe = dateien.reduce((a, f) => a + f.size, 0);
+        if (summe > MAX_GESAMT) {
+          setMsg(false, `Ihre Dateien sind zusammen zu groß (${mb(summe)}, erlaubt sind 4 MB). Bitte wählen Sie weniger oder kleinere Dateien – oder schicken Sie einzelne Unterlagen per E-Mail an ${MAIL_ALT}.`);
+          return;
+        }
+        data.delete('bew_dateien');
+        dateien.forEach((f) => data.append('bew_dateien', f, f.name));
+      }
+      btn.textContent = 'Wird gesendet…';
+      const res = await fetch(ENDPOINT, { method: 'POST', body: data }).then((r) => {
+        // Netlify lehnt zu große Anfragen ab, bevor die API läuft (keine JSON-Antwort) → klare Meldung.
+        if (r.status === 413) return { success: false, data: `Ihre Dateien sind zu groß für den Versand. Bitte schicken Sie Ihre Unterlagen per E-Mail an ${MAIL_ALT}.` };
+        return r.json();
+      });
       if (res && res.success) {
         setMsg(true, typeof res.data === 'string' ? res.data : 'Vielen Dank! Ihre Bewerbung ist eingegangen.');
         form.reset();
@@ -132,7 +170,7 @@ const { jobTitle, jobSlug } = Astro.props;
         setMsg(false, (res && res.data) || 'Fehler beim Senden. Bitte versuchen Sie es erneut.');
       }
     } catch (err) {
-      setMsg(false, 'Verbindungsfehler. Bitte versuchen Sie es erneut oder senden Sie Ihre Bewerbung per E-Mail.');
+      setMsg(false, `Verbindungsfehler. Bitte versuchen Sie es erneut oder senden Sie Ihre Bewerbung per E-Mail an ${MAIL_ALT}.`);
     } finally {
       btn.disabled = false;
       btn.textContent = 'Bewerbung absenden';

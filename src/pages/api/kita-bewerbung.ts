@@ -19,7 +19,10 @@ export const prerender = false;
 const E = process.env;
 const BEWERBUNG_TO_STD = 'bewerbungen-kita@sanktbonifatius.de';
 const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB je Datei
-const MAX_TOTAL_BYTES = 8 * 1024 * 1024; // Netlify-Funktionen haben ein Payload-Limit im Bereich weniger MB
+// Netlify-Funktionen: 6 MB pro Anfrage, Dateien werden dabei base64-codiert (+ ca. 30 %) → effektiv
+// ca. 4,5 MB (docs.netlify.com/build/functions/configuration/). Vorher 8 MB — größere Bewerbungen
+// kamen nie hier an. Seit 2026-12-13 4,5 MB; das Formular prüft vorab 4 MB und verkleinert Fotos.
+const MAX_TOTAL_BYTES = 4.5 * 1024 * 1024;
 const ALLOWED_EXT = ['.pdf', '.doc', '.docx', '.jpg', '.jpeg', '.png'];
 
 // Anti-Spam: analog zur Taufanmeldung (siehe taufe-anmeldung.ts) — Honeypot-Feld ("webseite")
@@ -106,7 +109,7 @@ export const POST: APIRoute = async ({ request }) => {
     totalSize += f.size;
   }
   if (totalSize > MAX_TOTAL_BYTES) {
-    return jsonAntwort(false, 'Die Anhänge sind zusammen zu groß (max. 8 MB). Bitte weniger oder kleinere Dateien anhängen.', 400);
+    return jsonAntwort(false, 'Die Anhänge sind zusammen zu groß (max. 4 MB). Bitte weniger oder kleinere Dateien anhängen oder einzelne Unterlagen per E-Mail an bewerbungen-kita@sanktbonifatius.de schicken.', 400);
   }
 
   let pdfBytes: Uint8Array;
