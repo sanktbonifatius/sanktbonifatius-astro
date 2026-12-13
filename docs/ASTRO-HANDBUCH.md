@@ -506,14 +506,14 @@ lokalisiert). Übrig bleiben nur PDF-Links (bewusst, siehe oben).
 ## 1h. QR-Kurzlinks `/go/<name>` mit eigener Scan-Zählung — ✅ seit 2026-09-29
 
 > **Zweck (Franks Projekt):** Am Jahresende ablesen können, über welchen QR-Code wie viele
-> Menschen auf die Seite kamen (Schaukasten, Pfarrbrief, Weinflaschen-Etikett …). Quelle der
-> Wahrheit ist Franks Excel-Tabelle **`qr-linkverzeichnis-sankt-bonifatius.xlsx`** (OneDrive,
-> Pastoralteam/Social Media) — Blätter „So funktioniert's", „Linkverzeichnis", „Vokabular".
+> Menschen auf die Seite kamen (Schaukasten, Pfarrbrief, Weinflaschen-Etikett …). Einzige
+> Quelle ist `QR_LINKS` im Repo — die frühere Excel-Tabelle wird seit 2026-12-13 nicht mehr
+> verwendet (Werner).
 
 ### Wie es funktioniert
 - **[`src/lib/qr-links.js`](../src/lib/qr-links.js)** — `QR_LINKS`: pro Kurzlink-Name `ziel`
-  (Astro-Pfad), `quelle` (= Excel „Quelle komplett"), `kampagne`, `titel`, optional `medium`
-  (Standard `qr`). Zuordnung der Excel-Spalten steht oben in der Datei.
+  (Astro-Pfad), `quelle` (utm_source), `kampagne`, `titel`, optional `medium`
+  (Standard `qr`). Felder sind oben in der Datei erklärt.
 - **[`src/pages/go/[name].ts`](../src/pages/go/[name].ts)** (`prerender = false`) — zählt den
   Scan und leitet per **302** (nicht 301: Ziel soll änderbar bleiben) auf `ziel` +
   `utm_source/utm_medium/utm_campaign` weiter. Name wird kleingeschrieben verglichen.
@@ -533,15 +533,15 @@ lokalisiert). Übrig bleiben nur PDF-Links (bewusst, siehe oben).
 `qrZiel()` **keine** UTM-Etiketten an; GA4 sieht solche Scans nicht (niemand besucht unsere
 Seite) — gezählt wird nur über den eigenen Zähler.
 
-### Warum nicht WordPress-Plugin „Redirection" (wie ursprünglich in der Excel-Anleitung)?
+### Warum nicht WordPress-Plugin „Redirection"?
 `sanktbonifatius.de` ist Astro/Netlify, WP auf `cms.` ist nach außen gesperrt (Regel 0) — ein
 WP-Plugin würde für `/go/…` nie greifen. Die Liste liegt deshalb bewusst im Repo, nicht live in WP.
 
 ### Neuen Kurzlink anlegen
-1. Frank legt die Zeile(n) in der Excel an und gibt Bescheid.
+1. Auftrag (Name, Ziel, Quelle, Kampagne) kommt von Werner oder Frank.
 2. Eintrag in `QR_LINKS` ergänzen; **Zielseite vorher prüfen** (existiert der Pfad/Termin?).
 3. Lokal testen: `curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost:4321/go/<name>`.
-4. Commit + Push → Netlify baut, Kurzlink ist live. In der Excel „Weiterleitung eingerichtet? = ja".
+4. Commit + Push → Netlify baut, Kurzlink ist live.
 5. **Einträge nie löschen oder umbenennen** (gedruckte Codes!) — nur `ziel` anpassen.
 
 > `www.sanktbonifatius.de/go/…` leitet samt Pfad/Parametern auf die Hauptdomain weiter — alte

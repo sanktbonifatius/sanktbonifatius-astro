@@ -119,7 +119,7 @@ npm run dev   # läuft mit NODE_TLS_REJECT_UNAUTHORIZED=0 auf Port 4321
   in `src/lib/wordpress.js` (Handbuch 1d)
 - `src/pages/go/[name].ts` + `src/lib/qr-links.js` + `src/lib/qr-counter.js` — QR-Kurzlinks
   `/go/<name>`: zählt jeden Scan (Netlify Blobs, cookiefrei) und leitet per 302 mit UTM-Etiketten
-  weiter; Liste der Kurzlinks in `QR_LINKS`, Quelle ist Franks Excel-Linkverzeichnis; Auswertung
+  weiter; Liste der Kurzlinks in `QR_LINKS` (einzige Quelle); Auswertung
   auf `/statistik` (Handbuch 1h)
 - `src/pages/100-jahre/rundgang.astro` + `src/components/Rundgang.astro` — 360°-Kirchenrundgang (Pannellum 2.5.6,
   selbst gehostet unter `public/vendor/pannellum/`), 14 Panoramen als Kacheln in `public/rundgang/kacheln/`
