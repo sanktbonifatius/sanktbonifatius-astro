@@ -1,17 +1,16 @@
 // Kurzlinks für QR-Codes: sanktbonifatius.de/go/<name> (Handbuch 1h).
-// Quelle der Wahrheit ist Franks Excel-Tabelle „qr-linkverzeichnis-sankt-bonifatius.xlsx"
-// (OneDrive, Pastoralteam/Social Media) — eine Zeile dort = ein Eintrag hier.
+// Diese Liste hier ist die einzige Quelle (die frühere Excel-Tabelle wird seit 2026-12-13 nicht
+// mehr verwendet).
 //
-// Spalten-Zuordnung Excel → Eintrag:
-//   „Kurzlink-Name"                → Schlüssel
-//   „Zielseite"                     → ziel     (Astro-Pfad, z. B. '/termine/<slug>/', oder externe
-//                                               https-Adresse, z. B. WhatsApp-Kanal — dann ohne UTM)
-//   „Quelle komplett"               → quelle   (utm_source, inkl. Ort, z. B. 'schaukasten-kirche')
-//   „Medium"                        → medium   (utm_medium, optional, Standard 'qr')
-//   „Kampagne"                      → kampagne (utm_campaign)
-//   „Veranstaltung / Zweck"         → titel    (nur für die Statistikseite)
-//   aktiv: true                     → Code ist wirklich gedruckt/im Umlauf; nur diese stehen oben in
-//                                     der Statistik, alle anderen unter „Mögliche weitere QR-Scans"
+// Felder je Eintrag (Schlüssel = Kurzlink-Name):
+//   ziel     Astro-Pfad, z. B. '/termine/<slug>/', oder externe https-Adresse, z. B.
+//            WhatsApp-Kanal — dann ohne UTM
+//   quelle   utm_source, inkl. Ort, z. B. 'schaukasten-kirche'
+//   medium   utm_medium, optional, Standard 'qr'
+//   kampagne utm_campaign
+//   titel    nur für die Statistikseite
+//   aktiv    true = Code ist wirklich gedruckt/im Umlauf; nur diese stehen oben in der Statistik,
+//            alle anderen unter „Mögliche weitere QR-Scans"
 //
 // Gedruckte Codes lassen sich nicht mehr ändern → Einträge NIE löschen oder umbenennen, nur
 // `ziel` anpassen, wenn sich die Zielseite ändert. Unbekannte Namen landen auf der Startseite.
@@ -37,7 +36,6 @@ export const QR_LINKS = {
   // Weinflaschen-Etikett, nächste Druckauflage (Auftrag Werner, 2026-10-01): direkt zum
   // WhatsApp-Kanal der Pfarrei (wie /kontakt/whatsapp-kanal/). Externes Ziel → keine UTM-Etiketten,
   // GA4 sieht diese Scans nicht; maßgeblich ist allein der eigene Zähler.
-  // TODO: Zeile in Franks Excel nachtragen.
   'boniwein-whatsapp': {
     titel: 'Boni Wein – WhatsApp-Kanal',
     aktiv: true, // Werner, 2026-10-01: einziger bereits eingeführter QR-Code
@@ -47,7 +45,7 @@ export const QR_LINKS = {
   },
   // Brief mit QR-Code zum Flyer „Herzlich willkommen in Sankt Bonifatius" für Neuzugezogene
   // (Auftrag Werner, 2026-10-01). Ziel ist die versteckte Landingpage (Handbuch 18). Bewusst kurzer
-  // Name, weil die Adresse auch abgetippt wird. TODO: Zeile in Franks Excel nachtragen.
+  // Name, weil die Adresse auch abgetippt wird.
   'willkommen': {
     titel: 'Willkommensbrief Neuzugezogene',
     aktiv: true, // Werner, 2026-10-05: Brief ist im Umlauf bzw. wird gedruckt
@@ -57,7 +55,7 @@ export const QR_LINKS = {
   },
   // Brief mit QR-Code zum Gutscheinheft für Eltern nach der Geburt (Auftrag Werner, 2026-10-05).
   // Ziel ist die versteckte Landingpage /baby/ (Handbuch 19). Kurzer Name, weil die Adresse auch
-  // abgetippt wird. TODO: Zeile in Franks Excel nachtragen.
+  // abgetippt wird.
   'baby': {
     titel: 'Brief zum Gutscheinheft (Eltern nach der Geburt)',
     aktiv: true, // Werner, 2026-10-05
@@ -70,7 +68,6 @@ export const QR_LINKS = {
   // wird dieser Code über die Social-Media-Kanäle beworben (Werner) — das Plakat bekommt den
   // eigenen Code 'weihnachtssingen-plakat' (unten), damit sich beide Wege getrennt zählen lassen.
   // Druckvorlage: public/uploads/2026/12/qr-weihnachtssingen.svg/.png.
-  // TODO: Zeile in Franks Excel nachtragen.
   'weihnachtssingen': {
     titel: 'Social Media Großes Weihnachtssingen am NOX',
     aktiv: true, // Werner, 2026-12-12: läuft über Social Media
@@ -79,7 +76,7 @@ export const QR_LINKS = {
     kampagne: 'weihnachtssingen-nox-2026',
   },
   // Eigener Code nur fürs Plakat (Auftrag Werner, 2026-12-12). Druckvorlage:
-  // public/uploads/2026/12/qr-weihnachtssingen-plakat.svg/.png. TODO: Zeile in Franks Excel nachtragen.
+  // public/uploads/2026/12/qr-weihnachtssingen-plakat.svg/.png.
   'weihnachtssingen-plakat': {
     titel: 'Plakat Großes Weihnachtssingen am NOX',
     aktiv: true, // Werner, 2026-12-12: Code kommt aufs Plakat

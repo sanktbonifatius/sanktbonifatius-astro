@@ -2,9 +2,12 @@
 // "Aktuelles" auf der Startseite: Beiträge (posts) + News (pin) gemischt, nach Datum.
 // Daten via getAktuelles(); Galerie/Video bekommen ein SVG-Badge (kein Emoji, UI-Regel).
 import { getAktuelles } from '../lib/wordpress.js';
-// Pin-Mechanismus: Beitrag mit diesem Slug wird oben links angepinnt + hervorgehoben.
-// Leer = nichts angepinnt. (2026-11-01: Umfrage-Pin beendet, Anzahl wieder 3.)
-const PIN_SLUG = '';
+// Pin-Mechanismus: Beitrag mit diesem Slug wird oben links angepinnt + mit Goldrand und
+// Schildchen (PIN_LABEL) hervorgehoben. Leer = nichts angepinnt. Ist der Beitrag (noch) privat
+// oder gelöscht, passiert nichts. (2026-11-01: Umfrage-Pin beendet; 2026-12-13, Werner:
+// Weihnachtsgottesdienste bis auf Weiteres oben.)
+const PIN_SLUG = 'weihnachten-2026-gottesdienste';
+const PIN_LABEL = 'Weihnachten';
 const { limit = 3 } = Astro.props;
 const items = await getAktuelles(limit, PIN_SLUG);
 const fmt = (iso) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -26,8 +29,8 @@ const fmt = (iso) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric',
               : <div class="astro-nc__img astro-nc__img--placeholder"></div>}
             {it.pinned && (
               <span class="astro-nc__pin">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></svg>
-                Umfrage – jetzt mitmachen
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>
+                {PIN_LABEL}
               </span>
             )}
             {it.type === 'video' && (
@@ -68,8 +71,9 @@ const fmt = (iso) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric',
 .astro-nc__media{position:relative}
 .astro-nc__img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .astro-nc__img--placeholder{background:#ede8e1}
-.astro-nc--pinned{box-shadow:0 0 0 3px #9a2d2d,0 6px 20px rgba(154,45,45,.22)}
-.astro-nc__pin{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;background:#9a2d2d;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;padding:5px 11px;border-radius:50px}
+.astro-nc--pinned{box-shadow:0 0 0 3px var(--accent-gold-deco),0 6px 20px rgba(197,165,90,.35)}
+.astro-nc--pinned:hover{box-shadow:0 0 0 3px var(--accent-gold-deco),0 8px 26px rgba(197,165,90,.45)}
+.astro-nc__pin{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;background:var(--accent-gold-deco);color:#2c2420;font-size:12px;font-weight:700;letter-spacing:.02em;padding:5px 11px;border-radius:50px}
 .astro-nc__badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(44,36,32,.82);color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;padding:4px 9px;border-radius:50px;backdrop-filter:blur(2px)}
 .astro-nc__badge svg{display:block}
 .astro-nc__body{padding:20px 22px}
