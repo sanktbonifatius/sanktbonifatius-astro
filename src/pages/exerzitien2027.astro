@@ -38,31 +38,25 @@ const seo = SEO_STATIC['/exerzitien2027/'];
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 
 // Die sechs Wochen (Quelle: OneNote „Sankt Bonifatius" › Exerzitien 2027 › TP A Begleitmaterial).
-// Stand 06.10.2026: Es stehen BEIDE Reihen nebeneinander (ev. Perikopenordnung + kath. Lesejahr B 2027).
-// Die Entscheidung für eine Reihe fällt später (gedacht bis 31.10.2026) — dann hier `ev` oder `kath` entfernen.
-// ⚠️ Die Titel der evangelischen Texte sind ARBEITSTITEL — Freigabe durch Werner vor Veröffentlichung.
+// Stand 14.12.2026: Pro Woche steht EIN Text — von Werner/Team festgelegt (Tabelle mit Namen in Rot;
+// W1, W2, W4, W5 katholisch/Lesejahr B, W3 und W6 evangelisch).
+// ⚠️ Die Titel der evangelischen Texte (W3, W6) sind ARBEITSTITEL — Freigabe durch Werner vor Veröffentlichung.
 // Alle drei Komponenten (PfsWochen, PfsMaterial, PfsGruppenleitung) lesen dieses Array — nichts doppelt pflegen.
 // `erscheint` = Samstag vor dem Wochen-Sonntag: an diesem Tag wird das Wochen-PDF hochgeladen.
 // PDF-Dateinamen: public/uploads/2027/02/pause-fuer-die-seele-2027-woche-<nr>.pdf (PfsMaterial).
 const wochen = [
   { nr: 1, sonntag: '1. Fastensonntag · Invokavit',   datum: '14.02.2027', erscheint: 'Sa, 13.02.',
-    ev:   { stelle: 'Joh 13,21–30',                titel: 'Jesus kündigt den Verrat an' },
-    kath: { stelle: 'Mk 1,12–15',                  titel: 'Versuchung Jesu und Beginn seiner Verkündigung' } },
+    stelle: 'Mk 1,12–15',   titel: 'Versuchung Jesu und Beginn seiner Verkündigung' },
   { nr: 2, sonntag: '2. Fastensonntag · Reminiszere', datum: '21.02.2027', erscheint: 'Sa, 20.02.',
-    ev:   { stelle: 'Jes 5,1–7',                   titel: 'Das Lied vom Weinberg' },
-    kath: { stelle: 'Mk 9,2–10',                   titel: 'Die Verklärung Jesu' } },
+    stelle: 'Mk 9,2–10',    titel: 'Die Verklärung Jesu' },
   { nr: 3, sonntag: '3. Fastensonntag · Okuli',       datum: '28.02.2027', erscheint: 'Sa, 27.02.',
-    ev:   { stelle: 'Eph 5,1–9',                   titel: 'Lebt als Kinder des Lichts' },
-    kath: { stelle: 'Joh 2,13–25',                 titel: 'Die Tempelreinigung' } },
+    stelle: 'Eph 5,1–9',    titel: 'Lebt als Kinder des Lichts' },
   { nr: 4, sonntag: '4. Fastensonntag · Lätare',      datum: '07.03.2027', erscheint: 'Sa, 06.03.',
-    ev:   { stelle: 'Joh 12,20–24',                titel: 'Das Weizenkorn' },
-    kath: { stelle: 'Joh 3,14–21',                 titel: 'Aus dem Gespräch mit Nikodemus' } },
+    stelle: 'Joh 3,14–21',  titel: 'Aus dem Gespräch mit Nikodemus' },
   { nr: 5, sonntag: '5. Fastensonntag · Judika',      datum: '14.03.2027', erscheint: 'Sa, 13.03.',
-    ev:   { stelle: 'Hiob 19,19–27',               titel: '„Ich weiß, dass mein Erlöser lebt“' },
-    kath: { stelle: 'Joh 12,20–33',                titel: 'Die Stunde der Verherrlichung' } },
+    stelle: 'Joh 12,20–33', titel: 'Die Stunde der Verherrlichung' },
   { nr: 6, sonntag: 'Palmsonntag · Palmarum',         datum: '21.03.2027', erscheint: 'Sa, 20.03.',
-    ev:   { stelle: 'Hebr 11,1–2 und 12,1–3',      titel: 'Glaube; die Wolke der Zeugen' },
-    kath: { stelle: 'Mk 11,1–10 (oder Joh 12,12–16)', titel: 'Einzug in Jerusalem; Passion nach Markus' } },
+    stelle: 'Hebr 11,1–2 und 12,1–3', titel: 'Glaube; die Wolke der Zeugen' },
 ];
 ---
 <Base seo={seo} noindex={true}>

@@ -1,12 +1,12 @@
 ---
 // „Termine im Überblick" — Zeitraum der Impulse + gemeinsame Meilensteine.
-// Eigene Klassen `astro-pfs-ter` (Handbuch 3). Offene Angaben stehen als `offen`-Text —
-// sobald Uhrzeit/Ort feststehen, hier eintragen (statische Seite → Push).
+// Eigene Klassen `astro-pfs-ter` (Handbuch 3). Angaben von Werner, 14.12.2026.
+// Noch offene Angaben als `offen`-Text eintragen (statische Seite → Push).
 const termine = [
   { tag: '14.02.–27.03.', jahr: '2027', titel: 'Tägliche Impulse', info: 'Sechs Wochen, von Sonntag bis Samstag – jeweils ein Sonntagsimpuls und sechs Tagesimpulse.' },
-  { tag: 'Sa 13.02.', jahr: '2027', titel: 'Startup – gemeinsamer Beginn', info: '', offen: 'Uhrzeit und Ort werden noch bekannt gegeben.' },
-  { tag: 'So 07.03.', jahr: '2027', titel: 'Bergfest zur Halbzeit', info: '', offen: 'Uhrzeit und Ort werden noch bekannt gegeben.' },
-  { tag: 'Termin folgt', jahr: '', titel: 'Abschluss', info: '' },
+  { tag: 'Sa 13.02.', jahr: '2027', titel: 'Auftakttreffen', info: '14–16 Uhr · St. Bonifatius, Großer Pfarrsaal. Bei unserer ersten Zusammenkunft führt uns P. Christoph Kentrup SJ geistlich in die Exerzitien ein. Nach einem ersten Austausch darüber ist Gelegenheit, praktische Fragen – insbesondere die Bildung der Kleingruppen – miteinander zu klären. Wir schließen mit dem Segen.' },
+  { tag: 'So 07.03.', jahr: '2027', titel: 'Bergfest zur Halbzeit', info: '16–18 Uhr (Laetare) · Lukaskirche. Wir wollen gemeinsam innehalten, uns über unsere Erfahrungen austauschen und uns für die zweite Halbzeit stärken – mit Andacht, Austausch in Gruppen und einem Empfang.' },
+  { tag: 'Fr 23.04.', jahr: '2027', titel: 'Abschluss', info: '19 Uhr. Wir blicken auf die gemeinsame Zeit zurück und feiern. Für Essen und Trinken wird gesorgt.' },
 ];
 ---
 <section class="astro-pfs-sec astro-pfs-ter" id="termine">
@@ -29,6 +29,11 @@ const termine = [
         </li>
       ))}
     </ul>
+    <p class="astro-pfs-ter__rueck">
+      Möchten Sie wissen, wie die Erfahrungen der Teilnehmenden beim Exerzitienprojekt 2026 waren?
+      Hier finden Sie einen interessanten Bericht über die Ergebnisse der Feedback-Analyse:
+      <a href="/blog/pause-fuer-die-seele-wirkungsbericht/">Rückblick auf 2026 lesen</a>
+    </p>
   </div>
 </section>
 
@@ -41,5 +46,7 @@ const termine = [
 .astro-pfs-ter__title{font-family:var(--pfs-serif);font-size:19px;font-weight:700;color:var(--bf-ink);margin:0 0 4px}
 .astro-pfs-ter__info,.astro-pfs-ter__offen{font-size:15.5px;line-height:1.6;color:var(--txt-muted-light);margin:0}
 .astro-pfs-ter__offen{font-style:italic}
+.astro-pfs-ter__rueck{font-size:15.5px;line-height:1.65;color:var(--txt-muted-light);margin:28px 0 0;text-align:center}
+.astro-pfs-ter__rueck a{color:var(--bf-accent);font-weight:600}
 @media(max-width:560px){.astro-pfs-ter__item{grid-template-columns:1fr;gap:6px}}
 </style>

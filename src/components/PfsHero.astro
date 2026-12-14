@@ -4,16 +4,16 @@
 // public/uploads/2027/01/ (Handbuch 1g). Das Motiv enthält Titel + Claim bereits als Schrift —
 // deshalb wird es als echtes <img> (mit alt) vollständig gezeigt statt als beschnittener
 // Hintergrund, und die <h1> ist nur für Screenreader/Suchmaschinen sichtbar (genau EINE h1).
-// Band-Farbe --pfs-g = Motiv-Hintergrund (nach sRGB-Umrechnung gesampelt #581c5a), damit Bild und Fläche nahtlos
+// Band-Farbe --pfs-g = Motiv-Hintergrund (Motiv „grün“ vom 14.12.2026, direkt aus der PNG gesampelt #22463d), damit Bild und Fläche nahtlos
 // ineinander übergehen (Rubrik-Farbe nur im Hero, Design-System 1 „Programmsparten-Farben").
 // Buttons bleiben Haus-Bordeaux bzw. weiß (keine Rubrik-Farbe als Aktionsfarbe).
-const img = '/uploads/2027/01/pause-fuer-die-seele-2027-motiv.png';
+const img = '/uploads/2027/01/pause-fuer-die-seele-2027-motiv-gruen.png';
 ---
 <section class="astro-pfs-hero">
   <div class="astro-pfs-hero__inner">
     <h1 class="astro-pfs-sr">Pause für die Seele</h1>
-    <img class="astro-pfs-hero__img" src={img} width="1720" height="910" fetchpriority="high"
-         alt="Pause für die Seele – Vierzig Tage, die gut tun." />
+    <img class="astro-pfs-hero__img" src={img} width="1724" height="910" fetchpriority="high"
+         alt="Dunkelgrünes Motiv mit einer großen, linienhaft gezeichneten 40. Pause für die Seele – Vierzig Tage, die gut tun. Ökumenische Exerzitien im Alltag, Fastenzeit 2027, 10. Februar – 28. März 2027, von Aschermittwoch bis Ostern." />
     <div class="astro-pfs-hero__bar">
       <p class="astro-pfs-hero__sub">Ökumenische Exerzitien im Alltag &middot; Fastenzeit 2027</p>
       <div class="astro-pfs-hero__cta">
@@ -25,7 +25,7 @@ const img = '/uploads/2027/01/pause-fuer-die-seele-2027-motiv.png';
 </section>
 
 <style is:global>
-.astro-pfs-hero{--pfs-g:#581c5a;position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;background:var(--pfs-g);color:#fff;padding:80px 0 0}
+.astro-pfs-hero{--pfs-g:#22463d;position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;background:var(--pfs-g);color:#fff;padding:80px 0 0}
 .astro-pfs-hero__inner{max-width:1280px;margin:0 auto}
 .astro-pfs-hero__img{display:block;width:100%;height:auto;max-height:min(62vh,620px);object-fit:contain}
 .astro-pfs-hero__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:22px 40px 40px;border-top:1px solid rgba(255,255,255,.14)}
