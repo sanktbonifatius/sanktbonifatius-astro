@@ -31,6 +31,19 @@ const geschichtenTitel = TF ? TF.titel : daten.heiligengalerie.titel;
 const geschichtenListe = TF
   ? TF.tafeln.map((t: any) => daten.geschichten.find((g) => g.id === t.geschichte)).filter(Boolean)
   : daten.geschichten;
+// Übersicht „Alle Lebenslinien“: Art der Geschichte, Knopftext und ein kurzer Anlesetext je Karte
+const MEDIUM_NAME: Record<string, string> = { video: 'Video', audio: 'Tonaufnahme', text: 'Text', foto: 'Fotos' };
+const KNOPF_NAME: Record<string, string> = { video: 'Video ansehen', audio: 'Anhören', text: 'Lesen', sammlung: 'Lesen' };
+// Hinweis „sanktbonifatius.de/meinboni“ in der Einleitung der Sammeltafel als Link (Frank 2026-12-15)
+const MEINBONI = 'sanktbonifatius.de/meinboni';
+const kurztext = (g: any) => {
+  const roh = g.medium === 'sammlung' ? g.einleitung : g.text ? (Array.isArray(g.text) ? g.text[0] : g.text)
+    : g.medium === 'audio' ? `${g.person || 'Hier'} erzählt in einer Tonaufnahme von St. Bonifatius.` : '';
+  const t = String(roh || '').trim();
+  if (t.length <= 150) return t;
+  const schnitt = t.slice(0, 150);
+  return schnitt.slice(0, schnitt.lastIndexOf(' ')).replace(/[,;:–-]$/, '') + ' …';
+};
 const tafelnNah = (s: any) => !!TF && TF.waende.some((w: any) => {
   if (w.verdecktVon?.includes(s.id)) return false;
   const m = (p: any) => [(p.x / 100) * daten.grundriss.breiteMeter, (p.y / 100) * daten.grundriss.hoeheMeter];
@@ -87,7 +100,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         <span class="astro-rg-schritt-bild astro-rg-sb-tafel" aria-hidden="true"><span></span></span>
         <strong>{TF ? TF.titel : daten.heiligengalerie.titel}</strong>
         {TF
-          ? <span>Vorne an den Wänden eine goldene Tafel antippen – Menschen aus unserer Gemeinde erzählen ihre Geschichte.</span>
+          ? <span>Vorne an den Wänden eine goldene Tafel antippen – Menschen aus unserer Gemeinde erzählen ihre Geschichte von und mit St. Bonifatius.</span>
           : <span>Hinter dem Altar den goldenen Knopf antippen – ringsum erscheinen Geschichten von Menschen aus unserer Gemeinde.</span>}
         {TF && <RundgangDemo art="galerie" />}
       </li>
@@ -101,7 +114,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         {TF?.direkt && (
           <button type="button" class="astro-rg-knopf astro-rg-knopf-gold" id="astro-rg-zur-galerie">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            Direkt zur Heiligengalerie
+            Direkt zu den Lebenslinien
           </button>
         )}
       </div>
@@ -114,7 +127,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         <li>Näher heranholen: mit zwei Fingern im Bild auseinanderziehen, mit dem Mausrad oder mit den Knöpfen + und − oben links.</li>
         <li>Der Knopf mit den vier Ecken oben rechts im Bild schaltet auf Vollbild – noch einmal antippen, und alles ist wieder wie vorher.</li>
         <li>Mit der Tastatur: Pfeiltasten drehen, Plus und Minus zoomen, mit der Tabulatortaste erreichen Sie Pfeile, Punkte und Tafeln.</li>
-        <li>Ganz unten auf dieser Seite stehen alle Orte noch einmal als Liste – zum Lesen oder um direkt dorthin zu springen.</li>
+        <li>Ganz unten auf dieser Seite stehen alle Orte und alle Lebenslinien noch einmal als Liste zum Aufklappen – zum Lesen oder um direkt dorthin zu springen.</li>
       </ul>
     </details>
   </section>
@@ -212,9 +225,16 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   </div>
 
   <div class="astro-rg-orte">
-    <h2>Alle Orte im Überblick</h2>
-    <p class="astro-rg-orte-intro">Die Stationen des Rundgangs als Liste – zum Lesen oder um direkt zu einem Ort zu springen.</p>
-    <ol>
+    <!-- beide Übersichten zugeklappt, damit die Seite übersichtlich bleibt (Frank 2026-12-15) -->
+    <details class="astro-rg-uebersicht">
+      <summary>
+        <span class="astro-rg-uebersicht-kopf">
+          <h2>Alle Orte im Überblick</h2>
+          <span class="astro-rg-orte-intro">Die {stationen.length} Stationen des Rundgangs als Liste – zum Lesen oder um direkt zu einem Ort zu springen.</span>
+        </span>
+        <span class="astro-rg-uebersicht-pfeil" aria-hidden="true"></span>
+      </summary>
+    <ol class="astro-rg-orte-liste">
       {stationen.map((s) => (
         <li class="astro-rg-ort-karte" id={`astro-rg-ort-${s.id}`}>
           <img src={`${daten.vorschauBasis}/${s.id}.jpg`} alt={`Blick: ${s.titel}`} loading="lazy" width="960" height="600" />
@@ -228,7 +248,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
             {(infoProStation[s.id].length > 0 || geschichtenHier(s)) && (
               <ul class="astro-rg-ort-details" aria-labelledby={`astro-rg-details-${s.id}`}>
                 {infoProStation[s.id].map((i) => <li>{i.titel}{!i.text && <em> – Infotext folgt</em>}</li>)}
-                {geschichtenHier(s) && <li>{geschichtenTitel} mit {TF ? TF.tafeln.length : daten.geschichten.length} Geschichten</li>}
+                {geschichtenHier(s) && <li>{geschichtenTitel}: {geschichtenListe.length} Geschichten</li>}
               </ul>
             )}
             <button type="button" class="astro-rg-knopf" data-station={s.id}>Hier umschauen</button>
@@ -237,16 +257,31 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       ))}
     </ol>
 
-    <details class="astro-rg-hg-liste">
-      <summary>Alle Geschichten der {geschichtenTitel} ({geschichtenListe.length})</summary>
-      <ul>
-        {geschichtenListe.map((g) => (
-          <li>
-            <button type="button" data-geschichte={g.id}>{g.titel}</button>
-            {' – '}{[g.person, g.jahr].filter(Boolean).join(', ')}{g.beispiel && <em> (Beispiel)</em>}
+    </details>
+
+    <details class="astro-rg-uebersicht">
+      <summary>
+        <span class="astro-rg-uebersicht-kopf">
+          <h2>Alle Lebenslinien im Überblick</h2>
+          <span class="astro-rg-orte-intro">Die Geschichten von den Tafeln als Liste – zum Lesen, Anschauen oder Anhören.</span>
+        </span>
+        <span class="astro-rg-uebersicht-pfeil" aria-hidden="true"></span>
+      </summary>
+      <ol class="astro-rg-orte-liste astro-rg-lebenslinien">
+        {geschichtenListe.map((g: any) => (
+          <li class="astro-rg-ort-karte">
+            {(g.tafelbild || g.vorschaubild)
+              ? <img src={g.tafelbild || g.vorschaubild} alt="" loading="lazy" width="480" height="600" />
+              : <span class="astro-rg-ll-ohnebild" aria-hidden="true">„</span>}
+            <div class="astro-rg-ort-text">
+              <h3>{g.titel}</h3>
+              <p class="astro-rg-ort-lage">{[g.person, g.medium === 'sammlung' ? `${g.beitraege.length} Beiträge` : MEDIUM_NAME[g.medium]].filter(Boolean).join(' · ')}</p>
+              <p>{kurztext(g).split(MEINBONI).map((teil: string, i: number) => i === 0 ? teil : <Fragment><a href="/meinboni/">{MEINBONI}</a>{teil}</Fragment>)}</p>
+              <button type="button" class="astro-rg-knopf" data-geschichte={g.id}>{KNOPF_NAME[g.medium] || 'Geschichte öffnen'}</button>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </details>
   </div>
 
@@ -299,12 +334,12 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // Von der Empore alle sichtbaren, ebenfalls nach Entfernung abgestuft (dort ist nichts näher als ~14 m).
   const { vollBisMeter: VOLL, reichweiteMeter: REICHWEITE } = daten.infopunktAnzeige;
   const anteil = (m: number, von: number, bis: number) => Math.max(0, Math.min(1, (m - von) / (bis - von)));
-  // `zusaetzlicheInfopunkte` einer Station: dort auch jenseits der Reichweite zeigen (kleinste Größe),
-  // z. B. vom zentralen Platz vor dem Altar die Osterkerze und die Engelbilder.
+  // `zusaetzlicheInfopunkte` / `reichweiteMeter` wirken seit 15.12.2026 nur noch auf die Liste „Von hier aus zu entdecken“;
+  // im Bild erscheinen alle Infopunkte, weit entfernte sehr klein.
   function infoGroesse(meter: number, s: Station, id: string): string | null {
     if (s.ebene === 'Empore') return (0.9 - 0.4 * anteil(meter, 14, 40)).toFixed(2);
-    if (meter > REICHWEITE) return s.zusaetzlicheInfopunkte?.includes(id) ? '0.45' : null;
-    return meter <= VOLL ? '1' : (0.7 - 0.25 * anteil(meter, VOLL, REICHWEITE)).toFixed(2);
+    // ausgeprägter abgestuft (Frank 2026-12-15): 5 m → 0,7 · 10 m → 0,48 · 15 m → 0,38 · 20 m → 0,33 · ab ~30 m 0,26 (ca. 10 px)
+    return meter <= VOLL ? '1' : Math.max(0.26, 0.7 * Math.pow(VOLL / meter, 0.55)).toFixed(2);
   }
 
   const ICON: Record<string, string> = {
@@ -315,7 +350,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     galerie: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   };
   ICON.foto = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="currentColor"/><circle cx="12" cy="12.5" r="3.4" fill="#c5a55a"/><path d="M8 6l1.5-2h5L16 6z" fill="currentColor"/></svg>';
-  const MEDIUM: Record<string, string> = { video: 'Video', audio: 'Tonaufnahme', text: 'Text', foto: 'Foto' };
+  const MEDIUM: Record<string, string> = { video: 'Video', audio: 'Tonaufnahme', text: 'Text', foto: 'Foto', sammlung: 'Texte' };
 
   // Knöpfe auf den Flügeln des Hauptportals vor der Kirche (Frank 2026-11-24): dieselben Aktionen wie die Knöpfe über dem Bild
   const PORTAL: Record<string, { id: string; farbe: string; icon: string }> = {
@@ -348,7 +383,10 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       const umweg = typeof v === 'object' && v.wegpunkt === 'umweg' && v.ueber?.length ? v.ueber[v.ueber.length - 1] : null;
       const r = umweg ? richtung(s, umweg, s.boden || 0, 0) : richtung(s, z.position, z.boden || 0, 0);
       const yaw = typeof v === 'object' && v.yaw !== undefined ? v.yaw : r.yaw;
-      const pitch = typeof v === 'object' && v.pitch !== undefined ? v.pitch : Math.max(-40, Math.min(-3, r.pitch));
+      // Ziel auf einer anderen Ebene (Empore): Pfeil oben an der Brüstung (ca. 1 m über deren Boden) statt am Boden (Frank 2026-12-15)
+      const andereEbene = !umweg && (z.boden || 0) - (s.boden || 0) > 3;
+      const pitch = typeof v === 'object' && v.pitch !== undefined ? v.pitch
+        : andereEbene ? richtung(s, z.position, z.boden || 0, 1).pitch : Math.max(-40, Math.min(-3, r.pitch));
       const label = (typeof v === 'object' && v.label) || z.titel;
       liste.push({
         yaw, pitch, type: 'custom', cssClass: 'astro-rg-hs-weg',
@@ -361,12 +399,21 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         },
       });
     }
-    for (const i of daten.infopunkte.filter((p: any) => p.sichtbarVon.includes(s.id))) {
+    // Seit 15.12.2026 (Frank): von jeder Station in der Kirche ALLE Infopunkte zeigen – weit entfernte nur noch klein,
+    // damit man sieht „da ist etwas“. `sichtbarVon` gilt nur noch für die Liste „Von hier aus zu entdecken“.
+    // Ausnahme Empore: dort nur, was laut `sichtbarVon` von oben wirklich zu sehen ist (Taufstein, JONA usw. liegen darunter).
+    // `verdecktVon` eines Infopunkts: dort gar nicht zeigen (z. B. die Orgel vom Taufstein aus – sie hängt direkt darüber).
+    const alleInfos = (s.ebene === 'vor der Kirche' ? [] : s.ebene === 'Empore' ? daten.infopunkte.filter((p: any) => p.sichtbarVon.includes(s.id)) : daten.infopunkte)
+      .filter((p: any) => !p.verdecktVon?.includes(s.id));
+    for (const i of alleInfos) {
       // `ansichten.<station>`: Lage im Bild von Hand (z. B. von der Empore, wo Objekthöhen von oben nicht passen)
       const berechnet = richtung(s, i.position, i.boden || 0, i.hoehe ?? 1.5);
       const gross = infoGroesse(berechnet.raum, s, i.id);
       if (gross === null) continue;
-      const r = i.ansichten?.[s.id] || berechnet;
+      // `infoKorrektur` je Station (Frank 2026-12-15): Panorama ist gegenüber dem Grundriss leicht verdreht/geneigt →
+      // berechnete Infopunkte um { yaw, pitch } Grad verschieben. Von Hand gemessene `ansichten` bleiben unberührt.
+      const kor = (s as any).infoKorrektur || { yaw: 0, pitch: 0 };
+      const r = i.ansichten?.[s.id] || { yaw: berechnet.yaw + (kor.yaw || 0), pitch: berechnet.pitch + (kor.pitch || 0) };
       liste.push({
         yaw: r.yaw, pitch: r.pitch, type: 'custom', cssClass: 'astro-rg-hs-info',
         createTooltipFunc: (div: HTMLElement) =>
@@ -625,12 +672,13 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // (75/150/300/600 px breit). Zu groß gezeichnet und dann stark verkleinert flimmert sie pixelig, zu klein
   // gezeichnet und vergrößert verschwimmt sie. Alle Maße im CSS hängen an --u (= Breite / 200).
   const STUFEN = [75, 150, 300, 600];
-  const SEITEN = (GT?.format.hoehe ?? 0.68) / (GT?.format.breite ?? 0.5);
+  const liste = (x: any): any[] => (Array.isArray(x) ? x : x == null ? [] : [x]);   // Wert oder Liste → Liste
   const DICKE = 0.02;          // Plattenstärke in m – ergibt je nach Blickwinkel sichtbare Kanten
   type P3 = [number, number, number];
   type Kante = { el: HTMLElement; idx: number[]; normale: P3; punkt: P3 };
   type Tafel = {
     g: any; wand: any; mitte: P3; n: [number, number]; el: HTMLButtonElement; stufe: number;
+    seiten: number; mass: number; w: number; h: number;   // Höhe/Breite, Breite relativ zur Standardtafel, Element-Pixel
     punkte: P3[];              // 0–3 Vorderseite, 4–7 an der Wand, 8–11 Schatten (je oben-links, oben-rechts, unten-rechts, unten-links)
     kanten: Kante[]; schatten: HTMLElement;
   };
@@ -641,20 +689,25 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   const tafelLabel = document.createElement('span');
   tafelLabel.className = 'astro-rg-tafel-label';
   tafelLabel.setAttribute('aria-hidden', 'true');
-  tafelEbene.appendChild(tafelLabel);
+  // Namensfeld NICHT in der Tafel-Ebene (die liegt unter den Infopunkten und wird zugeschnitten), sondern direkt im
+  // Viewer über allen Punkten (Frank 2026-12-15: Schrift verschwand von Station 5 hinter Infopunkten).
+  rgViewerEl.appendChild(tafelLabel);
   const tafeln: Tafel[] = [];
   if (TAFELN_AN) {
     const waende = Object.fromEntries(GT.waende.map((w: any) => [w.id, w]));
     for (const t of GT.tafeln) {
       const w = waende[t.wand];
-      const g = daten.geschichten.find((x: any) => x.id === t.geschichte);
-      if (!w || !g) continue;
+      // Tafel ohne `geschichte` = leere Messingplatte (Platz für kommende Beiträge), nicht anklickbar
+      const g = t.geschichte ? daten.geschichten.find((x: any) => x.id === t.geschichte) : null;
+      if (!w || (t.geschichte && !g)) continue;
       const ax = (w.a.x / 100) * W, ay = (w.a.y / 100) * H, bx = (w.b.x / 100) * W, by = (w.b.y / 100) * H;
       const L = Math.hypot(bx - ax, by - ay), dx = (bx - ax) / L, dy = (by - ay) / L;
       const n: [number, number] = [dy, -dx];             // Vorderseite: links von a→b
       const rx = n[1], ry = -n[0];                         // „rechts“ für jemanden, der auf die Wand schaut
       const cx = ax + dx * t.entlang, cy = ay + dy * t.entlang, cz = (w.boden || 0) + t.hoehe;
-      const hb = GT.format.breite / 2, hh = GT.format.hoehe / 2;
+      // `groesse` [Breite, Höhe] in m für Sondertafeln (z. B. die Sammeltafel), sonst das Standardformat
+      const [tbr, tho] = t.groesse || [GT.format.breite, GT.format.hoehe];
+      const hb = tbr / 2, hh = tho / 2;
       const ecke = (sr: number, sz: number, vor: number, unten = 0, rand = 0): P3 =>
         [cx + rx * (hb + rand) * sr + n[0] * vor, cy + ry * (hb + rand) * sr + n[1] * vor, cz - unten + (hh + rand) * sz];
       const reihum: [number, number][] = [[-1, 1], [1, 1], [1, -1], [-1, -1]];
@@ -679,17 +732,38 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'astro-rg-tafel';
-      const zeile = [g.titel, g.jahr].filter(Boolean).join(' · ');
-      el.setAttribute('aria-label', `Geschichte: ${zeile} (${MEDIUM[g.medium] || ''})`);
-      // `tafelbild`: großes Hochformat-Porträt (480 × 600) eigens für die Tafel, sonst das kleine Vorschaubild
-      const tb = g.tafelbild || g.vorschaubild;
-      const bild = tb
-        ? `<img src="${tb}" alt="" draggable="false" decoding="async">`
-        : `<span class="astro-rg-tafel-initialen">${g.kuerzel || (g.person || g.titel).split(/\s+/).map((x: string) => x[0]).join('').slice(0, 2)}</span>`;
-      el.innerHTML = `<span class="astro-rg-tafel-bild">${bild}</span><span class="astro-rg-tafel-name">${g.person || ''}</span>`
-        + `<span class="astro-rg-tafel-titel">${g.titel}</span><span class="astro-rg-tafel-jahr">${g.jahr || ''}</span>`;
-      el.addEventListener('click', () => zeigeGeschichte(g));
-      const tafel: Tafel = { g, wand: w, mitte: [cx, cy, cz], n, el, stufe: 0, punkte, kanten, schatten };
+      if (g?.medium === 'sammlung') {
+        // Sammeltafel: keine Porträts, sondern eingravierte Auszüge aus den kurzen Textbeiträgen
+        el.classList.add('astro-rg-tafel-sammel');
+        const n = g.beitraege.length;
+        el.setAttribute('aria-label', `${g.titel}: ${n} Beiträge zum Lesen`);
+        const auszuege = g.beitraege.filter((b: any) => b.auszug).slice(0, 3)
+          .map((b: any) => `<span class="astro-rg-sammel-zitat">„${b.auszug}“<span class="astro-rg-sammel-name">${b.name}</span></span>`).join('');
+        el.innerHTML = `<span class="astro-rg-sammel-kopf">${g.titel}</span><span class="astro-rg-sammel-linie"></span>${auszuege}`
+          + `<span class="astro-rg-sammel-linie"></span><span class="astro-rg-sammel-fuss">${n} ${n === 1 ? 'Beitrag' : 'Beiträge'} · zum Lesen antippen</span>`;
+        el.addEventListener('click', () => zeigeGeschichte(g));
+      } else if (g) {
+        const zeile = [g.titel, g.jahr].filter(Boolean).join(' · ');
+        el.setAttribute('aria-label', `Geschichte: ${zeile} (${MEDIUM[g.medium] || ''})`);
+        // `tafelbild`: großes Hochformat-Porträt (480 × 600) eigens für die Tafel, sonst das kleine Vorschaubild
+        const tb = g.tafelbild || g.vorschaubild;
+        const bild = tb
+          ? `<img src="${tb}" alt="" draggable="false" decoding="async">`
+          : `<span class="astro-rg-tafel-initialen">${g.kuerzel || (g.person || g.titel).split(/\s+/).map((x: string) => x[0]).join('').slice(0, 2)}</span>`;
+        // lange Namen (z. B. Doppelnamen) kleiner setzen, damit sie nicht über die Tafel hinauslaufen
+        const name = g.person || '';
+        const lang = name.length > 16 || Math.max(0, ...name.split(/\s+/).map((x: string) => x.length)) > 10;
+        el.innerHTML = `<span class="astro-rg-tafel-bild">${bild}</span><span class="astro-rg-tafel-name${lang ? ' astro-rg-tafel-name-lang' : ''}">${name}</span>`
+          + `<span class="astro-rg-tafel-titel">${g.titel}</span>${g.jahr ? `<span class="astro-rg-tafel-jahr">${g.jahr}</span>` : ''}`;
+        el.addEventListener('click', () => zeigeGeschichte(g));
+      } else {
+        el.classList.add('astro-rg-tafel-leer');
+        el.tabIndex = -1;
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = '<span class="astro-rg-tafel-bild"></span><span class="astro-rg-tafel-titel">Weitere Geschichten folgen</span>';
+      }
+      const tafel: Tafel = { g, wand: w, mitte: [cx, cy, cz], n, el, stufe: 0, punkte, kanten, schatten,
+        seiten: tho / tbr, mass: tbr / GT.format.breite, w: 0, h: 0 };
       setzeStufe(tafel, 150);
       // Tastatur: beim Ansteuern mit Tab die Tafel ins Bild drehen
       el.addEventListener('focus', () => {
@@ -712,8 +786,12 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   function setzeStufe(t: Tafel, breite: number) {
     if (t.stufe === breite) return;
     t.stufe = breite;
-    t.el.style.width = `${breite}px`;
-    t.el.style.height = `${Math.round(breite * SEITEN)}px`;
+    // `--u` hängt an der Stufe (Standardtafel = 200 u breit); eine größere Tafel ist entsprechend mehr u breit,
+    // damit Rahmen und Schrift in Metern gleich groß bleiben wie auf den anderen Tafeln
+    t.w = Math.round(breite * t.mass);
+    t.h = Math.round(t.w * t.seiten);
+    t.el.style.width = `${t.w}px`;
+    t.el.style.height = `${t.h}px`;
     t.el.style.setProperty('--u', `${breite / 200}px`);
   }
   // je Station einmal: welche Tafeln sind von dort zu sehen (Vorderseite, Reichweite, nicht verdeckt),
@@ -765,6 +843,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     const canvas = viewer.getRenderer()?.getCanvas();
     if (!canvas) return;
     if (tafelEbene.parentNode !== canvas.parentNode) canvas.parentNode.insertBefore(tafelEbene, linienSvg.nextSibling);
+    if (tafelLabel.parentNode !== rgViewerEl) rgViewerEl.appendChild(tafelLabel);
     const v = { yaw: viewer.getYaw(), pitch: viewer.getPitch(), hfov: viewer.getHfov(), w: canvas.clientWidth, h: canvas.clientHeight };
     const stand = [viewer.getScene(), v.yaw.toFixed(2), v.pitch.toFixed(2), v.hfov.toFixed(2), v.w, v.h, tafelUeber?.g.id].join('|');
     if (stand === tafelStand) return;
@@ -780,9 +859,10 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       // Detailstufe nach der Breite im Bild wählen (vor dem Berechnen der Matrix, die hängt an der Größe)
       if (ok) {
         const breite = Math.max(Math.hypot(vorn[1][0] - vorn[0][0], vorn[1][1] - vorn[0][1]), Math.hypot(vorn[2][0] - vorn[3][0], vorn[2][1] - vorn[3][1]));
-        setzeStufe(t, STUFEN.find((s) => s >= breite * 0.9) ?? STUFEN[STUFEN.length - 1]);
+        const b = breite / t.mass;
+        setzeStufe(t, STUFEN.find((s) => s >= b * 0.9) ?? STUFEN[STUFEN.length - 1]);
       }
-      const m = ok ? matrixFuer(vorn, t.stufe, Math.round(t.stufe * SEITEN)) : null;
+      const m = ok ? matrixFuer(vorn, t.w, t.h) : null;
       // Von dieser Station aus nicht zu sehen → ganz aus (auch für die Tastatur). Nur gerade außerhalb des
       // Blickfelds → aus dem Bild schieben, aber per Tab erreichbar lassen (Fokus dreht dann dorthin).
       t.el.style.visibility = x ? 'visible' : 'hidden';
@@ -826,6 +906,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     if (verdeckt.some((pg) => innenPolygon(px, py, pg))) return null;
     for (let i = tafelQuads.length - 1; i >= 0; i--) {
       const { t, q } = tafelQuads[i];
+      if (!t.g) continue;                                  // leere Platte: kein Ziel
       const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
       const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
       if (maxX - minX < 28 || maxY - minY < 28) {
@@ -847,19 +928,23 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       const r = (viewer.getRenderer()?.getCanvas() as HTMLElement).getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
     };
+    // Tafeln erst ab der Höhe von Station 5 „Hinter dem Altar“ auswählbar (Frank 2026-12-15) – von weiter hinten sind
+    // sie nur zu sehen. Maßstab ist die Lage im Grundriss (x), also auch Treppe, Hochaltar, Tabernakel, Galerie-Plätze.
+    const AB_X = stationen['hinter-dem-altar'].position.x - 0.5;
+    const tafelWaehlbar = () => (stationen[viewer.getScene()]?.position.x ?? 0) >= AB_X && stationen[viewer.getScene()]?.ebene !== 'Empore';
     let druck: { x: number; y: number; t: number } | null = null;
     rgViewerEl.addEventListener('pointerdown', (e) => { druck = { x: e.clientX, y: e.clientY, t: performance.now() }; });
     rgViewerEl.addEventListener('pointerup', (e) => {
       if (!druck || (e.target as HTMLElement).closest?.('.astro-rg-hs, .pnlm-controls-container')) { druck = null; return; }
       const kurz = Math.hypot(e.clientX - druck.x, e.clientY - druck.y) < 6 && performance.now() - druck.t < 600;
       druck = null;
-      if (!kurz) return;
+      if (!kurz || !tafelWaehlbar()) return;
       const t = tafelAn(...lokal(e));
       if (t) zeigeGeschichte(t.g);
     });
     rgViewerEl.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse' || e.buttons) return;
-      const t = (e.target as HTMLElement).closest?.('.astro-rg-hs') ? null : tafelAn(...lokal(e));
+      const t = (e.target as HTMLElement).closest?.('.astro-rg-hs') || !tafelWaehlbar() ? null : tafelAn(...lokal(e));
       if (t !== tafelUeber) { tafelUeber = t; rgViewerEl.classList.toggle('astro-rg-zeiger', !!t); }
     });
     rgViewerEl.addEventListener('pointerleave', () => { tafelUeber = null; rgViewerEl.classList.remove('astro-rg-zeiger'); });
@@ -875,7 +960,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       yaw: s.startblick.yaw, pitch: s.startblick.pitch, hfov: 100,
       hotSpots: hotspots(s),
     };
-    linienProStation[s.id] = bodenlinien(s);
+    // Bodenlinien seit 15.12.2026 aus (Frank: verwirren in Testläufen mehr, als sie helfen); Schalter in rundgang.json
+    linienProStation[s.id] = (daten as any).bodenlinienZeigen === false ? [] : bodenlinien(s);
   }
   const ausAdresse = decodeURIComponent(location.hash.slice(1));
   const erste = stationen[ausAdresse] ? ausAdresse : daten.start;
@@ -900,7 +986,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // Linien bei jedem Bild nachführen (nur neu zeichnen, wenn sich Blick oder Größe geändert haben);
   // während der Überblendung zur nächsten Station ausblenden.
   (function schleife() { zeichneLinien(); zeichneTafeln(); requestAnimationFrame(schleife); })();
-  viewer.on('scenechange', () => { schliesseGalerie(true); linienSvg.classList.add('astro-rg-linien-weg'); tafelEbene.classList.add('astro-rg-linien-weg'); tafelUeber = null; hervorgehoben = null; titelAus(); });
+  viewer.on('scenechange', () => { schliesseGalerie(true); linienSvg.classList.add('astro-rg-linien-weg'); tafelEbene.classList.add('astro-rg-linien-weg'); tafelLabel.classList.remove('astro-rg-tafel-label-an'); rgViewerEl.classList.remove('astro-rg-zeiger'); tafelUeber = null; hervorgehoben = null; titelAus(); });
   // Tipp ins Bild (nicht auf einen Punkt) blendet einen offenen Geschichten-Titel wieder aus
   viewer.on('mousedown', (e: any) => { if (!e?.target?.closest?.('.astro-rg-hs')) titelAus(); });
   viewer.on('load', () => { letzterStand = ''; tafelStand = ''; linienSvg.classList.remove('astro-rg-linien-weg'); tafelEbene.classList.remove('astro-rg-linien-weg'); });
@@ -1128,7 +1214,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   rgViewerEl.addEventListener('keydown', anfangWeg, { once: true });
   // Pannellum meldet beim ersten Laden auch einen „Wechsel“ zur Startstation – nur echte Wechsel zählen
   viewer.on('scenechange', (id: string) => { if (id !== erste) anfangWeg(); });
-  // „Direkt zur Heiligengalerie“: zur Station mit dem besten Blick auf beide Tafelwände springen
+  // „Direkt zu den Lebenslinien“: zur Station mit dem besten Blick auf beide Tafelwände springen
   document.getElementById('astro-rg-zur-galerie')?.addEventListener('click', () => {
     const z = daten.gedenktafeln.direkt;
     anfangWeg();
@@ -1209,7 +1295,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   document.getElementById('astro-rg-hg-links')!.addEventListener('click', () => blaettere(-1));
   document.getElementById('astro-rg-hg-rechts')!.addEventListener('click', () => blaettere(1));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && galerieOffen && !dialog.open) schliesseGalerie(); });
-  document.querySelectorAll<HTMLButtonElement>('.astro-rg-hg-liste button[data-geschichte]').forEach((b) =>
+  document.querySelectorAll<HTMLButtonElement>('.astro-rg-lebenslinien button[data-geschichte]').forEach((b) =>
     b.addEventListener('click', () => {
       const g = daten.geschichten.find((x: any) => x.id === b.dataset.geschichte);
       if (g) zeigeGeschichte(g);
@@ -1229,7 +1315,10 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   const inhalt = document.getElementById('astro-rg-dialog-inhalt')!;
   document.getElementById('astro-rg-dialog-zu')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { inhalt.querySelectorAll('video,audio').forEach((m) => (m as HTMLMediaElement).pause()); });
+  dialog.addEventListener('close', () => {
+    inhalt.querySelectorAll('video,audio').forEach((m) => (m as HTMLMediaElement).pause());
+    inhalt.querySelectorAll('iframe').forEach((f) => f.remove());   // YouTube-Video stoppen
+  });
 
   function el(tag: string, text?: string, klasse?: string) {
     const e = document.createElement(tag);
@@ -1258,8 +1347,23 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   }
   function zeigeGeschichte(g: any) {
     const teile: HTMLElement[] = [];
+    if (g.medium === 'sammlung') return zeigeSammlung(g);
     if (g.beispiel) teile.push(el('p', 'Beispiel – hier steht später eine echte Geschichte.', 'astro-rg-platzhalter'));
-    if (g.medium === 'video' && g.datei) {
+    // `bilder`: Fotos zum Beitrag (z. B. Porträt zur Tonaufnahme), mit optionaler Bildunterschrift
+    if (g.bilder?.length) {
+      const reihe = el('div', '', g.bilder.length > 1 ? 'astro-rg-bilder astro-rg-bilder-mehrere' : 'astro-rg-bilder');
+      g.bilder.forEach((b: any) => {
+        const f = el('figure', '', 'astro-rg-bild');
+        const img = el('img') as HTMLImageElement; img.src = b.src; img.alt = b.alt || ''; img.loading = 'lazy';
+        f.appendChild(img);
+        if (b.text) f.appendChild(el('figcaption', b.text));
+        reihe.appendChild(f);
+      });
+      teile.push(reihe);
+    }
+    if (g.medium === 'video' && g.youtube) {
+      teile.push(youtubeFeld(g));
+    } else if (g.medium === 'video' && g.datei) {
       const v = el('video') as HTMLVideoElement; v.controls = true; v.preload = 'metadata'; v.src = g.datei; teile.push(v);
     } else if (g.medium === 'audio' && g.datei) {
       const a = el('audio') as HTMLAudioElement; a.controls = true; a.preload = 'metadata'; a.src = g.datei; teile.push(a);
@@ -1267,9 +1371,71 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       const img = el('img') as HTMLImageElement; img.src = g.datei; img.alt = `${g.titel} – ${g.person}`; teile.push(img);
     }
     // `text`: die Geschichte selbst, immer sichtbar; `abschrift`: Wortlaut von Video/Ton, eingeklappt
-    if (g.text) teile.push(el('p', g.text));
-    if (g.abschrift) { const d = el('details'); d.appendChild(el('summary', 'Abschrift')); d.appendChild(el('p', g.abschrift)); teile.push(d); }
+    // bei Video/Ton ist `text` ein kurzes Zitat (kursiv), sonst der Beitrag selbst; Absätze als Liste möglich
+    liste(g.text).forEach((a: string) => teile.push(el('p', a, g.abschrift ? 'astro-rg-zitat' : '')));
+    // `stimmen`: mehrere Personen in einem Beitrag (z. B. eine Familie), je mit Namen
+    (g.stimmen || []).forEach((st: any) => {
+      const d = el('div', '', 'astro-rg-stimme');
+      d.appendChild(el('p', st.name, 'astro-rg-stimme-name'));
+      liste(st.text).forEach((a: string) => d.appendChild(el('p', a)));
+      teile.push(d);
+    });
+    if (g.medium === 'audio' && g.datei && !g.abschrift) teile.push(el('p', 'Der Wortlaut zum Nachlesen folgt.', 'astro-rg-platzhalter'));
+    if (g.abschrift) {
+      const d = el('details', '', 'astro-rg-mehr'); d.appendChild(el('summary', 'Zum Nachlesen: alles, was gesagt wird'));
+      liste(g.abschrift).forEach((absatz: string) => d.appendChild(el('p', absatz)));
+      teile.push(d);
+    }
     oeffne(g.titel, teile, [g.person, g.jahr, MEDIUM[g.medium]].filter(Boolean).join(' · '));
+  }
+  // Sammeltafel: alle kurzen Textbeiträge untereinander, je mit Namen
+  function zeigeSammlung(g: any) {
+    const teile: HTMLElement[] = [];
+    if (g.einleitung) {
+      // „sanktbonifatius.de/meinboni“ wird zum Link auf das Mitmach-Formular (Frank 2026-12-15)
+      const p = el('p', undefined, 'astro-rg-sammel-einleitung');
+      g.einleitung.split('sanktbonifatius.de/meinboni').forEach((teil: string, i: number) => {
+        if (i > 0) { const a = document.createElement('a'); a.href = '/meinboni/'; a.textContent = 'sanktbonifatius.de/meinboni'; p.append(a); }
+        p.append(teil);
+      });
+      teile.push(p);
+    }
+    g.beitraege.forEach((b: any) => {
+      const d = el('blockquote', '', 'astro-rg-beitrag');
+      liste(b.text).forEach((a: string) => d.appendChild(el('p', a)));
+      d.appendChild(el('footer', `– ${b.name}`));
+      teile.push(d);
+    });
+    oeffne(g.titel, teile, `${g.beitraege.length} ${g.beitraege.length === 1 ? 'Beitrag' : 'Beiträge'}`);
+  }
+  // YouTube-Video mit Zwei-Klick-Lösung: zuerst nur ein lokales Vorschaubild, erst der Klick auf „Abspielen“
+  // lädt den Player von youtube-nocookie.com (erweiterter Datenschutzmodus). Videos sind dort „nicht gelistet“.
+  function youtubeFeld(g: any) {
+    const huelle = el('div');
+    const box = el('div', '', 'astro-rg-yt');
+    const start = el('button', '', 'astro-rg-yt-start') as HTMLButtonElement;
+    start.type = 'button';
+    start.setAttribute('aria-label', `Video abspielen: ${g.titel} – ${g.person}`);
+    if (g.poster) { const img = el('img') as HTMLImageElement; img.src = g.poster; img.alt = ''; start.appendChild(img); }
+    const knopf = el('span', '', 'astro-rg-yt-knopf');
+    knopf.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Video abspielen</span>';
+    start.appendChild(knopf);
+    start.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(g.youtube)}?autoplay=1&rel=0&playsinline=1&hl=de&cc_lang_pref=de`;
+      f.title = `Video: ${g.titel} – ${g.person}`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';   // ohne Referrer verweigert YouTube die Einbettung (Fehler 153)
+      box.replaceChildren(f);
+      f.focus();
+    });
+    box.appendChild(start);
+    const hinweis = el('p', '', 'astro-rg-yt-hinweis');
+    hinweis.append('Das Video wird erst beim Abspielen von YouTube geladen. ');
+    const a = el('a', 'Mehr zum Datenschutz') as HTMLAnchorElement; a.href = '/datenschutz/'; a.target = '_blank'; a.rel = 'noopener';
+    hinweis.appendChild(a);
+    huelle.append(box, hinweis);
+    return huelle;
   }
   function zeigeGalerie(gal: any) {
     const raster = el('div', '', 'astro-rg-galerie');
@@ -1412,6 +1578,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     border-radius: 999px; background: var(--rg-creme); color: var(--rg-schwarz); font: 600 13px/1.2 'Source Sans 3', sans-serif;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.15s; }
   .astro-rg-info:hover .astro-rg-hs-label, .astro-rg-info:focus-visible .astro-rg-hs-label { opacity: 1; }
+  /* Frank 2026-12-15: der Punkt unter der Maus samt Namensfeld liegt immer über allen anderen Punkten */
+  .pnlm-hotspot-base:hover, .pnlm-hotspot-base:focus-within { z-index: 50 !important; }
   .astro-rg-info:hover, .astro-rg-info:focus-visible { background: #b80015; outline: none; transform: translate(-50%, -50%) scale(1.1); }
 
   .astro-rg-geschichte { position: relative; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; }
@@ -1491,6 +1659,20 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     box-shadow: 0 calc(2.5 * var(--u)) calc(3 * var(--u)) rgba(50, 32, 4, 0.6), 0 calc(-0.6 * var(--u)) 0 rgba(255, 244, 205, 0.7); }
   .astro-rg-tafel-bild img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: sepia(0.45) contrast(1.02) brightness(0.92) saturate(0.85);
     box-shadow: inset 0 0 calc(6 * var(--u)) rgba(0, 0, 0, 0.5); }
+  /* Sammeltafel: große Platte, eingravierte Überschrift und Auszüge statt Porträt */
+  .astro-rg-tafel-sammel { justify-content: center; gap: calc(22 * var(--u)); padding: calc(34 * var(--u)) calc(40 * var(--u)); }
+  .astro-rg-sammel-kopf { font-size: calc(30 * var(--u)); font-weight: 700; letter-spacing: calc(4 * var(--u)); text-transform: uppercase; line-height: 1.25; }
+  .astro-rg-sammel-linie { width: 46%; height: calc(1.6 * var(--u)); background: rgba(54, 37, 10, 0.55);
+    box-shadow: 0 calc(0.8 * var(--u)) 0 rgba(255, 240, 196, 0.6); }
+  .astro-rg-sammel-zitat { font-size: calc(22 * var(--u)); line-height: 1.35; font-style: italic; max-width: 92%; }
+  .astro-rg-sammel-name { display: block; font-style: normal; font-weight: 700; font-size: calc(15 * var(--u)); letter-spacing: calc(2 * var(--u)); text-transform: uppercase; margin-top: calc(6 * var(--u)); }
+  .astro-rg-sammel-fuss { font-size: calc(16 * var(--u)); letter-spacing: calc(1 * var(--u)); }
+  .astro-rg-sammel-kopf, .astro-rg-sammel-zitat, .astro-rg-sammel-fuss { color: #36250a;
+    text-shadow: 0 calc(0.7 * var(--u)) 0 rgba(255, 240, 196, 0.7), 0 calc(-0.5 * var(--u)) 0 rgba(30, 18, 2, 0.5); }
+  /* leere Platte: nur Messing mit leerem Medaillon und kleiner Gravur */
+  .astro-rg-tafel-leer { justify-content: center; }
+  .astro-rg-tafel-leer .astro-rg-tafel-bild { opacity: 0.55; }
+  .astro-rg-tafel-leer .astro-rg-tafel-titel { opacity: 0.75; font-size: calc(12 * var(--u)); }
   .astro-rg-tafel-initialen { font-size: calc(42 * var(--u)); letter-spacing: calc(2 * var(--u)); color: #4a330c;
     text-shadow: 0 calc(0.8 * var(--u)) 0 rgba(255, 240, 196, 0.75), 0 calc(-0.6 * var(--u)) 0 rgba(40, 25, 2, 0.55); }
   /* Gravur: dunkel vertieft – Schattenkante oben, Lichtkante unten */
@@ -1498,8 +1680,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     text-shadow: 0 calc(0.7 * var(--u)) 0 rgba(255, 240, 196, 0.7), 0 calc(-0.5 * var(--u)) 0 rgba(30, 18, 2, 0.5); }
   .astro-rg-tafel-name { font-size: calc(19 * var(--u)); font-weight: 700; letter-spacing: calc(3 * var(--u)); text-transform: uppercase; margin-top: calc(2 * var(--u)); }
   .astro-rg-tafel-titel { font-size: calc(13.5 * var(--u)); line-height: 1.25; font-style: italic; }
+  .astro-rg-tafel-name-lang { font-size: calc(13 * var(--u)); letter-spacing: calc(1 * var(--u)); line-height: 1.2; }
   .astro-rg-tafel-jahr { font-size: calc(13 * var(--u)); letter-spacing: calc(2 * var(--u)); margin-top: auto; }
-  .astro-rg-tafel-label { position: absolute; transform: translate(-50%, calc(-100% - 10px)); padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  .astro-rg-tafel-label { position: absolute; z-index: 2; transform: translate(-50%, calc(-100% - 10px)); padding: 5px 12px; border-radius: 999px; white-space: nowrap;
     background: var(--rg-gold); color: var(--rg-schwarz); font: 600 14px/1.3 system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     opacity: 0; transition: opacity 0.15s; pointer-events: none; }
   .astro-rg-tafel-label-an { opacity: 1; }
@@ -1515,11 +1698,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     font: 600 15px 'Source Sans 3', sans-serif; cursor: pointer; }
   .astro-rg-hg-steuerung button:hover, .astro-rg-hg-steuerung button:focus-visible { background: var(--rg-schwarz); outline: 3px solid var(--rg-gold); outline-offset: 1px; }
   .astro-rg-hg-steuerung .astro-rg-hg-titel { padding: 0 10px; color: #fff; font: 700 15px 'Playfair Display', serif; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); white-space: nowrap; }
-  .astro-rg-hg-liste { margin: 24px 0 0; }
-  .astro-rg-hg-liste summary { cursor: pointer; font-weight: 700; }
-  .astro-rg-hg-liste ul { columns: 2 260px; margin: 12px 0 0; padding-left: 20px; }
-  .astro-rg-hg-liste li { break-inside: avoid; margin-bottom: 6px; }
-  .astro-rg-hg-liste button { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .astro-rg-galerie-offen ~ .astro-rg-ort, .astro-rg-galerie-offen ~ .astro-rg-schritte-nav { display: none; }
   /* Vorherige / nächste Station: unten mittig im Bild, dezent und leicht durchscheinend (Frank 2026-11-12),
      beim Darüberfahren/Antippen voll sichtbar; „Nächste“ nur mit rotem Pfeil betont */
@@ -1585,8 +1763,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-knopf-rot { background: var(--rg-rot); border-color: var(--rg-rot); color: #fff; }
   .astro-rg-knopf-rot:hover { background: #b80015; border-color: #b80015; }
   .astro-rg-knopf-leise { border-color: transparent; text-decoration: underline; }
-  .astro-rg-hg-liste summary { min-height: 44px; display: flex; align-items: center; }
-  .astro-rg-hg-liste button { min-height: 44px; display: inline-flex; align-items: center; }
   .astro-rg-marke { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; font: 700 13px/1 Georgia, serif; }
   .astro-rg-marke-weg { background: #6b6b6b; border: 2px solid #fff; box-shadow: 0 0 0 1px #6b6b6b; }
   .astro-rg-marke-info { background: var(--rg-rot); color: #fff; }
@@ -1641,6 +1817,25 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   /* Liste der Orte */
   .astro-rg-orte h2 { font-family: 'Playfair Display', serif; color: var(--rg-schwarz); margin: 0 0 6px; }
   .astro-rg-orte-intro { margin: 0 0 18px; color: #5c5c5c; }
+  /* aufklappbare Übersichten: ganze Kopfzeile klickbar, Pfeil dreht sich beim Öffnen */
+  .astro-rg-uebersicht { border-top: 1px solid #e2ddd3; }
+  .astro-rg-uebersicht:last-child { border-bottom: 1px solid #e2ddd3; }
+  .astro-rg-uebersicht > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 18px 4px; }
+  .astro-rg-uebersicht > summary::-webkit-details-marker { display: none; }
+  .astro-rg-uebersicht > summary:focus-visible { outline: 3px solid var(--rg-rot); outline-offset: 2px; border-radius: 4px; }
+  .astro-rg-uebersicht-kopf { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .astro-rg-uebersicht-kopf h2 { margin: 0; }
+  .astro-rg-uebersicht-kopf .astro-rg-orte-intro { margin: 0; }
+  .astro-rg-uebersicht-pfeil { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--rg-creme); position: relative; transition: transform 0.2s; }
+  .astro-rg-uebersicht-pfeil::before { content: ''; position: absolute; left: 50%; top: 45%; width: 10px; height: 10px; border: solid var(--rg-schwarz); border-width: 0 2.5px 2.5px 0; transform: translate(-50%, -50%) rotate(45deg); }
+  .astro-rg-uebersicht[open] .astro-rg-uebersicht-pfeil { transform: rotate(180deg); }
+  .astro-rg-uebersicht > summary:hover .astro-rg-uebersicht-pfeil { background: #ebe5d8; }
+  .astro-rg-uebersicht > ol { margin-bottom: 24px !important; }
+  @media (prefers-reduced-motion: reduce) { .astro-rg-uebersicht-pfeil { transition: none; } }
+  /* Porträts fast ganz zeigen (Frank 15.12.: Gesichter waren bei 8:5 abgeschnitten) */
+  .astro-rg-lebenslinien .astro-rg-ort-karte img { aspect-ratio: 1 / 1; object-position: 50% 35%; }
+  .astro-rg-lebenslinien .astro-rg-ll-ohnebild { aspect-ratio: 1 / 1; }
+  .astro-rg-ll-ohnebild { display: grid; place-items: center; aspect-ratio: 8 / 5; background: linear-gradient(135deg, #e9dcb7, var(--rg-gold)); color: #fff; font: 700 110px/1 'Playfair Display', serif; padding-top: 30px; }
   .astro-rg-orte ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
   .astro-rg-ort-karte { background: var(--rg-creme); border-radius: var(--radius, 8px); overflow: hidden; display: flex; flex-direction: column; }
   .astro-rg-ort-karte img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; display: block; }
@@ -1667,6 +1862,34 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-dialog h2 { font-family: 'Playfair Display', serif; margin: 0 0 12px; padding-right: 36px; }
   .astro-rg-dialog img, .astro-rg-dialog video { width: 100%; border-radius: 8px; display: block; margin-bottom: 12px; background: #111; }
   .astro-rg-dialog audio { width: 100%; margin-bottom: 12px; }
+  .astro-rg-yt { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; }
+  .astro-rg-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .astro-rg-yt-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: pointer; display: grid; place-items: center; }
+  .astro-rg-dialog .astro-rg-yt-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+  .astro-rg-yt-knopf { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px 12px 16px; border-radius: 999px;
+    background: var(--rg-rot); color: #fff; font: 700 17px 'Source Sans 3', sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); transition: transform 0.15s; }
+  .astro-rg-yt-knopf svg { width: 26px; height: 26px; }
+  .astro-rg-yt-start:hover .astro-rg-yt-knopf { transform: scale(1.06); }
+  .astro-rg-yt-start:focus-visible { outline: 3px solid var(--rg-rot); outline-offset: 3px; }
+  .astro-rg-yt-hinweis { margin: 6px 0 14px; font-size: 13px; color: #6b6b6b; }
+  .astro-rg-yt-hinweis a { color: inherit; }
+  .astro-rg-bild { margin: 0 0 12px; }
+  .astro-rg-bilder-mehrere { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .astro-rg-dialog .astro-rg-bilder-mehrere .astro-rg-bild img { height: min(34vh, 280px); max-height: none; object-fit: cover; }
+  .astro-rg-dialog .astro-rg-bild img { max-height: 55vh; object-fit: contain; background: var(--rg-creme); margin-bottom: 4px; }
+  .astro-rg-bild figcaption { font-size: 13px; color: #6b6b6b; }
+  .astro-rg-stimme { margin-top: 14px; }
+  .astro-rg-stimme p { margin: 4px 0 0; }
+  .astro-rg-stimme .astro-rg-stimme-name { color: var(--rg-rot); font-weight: 700; margin: 0; }
+  .astro-rg-sammel-einleitung { color: #555; margin: 0 0 18px; }
+  /* jeder Beitrag eine eigene Karte: heller Grund, goldener Rand links, großes Anführungszeichen, Name unten abgesetzt */
+  .astro-rg-beitrag { position: relative; margin: 0 0 16px; padding: 40px 20px 14px 22px; background: var(--rg-creme);
+    border-left: 4px solid var(--rg-gold); border-radius: 0 10px 10px 0; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+  .astro-rg-beitrag:last-child { margin-bottom: 0; }
+  .astro-rg-beitrag::before { content: '„'; position: absolute; top: -12px; left: 18px; font: 700 54px/1 'Playfair Display', serif; color: var(--rg-gold); }
+  .astro-rg-beitrag p { margin: 0 0 10px; }
+  .astro-rg-beitrag footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #e2d8c3; font-weight: 700; color: #6b4e14; }
+  .astro-rg-zitat { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.45; }
   .astro-rg-dialog-vorzeile { margin: 0 0 4px; color: var(--rg-rot); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
   .astro-rg-platzhalter { color: #6b6b6b; font-style: italic; }
   .astro-rg-galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin-top: 12px; }
@@ -1781,7 +2004,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-demo-fenster { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; background: rgba(20, 20, 20, 0.55); opacity: 0; }
   .astro-rg-demo-fenster span { display: block; height: 90%; aspect-ratio: 480 / 409; background-size: contain; background-repeat: no-repeat; background-position: center;
     border-radius: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55); transform: scale(0.7); }
-  .astro-rg-demo-fenster-breit span { height: auto; width: 88%; aspect-ratio: 480 / 236; }
+  .astro-rg-demo-fenster-breit span { aspect-ratio: 480 / 353; }
   .astro-rg-demo-an .astro-rg-demo-fenster { animation: rg-demo-fenster var(--d) ease-out infinite; }
   .astro-rg-demo-an .astro-rg-demo-fenster span { animation: rg-demo-fenster-auf var(--d) ease-out infinite; }
   @keyframes rg-demo-fenster { 0%, 35% { opacity: 0; } 42%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
