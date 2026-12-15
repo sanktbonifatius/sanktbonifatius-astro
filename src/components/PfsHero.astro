@@ -4,7 +4,7 @@
 // public/uploads/2027/01/ (Handbuch 1g). Das Motiv enthält Titel + Claim bereits als Schrift —
 // deshalb wird es als echtes <img> (mit alt) vollständig gezeigt statt als beschnittener
 // Hintergrund, und die <h1> ist nur für Screenreader/Suchmaschinen sichtbar (genau EINE h1).
-// Band-Farbe --pfs-g = Motiv-Hintergrund (Motiv „grün“ vom 14.12.2026, direkt aus der PNG gesampelt #22463d), damit Bild und Fläche nahtlos
+// Band-Farbe --pfs-g = Motiv-Hintergrund (Motiv „grün“ vom 14.12.2026; im Browser gemessen #015145 — 15.12.2026 korrigiert, vorher fälschlich #22463d; PNG nach sRGB umgewandelt statt Monitor-Profil), damit Bild und Fläche nahtlos
 // ineinander übergehen (Rubrik-Farbe nur im Hero, Design-System 1 „Programmsparten-Farben").
 // Buttons bleiben Haus-Bordeaux bzw. weiß (keine Rubrik-Farbe als Aktionsfarbe).
 const img = '/uploads/2027/01/pause-fuer-die-seele-2027-motiv-gruen.png';
@@ -12,7 +12,7 @@ const img = '/uploads/2027/01/pause-fuer-die-seele-2027-motiv-gruen.png';
 <section class="astro-pfs-hero">
   <div class="astro-pfs-hero__inner">
     <h1 class="astro-pfs-sr">Pause für die Seele</h1>
-    <img class="astro-pfs-hero__img" src={img} width="1724" height="910" fetchpriority="high"
+    <img class="astro-pfs-hero__img" src={img} width="1721" height="910" fetchpriority="high"
          alt="Dunkelgrünes Motiv mit einer großen, linienhaft gezeichneten 40. Pause für die Seele – Vierzig Tage, die gut tun. Ökumenische Exerzitien im Alltag, Fastenzeit 2027, 10. Februar – 28. März 2027, von Aschermittwoch bis Ostern." />
     <div class="astro-pfs-hero__bar">
       <p class="astro-pfs-hero__sub">Ökumenische Exerzitien im Alltag &middot; Fastenzeit 2027</p>
@@ -25,10 +25,10 @@ const img = '/uploads/2027/01/pause-fuer-die-seele-2027-motiv-gruen.png';
 </section>
 
 <style is:global>
-.astro-pfs-hero{--pfs-g:#22463d;position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;background:var(--pfs-g);color:#fff;padding:80px 0 0}
+.astro-pfs-hero{--pfs-g:#015145;position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;background:var(--pfs-g);color:#fff;padding:80px 0 0}
 .astro-pfs-hero__inner{max-width:1280px;margin:0 auto}
 .astro-pfs-hero__img{display:block;width:100%;height:auto;max-height:min(62vh,620px);object-fit:contain}
-.astro-pfs-hero__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:22px 40px 40px;border-top:1px solid rgba(255,255,255,.14)}
+.astro-pfs-hero__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:22px 40px 40px}
 .astro-pfs-hero__sub{font-family:var(--pfs-serif);font-size:clamp(17px,2vw,22px);color:rgba(255,255,255,.92);margin:0;line-height:1.4}
 .astro-pfs-hero__cta{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:600px){.astro-pfs-hero{padding-top:80px}.astro-pfs-hero__bar{padding:18px 20px 32px}.astro-pfs-hero__cta{width:100%}.astro-pfs-hero__cta .astro-pfs-btn{flex:1 1 100%;justify-content:center}}

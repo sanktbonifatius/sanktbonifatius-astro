@@ -28,7 +28,6 @@ import PfsFuerWen from '../components/PfsFuerWen.astro';
 import PfsTermine from '../components/PfsTermine.astro';
 import PfsAnmeldung from '../components/PfsAnmeldung.astro';
 import PfsMaterial from '../components/PfsMaterial.astro';
-import PfsGruppenleitung from '../components/PfsGruppenleitung.astro';
 import PfsPartner from '../components/PfsPartner.astro';
 import PfsFaq from '../components/PfsFaq.astro';
 import PfsKontakt from '../components/PfsKontakt.astro';
@@ -41,7 +40,7 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 // Stand 14.12.2026: Pro Woche steht EIN Text — von Werner/Team festgelegt (Tabelle mit Namen in Rot;
 // W1, W2, W4, W5 katholisch/Lesejahr B, W3 und W6 evangelisch).
 // ⚠️ Die Titel der evangelischen Texte (W3, W6) sind ARBEITSTITEL — Freigabe durch Werner vor Veröffentlichung.
-// Alle drei Komponenten (PfsWochen, PfsMaterial, PfsGruppenleitung) lesen dieses Array — nichts doppelt pflegen.
+// Beide Komponenten (PfsWochen, PfsMaterial) lesen dieses Array — nichts doppelt pflegen.
 // `erscheint` = Samstag vor dem Wochen-Sonntag: an diesem Tag wird das Wochen-PDF hochgeladen.
 // PDF-Dateinamen: public/uploads/2027/02/pause-fuer-die-seele-2027-woche-<nr>.pdf (PfsMaterial).
 const wochen = [
@@ -69,10 +68,9 @@ const wochen = [
     <PfsTermine />
     <PfsAnmeldung />
     <PfsMaterial wochen={wochen} />
-    <PfsGruppenleitung wochen={wochen} />
     <PfsPartner />
-    <PfsFaq />
     <PfsKontakt />
+    <PfsFaq />
   </div>
 </Base>
 

@@ -1,20 +1,18 @@
 ---
-// „Kontakt" — Ansprechpersonen je Gemeinde + Pfarrbüro Sankt Bonifatius.
-// Eigene Klassen `astro-pfs-kon` (Handbuch 3). Abschluss-Band in warmem Braun
-// (Design-System 5: CTA-Verlauf #4a2e1a → #3a2315 statt Near-Black).
-// ⚠️ ANSPRECHPERSONEN NOCH OFFEN: je Gemeinde `person`, `tel` (Anzeige), `telHref`, `mail` eintragen.
+// „Kontakt" — je EINE Ansprechperson katholisch und evangelisch (Werner, 15.12.2026) + Pfarrbüro
+// Sankt Bonifatius. Steht direkt unter den Veranstaltern (PfsPartner). Eigene Klassen
+// `astro-pfs-kon` (Handbuch 3). Heller Abschnitt (weiß, Werner 15.12.2026 — dunkelbraun war zu dunkel), Farbwechsel zu Partner/FAQ.
+// ⚠️ ANSPRECHPERSONEN NOCH OFFEN: `person`, `tel` (Anzeige), `telHref`, `mail` eintragen.
 // Leere Felder werden nicht angezeigt; ohne Person erscheint „Ansprechperson folgt".
 const kontakte = [
-  { gemeinde: 'Kath. Pfarrei Sankt Bonifatius Frankfurt',  person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evang. Dreikönigsgemeinde Frankfurt',       person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evang. Maria-Magdalena-Gemeinde Frankfurt', person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evang. Erlösergemeinde Frankfurt-Oberrad',  person: '', tel: '', telHref: '', mail: '' },
+  { gemeinde: 'Katholisch', person: '', tel: '', telHref: '', mail: '' },
+  { gemeinde: 'Evangelisch', person: '', tel: '', telHref: '', mail: '' },
 ];
 ---
 <section class="astro-pfs-sec astro-pfs-kon" id="kontakt">
   <div class="astro-pfs-wrap">
     <div class="astro-pfs-head">
-      <h2 class="astro-pfs-hl astro-pfs-kon__hl">Fragen? Sprechen Sie uns an</h2>
+      <h2 class="astro-pfs-hl">Fragen? Sprechen Sie uns an</h2>
     </div>
     <ul class="astro-pfs-kon__grid">
       {kontakte.map((k) => (
@@ -40,20 +38,18 @@ const kontakte = [
 </section>
 
 <style is:global>
-.astro-pfs-kon{position:relative;background:linear-gradient(135deg,#4a2e1a 0%,#3a2315 100%);color:#fff}
-.astro-pfs-kon .astro-pfs-hl{color:#fff}
-.astro-pfs-kon__grid{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.astro-pfs-kon__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--bf-radius);padding:22px}
-.astro-pfs-kon__gem{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent-gold-deco);margin:0 0 10px;line-height:1.45}
-.astro-pfs-kon__name{font-family:var(--pfs-serif);font-size:18px;font-weight:700;margin:0 0 8px}
-.astro-pfs-kon__tbd{font-size:15px;font-style:italic;color:var(--txt-muted-dark);margin:0}
-.astro-pfs-kon__line{display:block;font-size:14.5px;color:rgba(255,255,255,.9);text-decoration:none;margin-top:4px;word-break:break-word}
-.astro-pfs-kon__line:hover{color:var(--accent-gold-deco)}
-.astro-pfs-kon__buero{text-align:center;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
-.astro-pfs-kon__buero-hl{font-family:var(--pfs-serif);font-size:21px;font-weight:700;margin:0 0 8px}
-.astro-pfs-kon__buero-line{font-size:16px;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--txt-muted-dark)}
-.astro-pfs-kon__buero-line a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.astro-pfs-kon__buero-line a:hover{color:var(--accent-gold-deco)}
-@media(max-width:960px){.astro-pfs-kon__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.astro-pfs-kon{background:#fff}
+.astro-pfs-kon__grid{list-style:none;margin:0 auto 36px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px}
+.astro-pfs-kon__card{background:var(--bf-bg);border:1px solid var(--bf-border);border-radius:var(--bf-radius);padding:22px}
+.astro-pfs-kon__gem{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--bf-gold);margin:0 0 10px;line-height:1.45}
+.astro-pfs-kon__name{font-family:var(--pfs-serif);font-size:18px;font-weight:700;color:var(--bf-ink);margin:0 0 8px}
+.astro-pfs-kon__tbd{font-size:15px;font-style:italic;color:var(--bf-ink-60);margin:0}
+.astro-pfs-kon__line{display:block;font-size:14.5px;color:var(--bf-ink);text-decoration:none;margin-top:4px;word-break:break-word}
+.astro-pfs-kon__line:hover{color:var(--bf-accent)}
+.astro-pfs-kon__buero{text-align:center;border-top:1px solid var(--bf-border);padding-top:28px;max-width:720px;margin:0 auto}
+.astro-pfs-kon__buero-hl{font-family:var(--pfs-serif);font-size:21px;font-weight:700;color:var(--bf-ink);margin:0 0 8px}
+.astro-pfs-kon__buero-line{font-size:16px;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--bf-ink-60)}
+.astro-pfs-kon__buero-line a{color:var(--bf-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.astro-pfs-kon__buero-line a:hover{color:var(--bf-ink)}
 @media(max-width:520px){.astro-pfs-kon__grid{grid-template-columns:1fr}}
 </style>
