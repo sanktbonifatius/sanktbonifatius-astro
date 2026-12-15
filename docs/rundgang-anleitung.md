@@ -43,8 +43,8 @@ und Klammern stehen lassen.
 
 Für ein wenig technikerfahrenes Publikum steht die Bedienung **vor** dem Bild und ist immer sichtbar:
 Überschrift mit einem Satz, darunter die Karte „So einfach navigieren Sie im virtuellen Kirchenraum“ mit fünf Schritten (Umschauen,
-Weitergehen, Grundriss, Mehr erfahren, Heiligengalerie) – jeweils mit demselben Zeichen, das im Bild
-erscheint –, darunter die Knöpfe „Rundgang starten“ und „Direkt zur Heiligengalerie“ und aufklappbar
+Weitergehen, Grundriss, Mehr erfahren, Lebenslinien) – jeweils mit demselben Zeichen, das im Bild
+erscheint –, darunter die Knöpfe „Rundgang starten“ und „Direkt zu den Lebenslinien“ und aufklappbar
 „Weitere Tipps“. Beim ersten Öffnen zeigt das Bild mitten drin „Zum Umschauen ins Bild tippen und
 ziehen“, bis man es einmal getan hat. Unten mittig im Bild stehen **„Vorherige Station“ / „Nächste
 Station“** (am Handy „Zurück“ / „Weiter“; seit 12.11.2026 nach Nutzertest): der einfachste Weg durch die Kirche,
@@ -67,10 +67,13 @@ dann so groß wie auf dem Handy); `umschauen` bei 1200 × 750 mit hfov 130 (Plat
 Szenen: Umschauen = Taufstein; Weitergehen = zwei Schritte, Taufstein (Startblick) → Mittelgang vor der Empore
 → vor dem Pult (`weiter-0/1/2`, Tipp-Ziele `ZIEL` + `ZIEL2`, 10 s); Grundriss = Taufstein →
 Hochaltar mit eingeblendetem Grundriss (Punkte für die Aufnahme verkleinert); Mehr erfahren = Infopunkt Taufstein
-+ Infofenster (bei 760 × 640 aufgenommen, ausgeschnitten); Heiligengalerie = seit 24.11.2026 Station 16
-(„Heiligengalerie links, ganz nah“, Startblick), Hand tippt auf Tafel „Sommerfreizeit“ (bewusst keine Tafel mit
-Personenfoto; Hinweis „Beispiel …“ für die Aufnahme ausgeblendet).
-Danach die Tipp-Stelle neu ausmessen und in `ZIEL` eintragen.
++ Infofenster (bei 760 × 640 aufgenommen, ausgeschnitten); Lebenslinien = seit 24.11.2026 Station 16
+(„Lebenslinien links, ganz nah“, Startblick), Hand tippt auf Olafs Tafel, danach sein Geschichtenfenster mit
+dem Knopf „Video abspielen“ (beide neu aufgenommen am 15.12.2026, nachdem die Platzhalter entfernt wurden;
+Fenster bei 760 × 640 aufgenommen, bis unter den Datenschutzhinweis ausgeschnitten, 480 × 353).
+Danach die Tipp-Stelle neu ausmessen und in `ZIEL` eintragen. Umschauen, Weitergehen, Grundriss und
+Infopunkt am 15.12.2026 ohne Bodenlinien neu aufgenommen (Startblick der Station, hfov 100; „Weitergehen“ Schritt 2 mit
+pitch 5; Infopunkt mit hfov 85 / pitch −12; Grundriss-Fenster für die Aufnahme links oben, 92 px breit, Punkte 11 px).
 
 **Grundriss (seit 12.11.2026, nach Nutzertest):** Wer wenig Technikerfahrung hat, kam mit den Pfeilen im
 Bild schlecht voran, mit dem Grundriss dagegen gut. Darum steht er auf großen Bildschirmen (ab 1000 px)
@@ -84,21 +87,31 @@ genau diesem Ausschnitt zuschneiden und um 90° gegen den Uhrzeigersinn drehen. 
 12 m lang und läuft nach vorn ins Durchsichtige aus. Station 14 (Empore) steht im Plan per `karte` links
 neben dem Taufstein, damit sie sich im kleinen Plan nicht mit 1, 2 und 13 überlappt.
 
-## Geschichten: die „Heiligengalerie von St. Bonifatius“
+**Übersichten unter dem Rundgang (seit 15.12.2026):** „Alle Orte im Überblick“ und „Alle Lebenslinien im
+Überblick“ sind zugeklappt (`<details class="astro-rg-uebersicht">`), damit die Seite übersichtlich bleibt. Die
+Lebenslinien-Karten entstehen automatisch aus den Geschichten, die auf einer Tafel hängen: Bild = `tafelbild`,
+Zeile darunter = Person · Art, Anlesetext = `text` (bzw. `einleitung` bei der Sammeltafel, gekürzt auf ~150 Zeichen),
+Knopf „Video ansehen / Anhören / Lesen“ öffnet dasselbe Fenster wie die Tafel.
+
+## Geschichten: die „Lebenslinien in St. Bonifatius“
+
+**Name seit 15.12.2026:** „Lebenslinien in St. Bonifatius“ (vorher „Heiligengalerie von St. Bonifatius“ – in
+Testläufen als irritierend empfunden). Knopf: „Direkt zu den Lebenslinien“, Stationen 15–18 „Lebenslinien links/rechts
+(, ganz nah)“. Interne IDs (`galerie-nord` usw., `heiligengalerie`, `gedenktafeln`) und Dateinamen bleiben unverändert.
 
 Seit 05.11.2026 (Franks Konzept) hängen die Geschichten als **goldene Tafeln fest an den beiden glatten
 Chorwänden** links und rechts vom Hochaltar – 4 × 2 an der Nordwand, 2 × 2 an der Südwand neben der
 Marienfigur. Die Tafeln sind echte Rechtecke im Raum (55 × 74 cm, 2 cm stark, mit Wandschatten), die
 für jede Station perspektivisch ins Bild gerechnet werden; sie wirken deshalb von überall „angeschraubt“.
-Antippen öffnet die Geschichte. Der Knopf „Direkt zur Heiligengalerie“ springt zu Station 6 mit Blick
+Antippen öffnet die Geschichte. Der Knopf „Direkt zu den Lebenslinien“ springt zu Station 6 mit Blick
 auf beide Wände. Unter der Ortsliste stehen die Geschichten der Tafeln zusätzlich als Liste.
 
 Alles steht in `gedenktafeln` (`rundgang.json`):
 
 - `aktiv: true` schaltet die Tafelwand ein. Mit `false` kommt die frühere Zylinder-Galerie an Station 5
   zurück (Einstellungen in `heiligengalerie`, Code ist noch vorhanden).
-- `titel`: Name überall auf der Seite („Heiligengalerie von St. Bonifatius“).
-- `direkt`: Ziel des Knopfs „Direkt zur Heiligengalerie“ (Station und Blick in Grad).
+- `titel`: Name überall auf der Seite („Lebenslinien in St. Bonifatius“).
+- `direkt`: Ziel des Knopfs „Direkt zu den Lebenslinien“ (Station und Blick in Grad).
 - `format`: Tafelgröße in Metern. `waende`: die beiden Wandflächen als Strecke im Grundriss (`a`, `b` in
   Prozent wie die Stationen, Vorderseite links von a→b) mit Bodenhöhe davor.
 - `tafeln`: je Tafel `wand`, `entlang` (Mitte in m ab Punkt `a`, also vom Südende her; größere Zahl =
@@ -115,15 +128,69 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   das echte Objekt aus dem Foto bleibt sichtbar, Klicks darauf öffnen keine Tafel. Bisher: Lesepult am
   Chorraum (Stationen 1–5, 10–13), Osterkerze (Empore), an Station 9 Pfeiler, Osterkerze und Vorhang.
   Ausmessen: Ausschnitt des Panoramas mit Gradraster erzeugen, Ecken des Objekts ablesen.
+- Eine Tafel **ohne `geschichte`** bleibt als leere Messingplatte mit der Gravur „Weitere Geschichten folgen“
+  hängen (nicht anklickbar, nicht in der Liste). So bleibt die Wand gefüllt, bis weitere Beiträge kommen.
 - Für jede Geschichte auf einer Tafel ein **`tafelbild`** anlegen: Hochformat 480 × 600 px als WebP,
   Gesicht mittig (ovales Medaillon). Ohne `tafelbild` wird das kleine `vorschaubild` genommen, ohne beides
   die Initialen.
 
-Neue Geschichte unter `geschichten` nach diesem Muster:
+**Videos liegen seit 15.12.2026 auf YouTube** (Kanal @bonifatiusffm, Sichtbarkeit „Nicht gelistet“ –
+nur über den Rundgang bzw. den Link zu finden). Muster für ein Video:
 
 ```json
 {
-  "id": "taufe-1972", "titel": "Meine Taufe", "person": "Maria K.", "jahr": "1972",
+  "id": "olaf-eickmeier", "titel": "Sankt Bonifatius ist Familie", "person": "Olaf",
+  "medium": "video", "youtube": "2PE1R7Uavfw",
+  "vorschaubild": "/uploads/jubilaeum/geschichten/olaf-eickmeier-vorschau.jpg",
+  "tafelbild": "/uploads/jubilaeum/geschichten/olaf-eickmeier-tafel.webp",
+  "poster": "/uploads/jubilaeum/geschichten/olaf-eickmeier-poster.webp",
+  "text": "„Kurzes Zitat aus dem Video …“",
+  "abschrift": ["Erster Absatz des Wortlauts …", "Zweiter Absatz …"]
+}
+```
+
+- **Keine Jahreszahlen** auf Tafeln und im Fenster (Frank, 15.12.2026): Feld `jahr` weglassen.
+- `youtube` = Video-ID (der Teil nach `youtu.be/`). **Zwei-Klick-Lösung:** Im Fenster steht zuerst nur das
+  lokale `poster` (16:9, 960 × 540 WebP) mit dem Knopf „Video abspielen“ und einem Datenschutzhinweis; erst
+  der Klick lädt den Player von `youtube-nocookie.com` (erweiterter Datenschutzmodus). Beim Schließen wird
+  der Player entfernt, das Video stoppt. Wichtig: Die Seite darf keinen `Referrer-Policy: no-referrer`
+  setzen, sonst verweigert YouTube die Einbettung (Fehler 153).
+- Bilder aus dem YouTube-Vorschaubild (`https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`, 1280 × 720) mit
+  `sharp` zuschneiden: `tafelbild` 480 × 600 (Gesicht mittig), `vorschaubild` 240 × 240, `poster` 960 × 540.
+- `text` erscheint als Zitat unter dem Video, `abschrift` (Absätze) eingeklappt unter „Zum Nachlesen“ –
+  für Menschen, die nicht hören können oder kein Video abspielen möchten. Wortlaut stammt aus den
+  Untertiteln bei YouTube, leicht geglättet (Füllwörter raus).
+- **Schriftliche Beiträge:** `"medium": "text"`, der Beitrag selbst in `text` (bei längeren Texten lieber
+  als Liste von Absätzen in `abschrift`), Porträt als `tafelbild`, falls vorhanden.
+
+**Beiträge mit Foto, Ton oder mehreren Stimmen (seit 15.12.2026):**
+
+- `bilder`: Liste von Fotos `{ "src", "alt", "text" }` (text = Bildunterschrift), oben im Fenster; zwei oder mehr
+  stehen nebeneinander. Fotos als WebP, längste Seite 1200 px.
+- `text` darf eine Liste von Absätzen sein. Bei Video/Ton (mit `abschrift`) ist es ein kursives Zitat, sonst der
+  Beitrag selbst in normaler Schrift.
+- `stimmen`: mehrere Personen in einem Beitrag, je `{ "name", "text" }` (Beispiel: Familie Lehrnbecher-Lanzeni).
+- Ton: `"medium": "audio"`, `datei` = M4A (`afconvert -f m4af -d aac -b 64000 -c 1 ein.wav aus.m4a`, 1¾ Minuten
+  ≈ 0,9 MB). Solange `abschrift` fehlt, steht „Der Wortlaut zum Nachlesen folgt.“ darunter. Abschreiben kann Claude
+  Ton nicht selbst (macOS lässt die Spracherkennung aus dem Terminal nicht zu) – mit Superwhisper abschreiben.
+- Gruppenfotos passen schlecht ins ovale Medaillon (Köpfe am Rand werden abgeschnitten): dann für die Tafel ein
+  Foto mit wenigen, mittig stehenden Gesichtern nehmen.
+
+**Sammeltafel „Stimmen aus der Gemeinde“ (seit 15.12.2026):** Kurze Textbeiträge ohne Foto bekommen keine eigene
+Tafel, sondern stehen gesammelt auf einer großen Messingtafel an der Südwand neben der Marienfigur. Sie füllt die
+Fläche der früheren vier Südtafeln (`"groesse": [1.3, 1.7]` in m, Mitte `entlang` 3,2 / `hoehe` 2,04). Darauf sind
+Überschrift und bis zu drei Auszüge eingraviert, Antippen öffnet alle Beiträge untereinander. Neuer Beitrag: in der
+Geschichte `stimmen-aus-der-gemeinde` unter `beitraege` anhängen – `{ "name", "auszug", "text" }`; `auszug` =
+ein kurzer Satz für die Gravur (nur die ersten drei mit `auszug` erscheinen auf der Tafel), `text` = der ganze
+Beitrag (Absätze als Liste möglich). Texte behutsam korrigieren (Tippfehler, Satzzeichen), Wortlaut sonst lassen.
+Technik: `groesse` funktioniert für jede Tafel; Rahmen und Schrift bleiben dabei in Metern gleich groß
+(`--u` hängt an der Stufe, die Platte ist entsprechend mehr `u` breit).
+
+Andere Medien (Ton, Foto, lokale Videodatei) nach diesem Muster:
+
+```json
+{
+  "id": "taufe-1972", "titel": "Meine Taufe", "person": "Maria K.",
   "medium": "audio",
   "vorschaubild": "/uploads/jubilaeum/geschichten/maria-k.jpg",
   "datei": "/uploads/jubilaeum/geschichten/maria-k.mp3",
@@ -135,12 +202,14 @@ Neue Geschichte unter `geschichten` nach diesem Muster:
 - `medium`: `text`, `audio`, `video` oder `foto` (Foto in `datei`, Text darunter).
 - `text` erscheint immer sichtbar, `abschrift` (bei Video und Ton) eingeklappt.
 - Ohne `vorschaubild` erscheinen die Initialen bzw. `kuerzel`.
-- `"beispiel": true` nur für Platzhalter – solche Einträge vor der Veröffentlichung löschen.
+- `"beispiel": true` nur für Platzhalter – solche Einträge vor der Veröffentlichung löschen (am 15.12.2026
+  alle Beispiele und ausgedachten Beiträge entfernt).
 - **Vor dem Einstellen:** schriftliche Einwilligung (KDG) der Person, bei Kindern der Eltern – auch
   für alle anderen, die im Video oder auf dem Foto zu sehen sind.
-- **Medien** nach `public/uploads/jubilaeum/geschichten/`. Fotos als WebP unter 1 MB. Videos klein rechnen
+- **Medien** nach `public/uploads/jubilaeum/geschichten/`. Fotos als WebP unter 1 MB. Videos nur noch im
+  Ausnahmefall lokal (Standard: YouTube, siehe oben); dann klein rechnen
   (`swift scripts/video-verkleinern.swift <ein> <aus.mp4> 640 360 380000`): Werners Beispiel (18 s) ergab 870 KB,
-  Christines Testimonial (88 s, 24.11.2026) 4,7 MB. **Ausnahme im Pre-Push-Hook (Frank 24.11.):** MP4-Dateien in
+  Christines Testimonial (88 s, 24.11.2026) 4,7 MB (beide Dateien am 15.12.2026 gelöscht, Videos jetzt auf YouTube). **Ausnahme im Pre-Push-Hook (Frank 24.11.):** MP4-Dateien in
   diesem Ordner dürfen bis 8 MB groß sein (bleibt auf unserer Domain, kein Fremdanbieter). Dazu je Person ein
   Tafelbild 480 × 600 (WebP, Standbild mit geschlossenem Mund aus dem Video) und ein Vorschaubild 240 × 240.
 
@@ -179,6 +248,22 @@ Die Richtung der Wegpunkte und Infopunkte wird aus den Positionen im Grundriss b
 Wegpunkt daneben, lässt er sich bei der Verbindung mit `{ "ziel": "…", "yaw": 40, "pitch": -12 }`
 von Hand festlegen.
 
+**Neu seit 15.12.2026 (Frank):** Im Bild erscheinen von **jeder Station in der Kirche alle Infopunkte** (vor der
+Kirche keine), stärker nach Entfernung abgestuft: bis 5 m volle Größe, dann `0,7 · (5 / Meter)^0,55`, also 10 m ≈ 0,48,
+15 m ≈ 0,38, 20 m ≈ 0,33, ab ~30 m die Mindestgröße 0,26 (ca. 10 px). Ziel: man sieht „da ist etwas“, auch wenn
+man es von weit weg nicht antippen will. Ein Punkt kann dabei auch auf einem Pfeiler liegen, der das Objekt verdeckt.
+Der folgende Absatz (`sichtbarVon`, Reichweite, `zusaetzlicheInfopunkte`) gilt seitdem **nur noch für die Liste
+„Von hier aus zu entdecken“** unter dem Bild.
+Ausnahme Empore: dort nur Punkte aus `sichtbarVon` (Taufstein, JONA, Mariengemälde liegen unter der Empore).
+
+**Lage neu vermessen (15.12.2026):** Weil jetzt alle Punkte überall erscheinen, fielen Lagefehler auf (an Station 1
+bis zu 8°, Ambo von „Nischen vor der Krypta“ ~30°). Vorgehen: an jeder Station die echten Objekte im Panorama
+angepeilt (Bildschirmpunkt → yaw/pitch), zusammen mit allen vorhandenen `ansichten` per Peilungs-Schnitt die
+`position` der Infopunkte neu berechnet und je Station eine Restverdrehung des Panoramas bestimmt. Diese steht als
+`"infoKorrektur": { "yaw": …, "pitch": 0 }` an der Station und verschiebt nur **berechnete** Infopunkte (von Hand
+gemessene `ansichten` bleiben unberührt). Nahe Objekte, bei denen schon kleine Positionsfehler viel ausmachen, haben
+feste `ansichten` (z. B. Taufstein an Station 1, Altar/Ambo an „Nischen vor der Krypta“ und auf der Empore).
+
 `sichtbarVon` sagt, von wo ein Objekt im Panorama wirklich zu sehen ist (seit 04.11.2026 mit
 Bildausschnitten aus allen Panoramen geprüft). **Angezeigt** wird davon nur, was in der Nähe ist
 (Franks Wunsch, damit der Blick nicht überladen wirkt), eingestellt oben in `infopunktAnzeige`:
@@ -192,24 +277,24 @@ Pfeiler und Nischenwände sie sonst verdecken; Osterkerze und Marienfigur sind v
 sehen. Wo die berechnete Lage danebenliegt, steht beim Infopunkt unter `ansichten.<station-id>` die
 gemessene Lage im Bild (`yaw`, `pitch`), genau wie für die Empore.
 
-## Start vor der Kirche und Stationen an der Heiligengalerie (24.11.2026)
+## Start vor der Kirche und Stationen an den Lebenslinien (24.11.2026)
 
 Neu aufgenommen am 24.11.2026 (Franks Dateinamen in `Inputs/Rundgang-Panoramen/` beibehalten):
 
 | Nr. | id | Datei | Lage |
 |-----|----|-------|------|
 | 0 | `vor-der-kirche` | Vor der Kirche.jpg | vor dem Hauptportal, **neuer Start** (`start`, Anfang von Führung und Laufweg) |
-| 15 | `galerie-nord` | Heiligengalerie links von Engelbild.jpg | unten an der Chortreppe vor dem Engelbild Nord |
-| 16 | `galerie-nord-nah` | Heiligengalerie links nah.jpg | oben an der Treppe, ca. 2,1 m vor der linken Tafelwand |
-| 17 | `galerie-sued` | Heiligengalerie rechts vor Engelbild.jpg | unten an der Chortreppe vor dem Engelbild Süd |
-| 18 | `galerie-sued-nah` | Heiligengalerie rechts nah.jpg | oben an der Treppe, ca. 2,1 m vor der Marienfigur |
+| 15 | `galerie-nord` | Lebenslinien links von Engelbild.jpg | unten an der Chortreppe vor dem Engelbild Nord |
+| 16 | `galerie-nord-nah` | Lebenslinien links nah.jpg | oben an der Treppe, ca. 2,1 m vor der linken Tafelwand |
+| 17 | `galerie-sued` | Lebenslinien rechts vor Engelbild.jpg | unten an der Chortreppe vor dem Engelbild Süd |
+| 18 | `galerie-sued-nah` | Lebenslinien rechts nah.jpg | oben an der Treppe, ca. 2,1 m vor der Marienfigur |
 
 - **Vor der Kirche** hat `"ebene": "vor der Kirche"` (wie die Empore): keine Bodenlinien, Pfeile mit
   festem `yaw`/`pitch` („Hinein in die Kirche“ auf das Portal, am Taufstein „Hinaus vor die Kirche“
   auf die Tür bei 158°). Im Grundriss steht der Punkt mit `karte` am Rand des Ausschnitts; der
   Hinweis unter dem Grundriss („0 = vor der Kirche · 14 = Empore“) entsteht automatisch aus `ebene`.
 - **Knöpfe auf dem Portal** (Frank 24.11.): `portalKnoepfe` bei „Vor der Kirche“ – links „Rundgang starten“ (rot),
-  rechts „Direkt zur Heiligengalerie“ (gold), je vor einem Flügel des Hauptportals (`yaw` ∓17, `pitch` −12;
+  rechts „Direkt zu den Lebenslinien“ (gold), je vor einem Flügel des Hauptportals (`yaw` ∓17, `pitch` −12;
   `kurz` = kürzere Beschriftung fürs Handy). Sie lösen dieselben Knöpfe aus wie über dem Bild (`aktion`:
   `fuehrung` bzw. `galerie`) und sind während der Führung ausgeblendet. Eingefärbte Türflächen wurden
   ausprobiert und wieder verworfen (Frank: „zu viel des Guten“).
@@ -222,7 +307,7 @@ Neu aufgenommen am 24.11.2026 (Franks Dateinamen in `Inputs/Rundgang-Panoramen/`
   (ergibt Abstand, Drehung und Kamerahöhe), bei den Engelbild-Stationen beide Wände und die
   Marienfigur (Abweichung unter 1°). Prüfweg: Wandumriss und Tafeln ins Original-Panorama
   zeichnen und vergleichen.
-- **Knopf „Direkt zur Heiligengalerie“** (oben und auf dem Portal) führt seit 24.11. zu Station 16
+- **Knopf „Direkt zu den Lebenslinien“** (oben und auf dem Portal) führt seit 24.11. zu Station 16
   (`gedenktafeln.direkt`).
 - **Tafelspalten Nordwand enger** (24.11.): `entlang` 0,7 / 1,53 / 2,37 / 3,2 statt 0,7 / 1,65 / 2,6 / 3,55 – aus der
   Nähe (Station 16) sah man, dass die glatte Wand nach oben durch den Bogen der Rippe schmaler wird; die
@@ -249,7 +334,23 @@ Himmel) bestimmt, mittlere Abweichung 1,7° (vorher bis 20°). Neu: `position` (
 
 ## Wege und Bodenlinien
 
-Jede Verbindung erscheint im Panorama als weißer Wegpunkt und als schmales Band auf dem Fußboden
+**Seit 15.12.2026 sind die Bänder ausgeschaltet** (`"bodenlinienZeigen": false` in `rundgang.json`): In
+Testläufen haben sie eher verwirrt. Es bleiben nur die weißen Wegpunkte. Der Code ist noch da; mit `true` kommen
+die Bänder zurück (dann auch die Mini-Anleitungsbilder neu aufnehmen).
+
+**Empore (15.12.2026):** Der Aufnahmeort liegt auf der **Südseite** der Empore (`position`/`karte` y = 63; vorher
+spiegelverkehrt auf der Nordseite eingezeichnet). Pfeile „Hinauf zur Empore“ gibt es jetzt nicht nur am Taufstein (dort
+zur Treppe), sondern auch an den Stationen 3, 4, 5, 6, 9, 10, 11 und 12. Sie sitzen oben an der Brüstung: Liegt das Ziel
+mehr als 3 m höher, rechnet `hotspots()` den Pfeil ca. 1 m über dem Emporenboden statt am Fußboden.
+
+**Mehr Verbindungen (15.12.2026):** Ergänzt in beide Richtungen: Altar 4 ↔ Reliquie 9, Taufstein 1 ↔ Trauernische 12,
+Jona-Nischen 10 ↔ Trauernische 12, Treppe 6 ↔ Lebenslinien ganz nah 16/18, Tabernakel 8 ↔ Lebenslinien ganz nah 16/18.
+Geprüft und bewusst **weggelassen**, weil der Pfeil im Bild auf einem anderen Pfeil oder Infopunkt läge: Hochaltar 7 ↔
+Lebenslinien unten 15/17, Reliquie 9 ↔ Krypta-Nischen 11, Taufstein 1 ↔ Jona-Nischen 10; ebenso alle Stationen, die genau
+hintereinander im Mittelgang liegen (z. B. 3 ↔ 5). Regel für neue Verbindungen: Pfeil mind. ca. 20° neben jedem anderen
+Pfeil, im Bild prüfen.
+
+Jede Verbindung erscheint im Panorama als weißer Wegpunkt und (wenn eingeschaltet) als schmales Band auf dem Fußboden
 (seit 30.10.2026). Die Bänder werden aus Grundriss, Kamerahöhe (`kamerahoeheMeter`) und Bodenhöhe
 (`boden`) berechnet. Sie liegen immer obenauf, Möbel verdecken sie also nicht. Liegt ein Hindernis im
 Weg (Altar, Taufstein), führt man das Band mit Zwischenpunkten herum:
@@ -275,15 +376,17 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Ziehen mit der Maus dreht, Mausrad und +/− zoomen
 - [ ] Wegpunkte führen zur richtigen Station, der Wechsel wirkt wie ein paar Schritte
 - [ ] Bodenlinien liegen auf dem Boden und enden am Wegpunkt; beim Drüberfahren leuchtet die Linie auf
-- [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (0 vor der Kirche … 14, siehe Abschnitt Heiligengalerie-Stationen), an Anfang bzw. Ende ausgegraut; Führung beginnt vor der Kirche
-- [ ] Heiligengalerie: Tafeln sitzen von allen Stationen auf den glatten Chorwänden, Pult/Kerze/Vorhang stehen davor, Antippen öffnet die Geschichte; „Direkt zur Heiligengalerie“ springt zu Station 6
+- [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (0 vor der Kirche … 14, siehe Abschnitt Lebenslinien-Stationen), an Anfang bzw. Ende ausgegraut; Führung beginnt vor der Kirche
+- [ ] Lebenslinien: Tafeln sitzen von allen Stationen auf den glatten Chorwänden, Pult/Kerze/Vorhang stehen davor, Antippen öffnet die Geschichte; „Direkt zu den Lebenslinien“ springt zu Station 6
 - [ ] Hinweis „ins Bild tippen und ziehen“ erscheint beim Öffnen und verschwindet beim ersten Ziehen
 - [ ] Unter dem Bild wechselt „Hier stehen Sie“ mit jeder Station; in der Führung steht stattdessen die Führungskarte
 - [ ] Empore: Infopunkte sitzen an ihren Objekten und öffnen sich
 - [ ] Grundriss steht unten links (Handy: öffnet sich per Knopf), Klick auf eine Station springt dorthin, Blickkegel dreht mit
 - [ ] Tafeln: beim Drüberfahren erscheint der Titel, Tab springt von Tafel zu Tafel und dreht den Blick dorthin
 - [ ] „Rundgang starten“: Weiter/Zurück, von „Vor der Kirche“ bis Station 14, „Rundgang beenden“
-- [ ] Infopunkt, Geschichte (Video spielt) und Schatzkammer öffnen und mit × oder Esc schließen
+- [ ] Infopunkt, Geschichte und Schatzkammer öffnen und mit × oder Esc schließen
+- [ ] Geschichte: erst Vorschaubild mit „Video abspielen“, nach Klick spielt das YouTube-Video; Schließen stoppt es; „Zum Nachlesen“ klappt auf
+- [ ] Leere Tafeln sind nicht anklickbar
 - [ ] Vollbild ein und aus
 - [ ] Nur Tastatur: Tab erreicht Wegpunkte und Punkte, Enter öffnet, Pfeiltasten drehen
 - [ ] Liste „Alle Orte im Überblick“: „Hier umschauen“ springt zur Station
@@ -316,6 +419,20 @@ Netlify-Konto hat):
 
 - Detailfotos und Texte für D Trauernische, E JONA-Wohnzimmer, F Fenster zum Himmel, H Ambo
   (A–C, G, I–M seit 04.11.2026 aus dem Kirchenführer übernommen und gekürzt); Begleittexte gegenlesen.
-- Echte Geschichten statt der Beispiele und Platzhalter in der Heiligengalerie (10 der 12 Tafeln sind noch Platzhalter); Einwilligungen; Ablageort für Videos.
+- Lebenslinien (Stand 15.12.2026): Nordwand 7 von 8 Tafeln belegt (Videos Barbara, Martina, Olaf, Christine;
+  Hannelore mit Ton, Marianne mit Foto, Familie Lehrnbecher-Lanzeni), Südwand = Sammeltafel mit Christiane und
+  Daniel. Offen: Abschrift und Titel für Hannelores Tonaufnahme; Titel und Zitate von Frank abnehmen lassen.
 - Entscheidung, ob die alte Zylinder-Galerie (`heiligengalerie`, Code in `Rundgang.astro`) ganz entfernt wird.
-- Rechte: Kunstwerke (Künstler/Bistum), Sommerfreizeit-Video.
+- Rechte: Kunstwerke (Künstler/Bistum).
+
+**Lebenslinien-Tafeln erst ab Station 5 auswählbar (15.12.2026, Frank):** Sichtbar sind die Tafeln von überall, anklicken
+(und Namensfeld beim Drüberfahren) aber nur von Stationen, die im Grundriss mindestens auf der Höhe von „Hinter dem
+Altar“ liegen (x ≥ dessen x − 0,5): Hinter dem Altar, Vor der Treppe, Hochaltar, Tabernakel, die vier
+Lebenslinien-Plätze; nicht von der Empore. Steuerung in `Rundgang.astro` über `tafelWaehlbar()`. Das Namensfeld
+(`.astro-rg-tafel-label`) hängt seitdem direkt im Viewer über den Infopunkten statt in der Tafel-Ebene.
+
+**Infopunkt N „Orgel“ (15.12.2026):** Text nach dem Kirchenführer (`src/data/kirche.js`, Karte „Orgel“), in Rundgang-Ton
+umgeschrieben; Foto `/uploads/2020/05/orgel-1-1-1024x683.jpg`. Lage per Peilung von Station 3 und JONA-Nischen:
+x 29,7 / y 48,87, Höhe 10 m (Mitte des Pfeifenprospekts). Neues Feld `verdecktVon`: dort wird der Punkt gar nicht
+gezeigt – bei der Orgel Taufstein und Mittelgang vor der Empore (direkt darunter) sowie die beiden Seitennischen
+unter der Empore. Auf der Empore selbst mit fester `ansicht`.
