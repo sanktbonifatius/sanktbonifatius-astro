@@ -76,5 +76,16 @@
         "description": "Unsere Büchereien"
       }
     ]
+  },
+  "heroImage": {
+    "sourceUri": {
+      "uri": "[URL ZU strip-buch.jpg, öffentlich erreichbar]"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "de",
+        "value": "Kinderbuch-Regal mit Raben-Plüschtier in der Bücherei St. Bonifatius"
+      }
+    }
   }
 }

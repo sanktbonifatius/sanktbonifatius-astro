@@ -6,8 +6,7 @@ body{margin:0;background:#EDEBE6;font-family:-apple-system,system-ui,sans-serif;
 h1{font-size:20px;font-weight:600;margin:0 0 4px}
 .cap{font-size:13px;color:#666;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:900px;margin-bottom:28px}
-.wp{border-radius:12px;color:#fff;padding:16px 16px 18px;-webkit-mask:radial-gradient(circle 5px at 8px 0,#0000 98%,#000) -8px 0/16px 100% repeat-x;mask:radial-gradient(circle 5px at 8px 0,#0000 98%,#000) -8px 0/16px 100% repeat-x}
-.head{display:flex;justify-content:space-between;align-items:flex-start;margin:4px 0 20px}
+.wp{aspect-ratio:320/420;box-sizing:border-box;border-radius:12px;color:#fff;padding:16px 16px 18px;justify-content:space-between;align-items:flex-start;margin:4px 0 20px}
 .logo{height:44px;width:auto;display:block}
 .hf{text-align:right}
 .wl{font-size:11px;letter-spacing:.03em;margin:0;color:#FFD3D3}
@@ -17,30 +16,35 @@ h1{font-size:20px;font-weight:600;margin:0 0 4px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:900px;margin-bottom:28px;align-items:start}.bk{background:#fff;border-radius:12px;padding:4px 16px}.br{border-bottom:1px solid #e5e5e5;padding:10px 0}.bl{font-size:12px;color:#777;margin:0 0 2px}.bv{font-size:14px;margin:0;line-height:1.4}
 .g{background:#0E6E8C;border-radius:18px;color:#fff;padding:18px;font-family:Roboto,system-ui,sans-serif}
 .grow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grow .wv{margin:0}.gbtn{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;font-size:13px;text-align:center}.g .wl{color:#e6eef2}.gd{background:#fff;border-radius:16px;padding:8px 18px 14px;font-family:Roboto,system-ui,sans-serif}.gr{padding:10px 0;border-bottom:1px solid #eee}.gt{font-size:14px;font-weight:600;margin:0 0 3px}.gb{font-size:14px;margin:0;line-height:1.4;color:#333}.gh{font-size:13px;color:#666;margin:14px 0 6px}.gl{display:flex;gap:10px;padding:6px 0}.gi{color:#1a73e8}.gs{font-size:11px;color:#888;margin:0;word-break:break-all}
+.stack{max-width:320px}.st{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 16px 18px;border-radius:12px 12px 0 0;margin-bottom:-8px;box-shadow:0 -2px 6px rgba(0,0,0,.15)}.st .logo{height:36px}.stfoot{background:#ddd;border-radius:0 0 12px 12px;padding:14px;font-size:12px;color:#666;text-align:center}
+.strip{margin:0 -16px 16px;border-radius:0;padding:16px;min-height:110px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}.hero{display:block;width:calc(100% + 36px);margin:16px -18px -18px;height:110px;object-fit:cover;border-radius:0 0 18px 18px}.g .gbtn{display:none}
 </style></head><body>
 <h1>Hallo Baby! – Wallet-Entwurf</h1>
 <h1 style="font-size:17px;margin-top:16px">Apple Wallet (iPhone)</h1>
-<p class="cap">Apple Wallet, Passtyp „Coupon“. Logo oben links (Website-Logo, weißer Schriftzug), „Hallo Baby!“ rechts als Kopffeld.</p>
+<p class="cap">Apple Wallet, Passtyp „Store Card“ (gerade Kante), jetzt in der echten Passgröße (Apple zeigt jeden Pass gleich groß, egal wie viel Text drauf ist). Kopfzeile einzeilig neben dem Logo, Foto direkt darunter mit dem Titel darauf (Bücherei: Foto von der Website; BonFriday und Kirchcafé: neue Fotos ohne erkennbare Gesichter). Kopffeld rechts oben: „Gutschein“ und der Ort bzw. die Gelegenheit; „Hallo Baby!“ steht über dem großen Titel.</p>
 <div class="grid">
  <div class="wp" style="background:#0E6E8C">
-  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wl">Willkommen</p><p class="wv" style="margin:0">Hallo Baby!</p></div></div>
-  <p class="wl">Gutschein</p><p class="pv">Ein Buch für Ihr Kind</p>
+  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wv" style="margin:0;font-size:15px">Gutschein Bücherei</p></div></div>
+  <div class="strip" style="background-image:url(strip-buch.jpg)"><p class="wl" style="color:#fff">Hallo Baby!</p><p class="pv" style="margin:0">Ein Buch für Ihr Kind</p></div>
   <p class="wl">Wo</p><p class="wv">In unseren drei Büchereien</p>
   <p class="wl">Öffnungszeiten</p><p class="wv" style="font-size:12px;margin:0">Auf der Rückseite – einfach auf ⓘ tippen</p>
  </div>
  <div class="wp" style="background:#B71C2C">
-  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wl">Willkommen</p><p class="wv" style="margin:0">Hallo Baby!</p></div></div>
-  <p class="wl">Gutschein</p><p class="pv">Brezel &amp; Getränk</p>
+  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wv" style="margin:0;font-size:15px">Gutschein BonFriday</p></div></div>
+  <div class="strip" style="background-image:url(strip-bonfriday.jpg)"><p class="wl" style="color:#fff">Hallo Baby!</p><p class="pv" style="margin:0">Brezel &amp; Getränk</p></div>
   <p class="wl">Für</p><p class="wv">Jedes Familienmitglied</p>
   <p class="wl">Wann &amp; wo</p><p class="wv" style="font-size:12px;margin:0">BonFriday im Pfarrgarten St. Bonifatius, Holbeinstraße 70 · Termine auf sanktbonifatius.de</p>
  </div>
  <div class="wp" style="background:#4A2C5E">
-  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wl">Willkommen</p><p class="wv" style="margin:0">Hallo Baby!</p></div></div>
-  <p class="wl">Gutschein</p><p class="pv">Kaffee &amp; ein kleines Geschenk</p>
+  <div class="head"><img class="logo" src="logo@3x.png" alt="Sankt Bonifatius"><div class="hf"><p class="wv" style="margin:0;font-size:15px">Gutschein Kirchcafé</p></div></div>
+  <div class="strip" style="background-image:url(strip-kaffee.jpg)"><p class="wl" style="color:#fff">Hallo Baby!</p><p class="pv" style="margin:0">Kaffee &amp; ein kleines Geschenk</p></div>
   <p class="wl">Wo</p><p class="wv">Im Kirchcafé St. Bonifatius, Holbeinstraße 70</p>
   <p class="wl">Wann</p><p class="wv" style="font-size:12px;margin:0">Nach den Sonntagsgottesdiensten · Termine auf sanktbonifatius.de</p>
  </div>
 </div>
+<p class="cap">Gestapelt in der Wallet: Von jedem Pass ist nur die Kopfzeile sichtbar.</p>
+<div class="stack"><div class="st" style="background:#0E6E8C"><img class="logo" src="logo@3x.png" alt=""><div class="hf"><p class="wv" style="margin:0;font-size:15px">Gutschein Bücherei</p></div></div><div class="st" style="background:#B71C2C"><img class="logo" src="logo@3x.png" alt=""><div class="hf"><p class="wv" style="margin:0;font-size:15px">Gutschein BonFriday</p></div></div><div class="st" style="background:#4A2C5E"><img class="logo" src="logo@3x.png" alt=""><div class="hf"><p class="wv" style="margin:0;font-size:15px">Gutschein Kirchcafé</p></div></div><div class="stfoot">Antippen öffnet den Pass</div></div>
+<div style="height:28px"></div>
 <p class="cap">Rückseiten (Apple, nach Tipp auf ⓘ): Buch, BonFriday, Kaffee</p>
 <div class="bgrid"><div class="bk">
  <div class="br"><p class="bl">So geht's</p><p class="bv">In unseren Büchereien liegt ein Buch für Ihr Kind bereit. Es ist unser Geschenk an Sie. Zeigen Sie diesen Gutschein einfach vor Ort vor.</p></div>
@@ -70,18 +74,21 @@ h1{font-size:20px;font-weight:600;margin:0 0 4px}
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><img src="google-ring.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff;padding:2px"><span style="font-size:14px">Pfarrei St. Bonifatius</span></div>
  <p class="wl">Hallo Baby! · Gutschein</p><p class="pv">Ein Buch für Ihr Kind</p>
  <div class="grow"><div><p class="wl">Wo</p><p class="wv">In unseren drei Büchereien</p></div><div><p class="wl">Öffnungszeiten</p><p class="wv">In den Details</p></div></div>
+ <img class="hero" src="strip-buch.jpg" alt="">
  <div class="gbtn">Details ansehen</div>
 </div>
 <div class="g" style="background:#B71C2C">
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><img src="google-ring.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff;padding:2px"><span style="font-size:14px">Pfarrei St. Bonifatius</span></div>
  <p class="wl">Hallo Baby! · Gutschein</p><p class="pv">Brezel &amp; Getränk</p>
  <div class="grow"><div><p class="wl">Für</p><p class="wv">Jedes Familienmitglied</p></div><div><p class="wl">Wo</p><p class="wv">Pfarrgarten St. Bonifatius</p></div></div>
+ <img class="hero" src="strip-bonfriday.jpg" alt="">
  <div class="gbtn">Details ansehen</div>
 </div>
 <div class="g" style="background:#4A2C5E">
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><img src="google-ring.png" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff;padding:2px"><span style="font-size:14px">Pfarrei St. Bonifatius</span></div>
  <p class="wl">Hallo Baby! · Gutschein</p><p class="pv">Kaffee &amp; ein kleines Geschenk</p>
  <div class="grow"><div><p class="wl">Wo</p><p class="wv">Kirchcafé St. Bonifatius</p></div><div><p class="wl">Wann</p><p class="wv">Nach den Sonntags&shy;gottesdiensten</p></div></div>
+ <img class="hero" src="strip-kaffee.jpg" alt="">
  <div class="gbtn">Details ansehen</div>
 </div>
 </div>
