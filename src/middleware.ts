@@ -1,5 +1,5 @@
 // Passwortschutz für nicht-öffentliche Seiten (Raumbuchung, Download-Statistik,
-// 100 Jahre, Pause für die Seele) + Schlussstrich-Weiterleitung für Function-Seiten (unten).
+// 100 Jahre; Pause für die Seele seit 16.12.2026 öffentlich) + Schlussstrich-Weiterleitung für Function-Seiten (unten).
 // Läuft als Netlify-Function (HTTP-Basic-Auth), NICHT nur clientseitig — dadurch bekommt
 // Google/jeder Crawler ohne Zugangsdaten grundsätzlich nur ein 401, nie den Seiteninhalt.
 // Betroffene Route muss `export const prerender = false` setzen (sonst liefert Netlify die
@@ -14,7 +14,7 @@ import { defineMiddleware } from 'astro:middleware';
 const GESCHUETZTE_PFADE: Record<string, { envVar: string; zusatzEnvVar?: string; benutzername?: string; realm: string }> = {
   '/kontakt/raumbuchung': {
     envVar: 'RAUMBUCHUNG_PASSWORD',
-    // Zusätzlich gilt das gemeinsame interne Passwort (wie Statistik/Jubiläum/Exerzitien).
+    // Zusätzlich gilt das gemeinsame interne Passwort (wie Statistik/Jubiläum).
     zusatzEnvVar: 'INTERNE_SEITEN_PASSWORD',
     benutzername: 'anfrage',
     realm: 'Raumbuchung Sankt Bonifatius',
@@ -23,11 +23,6 @@ const GESCHUETZTE_PFADE: Record<string, { envVar: string; zusatzEnvVar?: string;
     // Seit 03.10.2026 gemeinsames Passwort mit der Jubiläumsseite, Benutzername egal.
     envVar: 'INTERNE_SEITEN_PASSWORD',
     realm: 'Download-Statistik Sankt Bonifatius',
-  },
-  '/exerzitien2027': {
-    // Seit 03.10.2026 gemeinsames Passwort wie Jubiläum/Statistik, Benutzername egal.
-    envVar: 'INTERNE_SEITEN_PASSWORD',
-    realm: 'Pause fuer die Seele 2027',
   },
   '/100-jahre': {
     // Ohne `benutzername`: Benutzername wird ignoriert, nur das Passwort zählt.

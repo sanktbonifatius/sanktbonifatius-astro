@@ -76,5 +76,16 @@
         "description": "Gottesdienstzeiten"
       }
     ]
+  },
+  "heroImage": {
+    "sourceUri": {
+      "uri": "[URL ZU strip-kaffee.jpg, öffentlich erreichbar]"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "de",
+        "value": "Zwei Latte macchiato auf der Theke im Kirchcafé"
+      }
+    }
   }
 }

@@ -11,13 +11,8 @@
 // Wrapper .astro-pfs gesetzt; die Pfs*-Komponenten nutzen ausschließlich diese Variablen plus
 // die globalen Tokens aus Base.astro (--txt-*, --accent-gold-deco).
 //
-// PASSWORTSCHUTZ (Werner, 30.09.2026 — Seite vorerst nicht öffentlich): HTTP-Basic-Auth über
-// src/middleware.ts (seit 03.10.2026 Benutzername egal, gemeinsames Passwort in Netlify-Env INTERNE_SEITEN_PASSWORD).
-// `prerender = false` ist dafür zwingend — als statische Datei würde Netlify die Seite an der
-// Middleware vorbei ausliefern. Zusätzlich noindex (Meta + Header), robots.txt-Disallow, raus aus
-// Sitemap und llms.txt. Zum Freischalten: Eintrag in middleware.ts entfernen, prerender-Zeile +
-// noindex löschen, robots.txt/Sitemap-Filter zurücknehmen, llms.txt-Zeile wieder aufnehmen.
-export const prerender = false;
+// ÖFFENTLICH seit 16.12.2026 (Werner): Passwortschutz, noindex, robots.txt-Disallow und
+// Sitemap-Ausschluss entfernt, Eintrag in llms.txt ergänzt. Seite ist wieder statisch (prerender).
 
 import Base from '../layouts/Base.astro';
 import PfsHero from '../components/PfsHero.astro';
@@ -34,7 +29,6 @@ import PfsKontakt from '../components/PfsKontakt.astro';
 import { SEO_STATIC } from '../lib/seo-static.js';
 
 const seo = SEO_STATIC['/exerzitien2027/'];
-Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 
 // Die sechs Wochen (Quelle: OneNote „Sankt Bonifatius" › Exerzitien 2027 › TP A Begleitmaterial).
 // Stand 14.12.2026: Pro Woche steht EIN Text — von Werner/Team festgelegt (Tabelle mit Namen in Rot;
@@ -58,7 +52,7 @@ const wochen = [
     stelle: 'Hebr 11,1–2 und 12,1–3', titel: 'Glaube; die Wolke der Zeugen' },
 ];
 ---
-<Base seo={seo} noindex={true}>
+<Base seo={seo}>
   <div class="astro-pfs">
     <PfsHero />
     <PfsIntro />
@@ -69,8 +63,8 @@ const wochen = [
     <PfsAnmeldung />
     <PfsMaterial wochen={wochen} />
     <PfsPartner />
-    <PfsFaq />
     <PfsKontakt />
+    <PfsFaq />
   </div>
 </Base>
 

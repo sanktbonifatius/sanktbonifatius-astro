@@ -8,19 +8,18 @@
   "backgroundColor": "rgb(183,28,44)",
   "foregroundColor": "rgb(255,255,255)",
   "labelColor": "rgb(255,211,211)",
-  "coupon": {
+  "storeCard": {
     "headerFields": [
       {
-        "key": "aktion",
-        "label": "Willkommen",
-        "value": "Hallo Baby!",
+        "key": "gutschein",
+        "value": "Gutschein BonFriday",
         "textAlignment": "PKTextAlignmentRight"
       }
     ],
     "primaryFields": [
       {
         "key": "angebot",
-        "label": "Gutschein",
+        "label": "Hallo Baby!",
         "value": "Brezel & Getränk"
       }
     ],

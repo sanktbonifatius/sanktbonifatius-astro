@@ -29,6 +29,7 @@ Die Pfarrei Sankt Bonifatius gehoert zum Bistum Limburg und begleitet Menschen i
 - /gottesdienst-glaube/gottesdienstordnung/ - Gottesdienstzeiten aller Kirchorte (Gottesdienstordnung)
 - /gottesdienst-glaube/alle-gottesdienste/ - Alle Gottesdienste mit Wochentag und Uhrzeit, filterbar nach Kirchort und Stichwort
 - /gottesdienst-glaube/gottesdienste-die-beruehren/ - Besondere Formate: Fiat Lux, Taize, BonEsprit
+- /exerzitien2027/ - Pause fuer die Seele: oekumenische Exerzitien im Alltag in der Fastenzeit 2027 (10. Februar - 28. Maerz 2027), sechs Wochen mit Impulsen und Kleingruppen, mit Anmeldung
 - /bonfamily/familiengottesdienste/ - Kinder- und Familiengottesdienste: Formate, Zeiten und Orte
 - /bonfamily/better-together/ - Better Together: etwa monatliche Treffen für Familien mit kleinen Kindern, gemeinsam etwas tun und andere Familien kennenlernen
 - /bonfamily/familientreffpunkte/ - Baby-Lounge (bis 12 Monate) und Familien-Lounge (1-3 Jahre), freitags in St. Bonifatius, kostenlos

@@ -47,12 +47,11 @@ export default defineConfig({
   adapter: netlify(),
   integrations: [
     sitemap({
-      // Passwortgeschützte Seiten (raumbuchung/, statistik, exerzitien2027/) sind bereits per
+      // Passwortgeschützte Seiten (raumbuchung/, statistik) sind bereits per
       // noindex-Header vor Google geschützt — stünden aber ohne diesen Filter trotzdem
       // öffentlich lesbar in der sitemap.xml (URL damit auffindbar, auch wenn der Inhalt
       // selbst gesperrt bleibt).
       filter: (page) => !page.includes('/kontakt/raumbuchung') && !page.includes('/statistik')
-        && !page.includes('/exerzitien2027')
         && !page.includes('/100-jahre')
         // Versteckte öffentliche Infoseite zur Mitmach-Aktion (QR-Code Flyer/Pfarrbrief), noindex — siehe src/pages/meinboni.astro
         && !page.includes('/meinboni/')

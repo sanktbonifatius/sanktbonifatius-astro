@@ -75,5 +75,16 @@
         "description": "Mehr für Familien"
       }
     ]
+  },
+  "heroImage": {
+    "sourceUri": {
+      "uri": "[URL ZU strip-bonfriday.jpg, öffentlich erreichbar]"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "de",
+        "value": "Blick durchs Tor auf die Hüpfburg im Pfarrgarten beim BonFriday"
+      }
+    }
   }
 }
