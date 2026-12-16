@@ -256,7 +256,7 @@
       "nischen-krypta": { "chor-nord": 1.1, "chor-sued": -3.2 },
       "trauer-madonna": { "chor-nord": 2.6, "chor-sued": -0.6 },
       "marienbild": { "chor-nord": -0.75, "chor-sued": -3.9 },
-      "empore": { "chor-nord": 1.9, "chor-sued": -0.7 }
+      "empore": { "chor-nord": [6.4, -0.13], "chor-sued": [4.03, 0.07] }
     },
     "verdecker": {
       "_hinweis": "Dinge, die von einer Station aus VOR den Tafeln stehen (das Foto kennt keine Tiefe): Umriss in Blickwinkeln [Drehung, Neigung] wie bei Pannellum, abgelesen aus dem Panorama. Dort wird die Tafel-Ebene ausgeschnitten, das echte Objekt aus dem Foto bleibt sichtbar.",
