@@ -18,7 +18,6 @@ import Base from '../layouts/Base.astro';
 import PfsHero from '../components/PfsHero.astro';
 import PfsIntro from '../components/PfsIntro.astro';
 import PfsAblauf from '../components/PfsAblauf.astro';
-import PfsWochen from '../components/PfsWochen.astro';
 import PfsFuerWen from '../components/PfsFuerWen.astro';
 import PfsTermine from '../components/PfsTermine.astro';
 import PfsAnmeldung from '../components/PfsAnmeldung.astro';
@@ -30,41 +29,21 @@ import { SEO_STATIC } from '../lib/seo-static.js';
 
 const seo = SEO_STATIC['/exerzitien2027/'];
 
-// Die sechs Wochen (Quelle: OneNote „Sankt Bonifatius" › Exerzitien 2027 › TP A Begleitmaterial).
-// Stand 14.12.2026: Pro Woche steht EIN Text — von Werner/Team festgelegt (Tabelle mit Namen in Rot;
-// W1, W2, W4, W5 katholisch/Lesejahr B, W3 und W6 evangelisch).
-// ⚠️ Die Titel der evangelischen Texte (W3, W6) sind ARBEITSTITEL — Freigabe durch Werner vor Veröffentlichung.
-// Alle drei Komponenten (PfsWochen, PfsMaterial) lesen dieses Array — nichts doppelt pflegen.
-// `erscheint` = Samstag vor dem Wochen-Sonntag: an diesem Tag wird das Wochen-PDF hochgeladen.
-// PDF-Dateinamen: public/uploads/2027/02/pause-fuer-die-seele-2027-woche-<nr>.pdf (PfsMaterial).
-const wochen = [
-  { nr: 1, sonntag: '1. Fastensonntag · Invokavit',   datum: '14.02.2027', erscheint: 'Sa, 13.02.',
-    stelle: 'Mk 1,12–15',   titel: 'Versuchung Jesu und Beginn seiner Verkündigung' },
-  { nr: 2, sonntag: '2. Fastensonntag · Reminiszere', datum: '21.02.2027', erscheint: 'Sa, 20.02.',
-    stelle: 'Mk 9,2–10',    titel: 'Die Verklärung Jesu' },
-  { nr: 3, sonntag: '3. Fastensonntag · Okuli',       datum: '28.02.2027', erscheint: 'Sa, 27.02.',
-    stelle: 'Eph 5,1–9',    titel: 'Lebt als Kinder des Lichts' },
-  { nr: 4, sonntag: '4. Fastensonntag · Lätare',      datum: '07.03.2027', erscheint: 'Sa, 06.03.',
-    stelle: 'Joh 3,14–21',  titel: 'Aus dem Gespräch mit Nikodemus' },
-  { nr: 5, sonntag: '5. Fastensonntag · Judika',      datum: '14.03.2027', erscheint: 'Sa, 13.03.',
-    stelle: 'Joh 12,20–33', titel: 'Die Stunde der Verherrlichung' },
-  { nr: 6, sonntag: 'Palmsonntag · Palmarum',         datum: '21.03.2027', erscheint: 'Sa, 20.03.',
-    stelle: 'Hebr 11,1–2 und 12,1–3', titel: 'Glaube; die Wolke der Zeugen' },
-];
+// Der Abschnitt „Die sechs Wochen“ mit den Bibeltexten ist am 16.12.2026 entfallen (Werner); die Texte
+// (Wochen-Array + PfsWochen.astro) stehen in der Git-Historie (Stand vor diesem Commit).
 ---
 <Base seo={seo}>
   <div class="astro-pfs">
     <PfsHero />
     <PfsIntro />
     <PfsAblauf />
-    <PfsWochen wochen={wochen} />
     <PfsFuerWen />
     <PfsTermine />
     <PfsAnmeldung />
-    <PfsMaterial wochen={wochen} />
+    <PfsMaterial />
     <PfsPartner />
-    <PfsKontakt />
     <PfsFaq />
+    <PfsKontakt />
   </div>
 </Base>
 
