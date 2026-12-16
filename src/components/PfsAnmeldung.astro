@@ -23,6 +23,7 @@ const embed = FORM_URL
         Melden Sie sich bitte online an – wir ordnen Sie einer Kleingruppe zu und melden uns vor dem
         Start bei Ihnen.
       </p>
+      <p class="astro-pfs-anm__preis"><strong>Die Teilnahmegebühr beträgt 20 Euro.</strong></p>
     </div>
     {embed
       ? <details class="astro-pfs-anm__box" id="anmeldung-formular">
@@ -66,6 +67,7 @@ const embed = FORM_URL
 </script>
 
 <style is:global>
+.astro-pfs-anm__preis{font-size:17px;line-height:1.5;color:var(--bf-ink);margin:12px 0 0}
 .astro-pfs-anm{background:var(--bf-bg);scroll-margin-top:90px}
 .astro-pfs-anm__box{background:#fff;border-radius:var(--bf-radius);box-shadow:var(--bf-shadow);border:1px solid var(--bf-border);overflow:hidden}
 .astro-pfs-anm__toggle{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 24px;font-size:16px;font-weight:600;color:#fff;background:var(--bf-accent);transition:background .2s}

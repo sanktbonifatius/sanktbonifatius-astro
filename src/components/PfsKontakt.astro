@@ -1,59 +1,62 @@
 ---
-// „Kontakt" — Ansprechpersonen je Gemeinde + Pfarrbüro Sankt Bonifatius.
-// Eigene Klassen `astro-pfs-kon` (Handbuch 3). Abschluss-Band in warmem Braun
-// (Design-System 5: CTA-Verlauf #4a2e1a → #3a2315 statt Near-Black).
-// ⚠️ ANSPRECHPERSONEN NOCH OFFEN: je Gemeinde `person`, `tel` (Anzeige), `telHref`, `mail` eintragen.
-// Leere Felder werden nicht angezeigt; ohne Person erscheint „Ansprechperson folgt".
-const kontakte = [
-  { gemeinde: 'Kath. Pfarrei Sankt Bonifatius Frankfurt',  person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evang. Dreikönigsgemeinde Frankfurt',       person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evang. Maria-Magdalena-Gemeinde Frankfurt', person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evang. Erlösergemeinde Frankfurt-Oberrad',  person: '', tel: '', telHref: '', mail: '' },
-];
+// „Kontakt" — eine Ansprechperson (Martin Kestler, Werner 15.12.2026) + Pfarrbüro Sankt Bonifatius.
+// Eigene Klassen `astro-pfs-kon` (Handbuch 3). Mittelbrauner Abschluss-Verlauf (heller als zuvor #4a2e1a→#3a2315; Werner 15.12.2026), zwei weiße Karten
+// mit Buttons: Martin Kestler | Pfarrbüro.
+// Foto = dasselbe wie auf der Pastoralteam-Seite, als kleine WebP-Kopie (240 px, lokal, Handbuch 1g; bewusst ohne lazy-Loading, damit es sofort da ist); Telefon wie auf der
+// St.-Wendel-Seite (SwTeam.astro), E-Mail wie auf der Pastoralteam-Seite (PtTeam.astro).
+const person = {
+  name: 'Martin Kestler',
+  rolle: 'Pastoralreferent',
+  foto: '/uploads/2027/01/pause-fuer-die-seele-martin-kestler.webp',
+  alt: 'Porträt von Martin Kestler: lächelnder Mann mit kurzen dunklen Locken im Jeanshemd vor hellem Hintergrund',
+  tel: '069 695 97 58 66',
+  telHref: '+4969695975866',
+  mail: 'm.kestler@sanktbonifatius.de',
+};
 ---
 <section class="astro-pfs-sec astro-pfs-kon" id="kontakt">
-  <div class="astro-pfs-wrap">
+  <div class="astro-pfs-wrap astro-pfs-wrap--narrow">
     <div class="astro-pfs-head">
-      <h2 class="astro-pfs-hl astro-pfs-kon__hl">Fragen? Sprechen Sie uns an</h2>
+      <h2 class="astro-pfs-hl">Fragen? Sprechen Sie uns an</h2>
     </div>
-    <ul class="astro-pfs-kon__grid">
-      {kontakte.map((k) => (
-        <li class="astro-pfs-kon__card">
-          <p class="astro-pfs-kon__gem">{k.gemeinde}</p>
-          {k.person
-            ? <p class="astro-pfs-kon__name">{k.person}</p>
-            : <p class="astro-pfs-kon__tbd">Ansprechperson folgt</p>}
-          {k.tel && <a class="astro-pfs-kon__line" href={`tel:${k.telHref}`}>{k.tel}</a>}
-          {k.mail && <a class="astro-pfs-kon__line" href={`mailto:${k.mail}`}>{k.mail}</a>}
-        </li>
-      ))}
-    </ul>
-    <div class="astro-pfs-kon__buero">
-      <p class="astro-pfs-kon__buero-hl">Pfarrbüro Sankt Bonifatius</p>
-      <p class="astro-pfs-kon__buero-line">
-        <a href="tel:+4969695975850">069 69597585-0</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="mailto:info@sanktbonifatius.de">info@sanktbonifatius.de</a>
-      </p>
+    <div class="astro-pfs-kon__grid">
+      <div class="astro-pfs-kon__card">
+        <img class="astro-pfs-kon__foto" src={person.foto} alt={person.alt} width="112" height="112" />
+        <p class="astro-pfs-kon__label">Ihr Ansprechpartner</p>
+        <p class="astro-pfs-kon__name">{person.name}</p>
+        <p class="astro-pfs-kon__rolle">{person.rolle}</p>
+        <div class="astro-pfs-kon__btns">
+          <a class="astro-pfs-btn astro-pfs-btn--primary" href={`tel:${person.telHref}`}>{person.tel}</a>
+          <a class="astro-pfs-btn astro-pfs-btn--outline" href={`mailto:${person.mail}`}>E-Mail schreiben</a>
+        </div>
+      </div>
+      <div class="astro-pfs-kon__card">
+        <div class="astro-pfs-kon__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+        </div>
+        <p class="astro-pfs-kon__label">Auch für Anmeldungen</p>
+        <p class="astro-pfs-kon__name">Pfarrbüro Sankt Bonifatius</p>
+        <p class="astro-pfs-kon__rolle">Holbeinstraße 70, Frankfurt</p>
+        <div class="astro-pfs-kon__btns">
+          <a class="astro-pfs-btn astro-pfs-btn--primary" href="tel:+4969695975850">069 69597585-0</a>
+          <a class="astro-pfs-btn astro-pfs-btn--outline" href="mailto:info@sanktbonifatius.de">E-Mail schreiben</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style is:global>
-.astro-pfs-kon{position:relative;background:linear-gradient(135deg,#4a2e1a 0%,#3a2315 100%);color:#fff}
+.astro-pfs-kon{background:linear-gradient(135deg,#7d5a43 0%,#684933 100%)}
 .astro-pfs-kon .astro-pfs-hl{color:#fff}
-.astro-pfs-kon__grid{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.astro-pfs-kon__card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--bf-radius);padding:22px}
-.astro-pfs-kon__gem{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent-gold-deco);margin:0 0 10px;line-height:1.45}
-.astro-pfs-kon__name{font-family:var(--pfs-serif);font-size:18px;font-weight:700;margin:0 0 8px}
-.astro-pfs-kon__tbd{font-size:15px;font-style:italic;color:var(--txt-muted-dark);margin:0}
-.astro-pfs-kon__line{display:block;font-size:14.5px;color:rgba(255,255,255,.9);text-decoration:none;margin-top:4px;word-break:break-word}
-.astro-pfs-kon__line:hover{color:var(--accent-gold-deco)}
-.astro-pfs-kon__buero{text-align:center;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
-.astro-pfs-kon__buero-hl{font-family:var(--pfs-serif);font-size:21px;font-weight:700;margin:0 0 8px}
-.astro-pfs-kon__buero-line{font-size:16px;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--txt-muted-dark)}
-.astro-pfs-kon__buero-line a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.astro-pfs-kon__buero-line a:hover{color:var(--accent-gold-deco)}
-@media(max-width:960px){.astro-pfs-kon__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.astro-pfs-kon__grid{grid-template-columns:1fr}}
+.astro-pfs-kon__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.astro-pfs-kon__card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--bf-border);border-radius:var(--bf-radius);box-shadow:var(--bf-shadow);padding:32px 24px}
+.astro-pfs-kon__foto{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 30%;border:3px solid var(--bf-bg-alt);margin-bottom:14px}
+.astro-pfs-kon__icon{display:flex;align-items:center;justify-content:center;width:112px;height:112px;border-radius:50%;background:var(--bf-bg);color:var(--bf-accent);margin-bottom:14px}
+.astro-pfs-kon__label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--txt-gold-label);margin:0 0 6px}
+.astro-pfs-kon__name{font-family:var(--pfs-serif);font-size:21px;font-weight:700;line-height:1.25;color:var(--bf-ink);margin:0 0 4px}
+.astro-pfs-kon__rolle{font-size:15px;color:var(--txt-muted-light);margin:0 0 20px}
+.astro-pfs-kon__btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:auto}
+.astro-pfs-kon__btns .astro-pfs-btn{justify-content:center;padding:12px 20px}
+@media(max-width:700px){.astro-pfs-kon__grid{grid-template-columns:1fr}}
 </style>
