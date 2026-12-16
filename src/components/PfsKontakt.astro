@@ -1,12 +1,16 @@
 ---
-// „Kontakt" — je EINE Ansprechperson katholisch und evangelisch (Werner, 15.12.2026) + Pfarrbüro
-// Sankt Bonifatius. Steht direkt unter den Veranstaltern (PfsPartner). Eigene Klassen
-// `astro-pfs-kon` (Handbuch 3). Heller Abschnitt (weiß, Werner 15.12.2026 — dunkelbraun war zu dunkel), Farbwechsel zu Partner/FAQ.
-// ⚠️ ANSPRECHPERSONEN NOCH OFFEN: `person`, `tel` (Anzeige), `telHref`, `mail` eintragen.
-// Leere Felder werden nicht angezeigt; ohne Person erscheint „Ansprechperson folgt".
-const kontakte = [
-  { gemeinde: 'Katholisch', person: '', tel: '', telHref: '', mail: '' },
-  { gemeinde: 'Evangelisch', person: '', tel: '', telHref: '', mail: '' },
+// „Kontakt" — zwei Kacheln nebeneinander (Werner, 16.12.2026): Martin Kestler als einzige
+// Ansprechperson (Foto + Bezeichnung wie auf der Pastoralteam-Seite, PtTeam.astro; Telefon wie
+// SwTeam.astro) und das Pfarrbüro Sankt Bonifatius. Steht direkt unter den Veranstaltern
+// (PfsPartner). Eigene Klassen `astro-pfs-kon` (Handbuch 3). Heller Abschnitt (weiß — dunkelbraun
+// war zu dunkel, Werner 15.12.2026), Farbwechsel zu Partner/FAQ (beige).
+const kacheln = [
+  { label: 'Ansprechperson', name: 'Martin Kestler', rolle: 'Pastoralreferent',
+    foto: '/uploads/2023/05/Bonifatius_Pastoralteam_Martin-e1659516162716-edited.jpg',
+    tel: '069 695 97 58 66', telHref: '+4969695975866', mail: 'm.kestler@sanktbonifatius.de' },
+  { label: 'Pfarrbüro', name: 'Pfarrbüro Sankt Bonifatius', rolle: '',
+    foto: '',
+    tel: '069 69597585-0', telHref: '+4969695975850', mail: 'info@sanktbonifatius.de' },
 ];
 ---
 <section class="astro-pfs-sec astro-pfs-kon" id="kontakt">
@@ -15,41 +19,36 @@ const kontakte = [
       <h2 class="astro-pfs-hl">Fragen? Sprechen Sie uns an</h2>
     </div>
     <ul class="astro-pfs-kon__grid">
-      {kontakte.map((k) => (
+      {kacheln.map((k) => (
         <li class="astro-pfs-kon__card">
-          <p class="astro-pfs-kon__gem">{k.gemeinde}</p>
-          {k.person
-            ? <p class="astro-pfs-kon__name">{k.person}</p>
-            : <p class="astro-pfs-kon__tbd">Ansprechperson folgt</p>}
-          {k.tel && <a class="astro-pfs-kon__line" href={`tel:${k.telHref}`}>{k.tel}</a>}
-          {k.mail && <a class="astro-pfs-kon__line" href={`mailto:${k.mail}`}>{k.mail}</a>}
+          {k.foto
+            ? <img class="astro-pfs-kon__foto" src={k.foto} alt={`Foto von ${k.name}`} width="128" height="128" loading="lazy" />
+            : <span class="astro-pfs-kon__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+              </span>}
+          <p class="astro-pfs-kon__gem">{k.label}</p>
+          <p class="astro-pfs-kon__name">{k.name}</p>
+          {k.rolle && <p class="astro-pfs-kon__rolle">{k.rolle}</p>}
+          <a class="astro-pfs-kon__line" href={`tel:${k.telHref}`}>{k.tel}</a>
+          <a class="astro-pfs-kon__line" href={`mailto:${k.mail}`}>{k.mail}</a>
         </li>
       ))}
     </ul>
-    <div class="astro-pfs-kon__buero">
-      <p class="astro-pfs-kon__buero-hl">Pfarrbüro Sankt Bonifatius</p>
-      <p class="astro-pfs-kon__buero-line">
-        <a href="tel:+4969695975850">069 69597585-0</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="mailto:info@sanktbonifatius.de">info@sanktbonifatius.de</a>
-      </p>
-    </div>
   </div>
 </section>
 
 <style is:global>
 .astro-pfs-kon{background:#fff}
-.astro-pfs-kon__grid{list-style:none;margin:0 auto 36px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:720px}
-.astro-pfs-kon__card{background:var(--bf-bg);border:1px solid var(--bf-border);border-radius:var(--bf-radius);padding:22px}
-.astro-pfs-kon__gem{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--bf-gold);margin:0 0 10px;line-height:1.45}
-.astro-pfs-kon__name{font-family:var(--pfs-serif);font-size:18px;font-weight:700;color:var(--bf-ink);margin:0 0 8px}
-.astro-pfs-kon__tbd{font-size:15px;font-style:italic;color:var(--bf-ink-60);margin:0}
-.astro-pfs-kon__line{display:block;font-size:14.5px;color:var(--bf-ink);text-decoration:none;margin-top:4px;word-break:break-word}
-.astro-pfs-kon__line:hover{color:var(--bf-accent)}
-.astro-pfs-kon__buero{text-align:center;border-top:1px solid var(--bf-border);padding-top:28px;max-width:720px;margin:0 auto}
-.astro-pfs-kon__buero-hl{font-family:var(--pfs-serif);font-size:21px;font-weight:700;color:var(--bf-ink);margin:0 0 8px}
-.astro-pfs-kon__buero-line{font-size:16px;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--bf-ink-60)}
-.astro-pfs-kon__buero-line a{color:var(--bf-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.astro-pfs-kon__buero-line a:hover{color:var(--bf-ink)}
-@media(max-width:520px){.astro-pfs-kon__grid{grid-template-columns:1fr}}
+.astro-pfs-kon__grid{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px}
+.astro-pfs-kon__card{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--bf-bg);border:1px solid var(--bf-border);border-radius:var(--bf-radius);padding:28px 22px}
+.astro-pfs-kon__foto,.astro-pfs-kon__icon{width:128px;height:128px;border-radius:50%;margin:0 0 18px;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.astro-pfs-kon__foto{object-fit:cover;object-position:center top;background:var(--bf-bg-alt)}
+.astro-pfs-kon__icon{display:flex;align-items:center;justify-content:center;background:var(--bf-bg-alt);color:var(--bf-accent)}
+.astro-pfs-kon__gem{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--bf-gold);margin:0 0 8px;line-height:1.45}
+.astro-pfs-kon__name{font-family:var(--pfs-serif);font-size:20px;font-weight:700;color:var(--bf-ink);margin:0 0 4px;line-height:1.3}
+.astro-pfs-kon__rolle{font-size:15px;color:var(--bf-ink-60);margin:0 0 4px}
+.astro-pfs-kon__line{display:block;font-size:15px;font-weight:600;color:var(--bf-accent);text-decoration:underline;text-underline-offset:3px;margin-top:8px;word-break:break-word}
+.astro-pfs-kon__line:hover{color:var(--bf-ink)}
+.astro-pfs-kon__line:focus-visible{outline:3px solid var(--accent-gold-deco);outline-offset:3px}
+@media(max-width:600px){.astro-pfs-kon__grid{grid-template-columns:1fr}}
 </style>
