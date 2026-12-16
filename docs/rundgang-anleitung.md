@@ -122,7 +122,10 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   Meter genau eingemessen; aus der Ferne wird daraus ein sichtbarer Versatz. Gemessen am Übergang glatte
   Wand → Rippen im Original-Panorama, gegengeprüft an der Marienfigur. Positiv = im Bild nach rechts.
   Station 6 und 7 bewusst ohne. Hängt eine Tafel von einer Station aus daneben: Zahl dieser Station um
-  0,5 bis 1 ändern und neu prüfen.
+  0,5 bis 1 ändern und neu prüfen. **Achtung:** Wird die `position` einer Station verschoben, passt ihre
+  `korrektur` nicht mehr und die Tafeln rutschen weg. So geschehen an der Empore (Standort am 15.12.2026 von der
+  Nord- auf die Südseite korrigiert): Am 16.12.2026 wurde die Korrektur neu berechnet, sodass jede Tafel wieder
+  genau dort im Bild liegt, wo sie mit dem alten, eingemessenen Wert lag (Nord `[6.4, -0.13]`, Süd `[4.03, 0.07]`).
 - `verdecker`: Dinge, die von einer Station aus **vor** den Tafeln stehen (das Foto kennt keine Tiefe):
   Umriss in Blickwinkeln `[Drehung, Neigung]` wie bei Pannellum. Dort wird die Tafelebene ausgeschnitten,
   das echte Objekt aus dem Foto bleibt sichtbar, Klicks darauf öffnen keine Tafel. Bisher: Lesepult am
