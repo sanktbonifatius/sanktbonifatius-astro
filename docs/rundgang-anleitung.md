@@ -292,6 +292,26 @@ Pfeiler und Nischenwände sie sonst verdecken; Osterkerze und Marienfigur sind v
 sehen. Wo die berechnete Lage danebenliegt, steht beim Infopunkt unter `ansichten.<station-id>` die
 gemessene Lage im Bild (`yaw`, `pitch`), genau wie für die Empore.
 
+## Schatzkammer (17.12.2026)
+
+An Station 8 „Vor dem Tabernakel“ sitzt beim Blick nach links ein goldener, leicht pulsierender Knopf
+„Schatzkammer“ auf der Tür der **Südsakristei**. Antippen → zwei Türflügel schwingen auf, dahinter füllt die
+Schatzkammer das ganze Panoramabild: dunkler Raum mit Spotlicht, immer ein Stück groß „in der Vitrine“, daneben
+Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wischen oder über die Fächer unten.
+„Zurück in die Kirche“ (oder Esc) lässt die Flügel wieder zuschwingen. Unter dem Rundgang steht zusätzlich
+„Schatzkammer im Überblick“; „In der Schatzkammer ansehen“ springt zu Station 8 und öffnet das Stück.
+
+- Daten: `galerien[0]` in `src/data/rundgang.json` (`id: "schatzkammer"`). Knopfposition `yaw`/`pitch` (von Hand
+  auf die Tür gesetzt), Kopfzeile `vorzeile` + `untertitel`.
+- Ein Stück in `objekte`: `titel`, `art` (Herkunft/Jahr, goldene Zeile), `foto`, `text`, optional `mehr`
+  (Liste von Absätzen). Reihenfolge der Liste = Reihenfolge in der Vitrine.
+- Fotos unter `public/uploads/jubilaeum/schatzkammer/` als WebP (ca. 800 px breit, hochkant wirkt am besten).
+- **Stand 17.12.:** Fotos sind Platzhalter (alte Vasa-Fotos). Das Monstranz-Foto zeigt eine schlichte moderne
+  Monstranz, der Text beschreibt aber die Festtagsmonstranz von 1927 (Festschrift S. 39 f.) – eigenes Foto folgt.
+  Texte zu Kelch, Ziborium und Altarkreuz sind vorläufig.
+- Code: Markup und Logik in `src/components/Rundgang.astro` (Klassen `astro-rg-sk-…`, Funktionen
+  `oeffneSchatzkammer` / `schliesseSchatzkammer`).
+
 ## Start vor der Kirche und Stationen an den Lebenslinien (24.11.2026)
 
 Neu aufgenommen am 24.11.2026 (Franks Dateinamen in `Inputs/Rundgang-Panoramen/` beibehalten):
@@ -399,7 +419,8 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Grundriss steht unten links (Handy: öffnet sich per Knopf), Klick auf eine Station springt dorthin, Blickkegel dreht mit
 - [ ] Tafeln: beim Drüberfahren erscheint der Titel, Tab springt von Tafel zu Tafel und dreht den Blick dorthin
 - [ ] „Rundgang starten“: Weiter/Zurück, von „Vor der Kirche“ bis Station 14, „Rundgang beenden“
-- [ ] Infopunkt, Geschichte und Schatzkammer öffnen und mit × oder Esc schließen
+- [ ] Infopunkt und Geschichte öffnen und mit × oder Esc schließen
+- [ ] Schatzkammer: Knopf auf der Südsakristei-Tür (Station 8), Türflügel öffnen sich, Blättern mit Pfeilen/Fächern/Wischen, „Zurück in die Kirche“ und Esc schließen die Flügel wieder; „In der Schatzkammer ansehen“ aus der Übersicht springt hin
 - [ ] Geschichte: erst Vorschaubild mit „Video abspielen“, nach Klick spielt das YouTube-Video; Schließen stoppt es; „Zum Nachlesen“ klappt auf
 - [ ] Leere Tafeln sind nicht anklickbar
 - [ ] Vollbild ein und aus
