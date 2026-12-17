@@ -42,7 +42,7 @@
       "startblick": { "yaw": 0, "pitch": -8 },
       "infoKorrektur": { "yaw": -6.8, "pitch": 0 },
       "verbindungen": [{ "ziel": "mittelgang-empore", "ueber": [{ "x": 29.4, "y": 44.5 }, { "x": 32.5, "y": 44.5 }], "wegpunkt": "umweg" }, "marienbild", { "ziel": "empore", "yaw": -150, "pitch": -4, "label": "Hinauf zur Empore" }, { "ziel": "vor-der-kirche", "yaw": 158, "pitch": -2, "label": "Hinaus vor die Kirche" }, "trauer-madonna"],
-      "begleittext": "Gleich hinter dem Eingang steht der Taufstein mit seiner goldglänzenden Kuppel. Hier werden Kinder und Erwachsene getauft – für viele beginnt der Weg mit dieser Kirche genau an dieser Stelle."
+      "begleittext": "Gleich hinter dem Eingang steht der Taufstein mit seiner goldglänzenden Kuppel. Sein Platz am Eingang ist kein Zufall: Die Taufe steht für einen Anfang – und genau hier beginnt auch Ihr Rundgang durch unsere Kirche."
     },
     {
       "nr": 2, "id": "mittelgang-empore", "titel": "Mittelgang vor der Empore",
@@ -61,7 +61,7 @@
       "position": { "x": 47.69, "y": 49.97 }, "blickrichtung": 0,
       "startblick": { "yaw": 0, "pitch": -4 }, "zusaetzlicheInfopunkte": ["B", "I", "J", "K"],
       "verbindungen": ["mittelgang-empore", "vor-dem-altar", "nischen-krypta", "reliquie", "jona-nischen", "trauer-madonna", { "ziel": "empore", "label": "Hinauf zur Empore" }],
-      "begleittext": "Auf dem Mittelweg steht ein Pult mit einem aufgeschlagenen Buch. Dahinter sieht man schon den Altar – er steht nicht vorne, sondern mitten im Raum."
+      "begleittext": "Hier liegt das Evangelium des Tages aufgeschlagen. Dahinter sehen Sie schon den Holzaltar: Er steht nicht vorne, sondern mitten im Raum und ist 2005 mit der Jugendkirche JONA nach St. Bonifatius gekommen."
     },
     {
       "nr": 4, "id": "vor-dem-altar", "titel": "Vor dem Altar",
@@ -108,7 +108,7 @@
       "position": { "x": 87.0, "y": 49.97 }, "blickrichtung": 0, "boden": 1.5,
       "startblick": { "yaw": 0, "pitch": 4 },
       "verbindungen": ["hochaltar", "galerie-nord-nah", "galerie-sued-nah"],
-      "begleittext": "Ganz vorne steht der Tabernakel, ein kleiner goldener Schrank. Darin wird das geweihte Brot aus dem Gottesdienst aufbewahrt."
+      "begleittext": "Ganz vorne steht der goldene Tabernakel. Darin werden die gewandelten Hostien aus der Eucharistiefeier aufbewahrt: das Brot, in dem nach katholischem Glauben Jesus Christus selbst gegenwärtig ist. Darüber hängt das Ewige Licht. Es brennt Tag und Nacht und zeigt, dass er hier da ist. Auf der Tür sehen Sie die griechischen Buchstaben X und P, die Anfangsbuchstaben von „Christus“."
     },
     {
       "nr": 9, "id": "reliquie", "blickZiel": ["I"], "titel": "Vor der Reliquie",
@@ -192,7 +192,7 @@
       "position": { "x": 75.88, "y": 78.73 }, "blickrichtung": -4.02, "kamerahoehe": 1.95,
       "startblick": { "yaw": 0, "pitch": 6 },
       "verbindungen": ["galerie-sued-nah", "vor-der-treppe", "hinter-dem-altar", "nischen-krypta"],
-      "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die große Tafel „Stimmen aus der Gemeinde“ mit kurzen Beiträgen zum Nachlesen. Hinter Ihnen hängt das Engelbild Süd."
+      "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die große Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius – zum Nachlesen einfach antippen. Hinter Ihnen hängt das Engelbild Süd."
     },
     {
       "nr": 18, "id": "galerie-sued-nah", "titel": "Bonifatianer Galerie rechts, ganz nah",
@@ -201,7 +201,7 @@
       "position": { "x": 80.79, "y": 77.83 }, "blickrichtung": -4.7, "boden": 1.5, "kamerahoehe": 1.535,
       "startblick": { "yaw": -8, "pitch": 10 },
       "verbindungen": ["galerie-sued", "hochaltar", "tabernakel", "vor-der-treppe"],
-      "begleittext": "Ganz nah an der rechten Wand: Hier steht die Marienfigur, und links daneben hängt die große Tafel „Stimmen aus der Gemeinde“ – tippen Sie sie an, um die Beiträge zu lesen."
+      "begleittext": "Ganz nah an der rechten Wand: Hier steht die Marienfigur, und links daneben hängt die große Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius – tippen Sie sie an, um die Beiträge zu lesen."
     }
   ],
   "infopunkte": [
