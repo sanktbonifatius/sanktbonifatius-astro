@@ -300,7 +300,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   type Pos = { x: number; y: number };
   type Station = {
     nr: number; id: string; titel: string; ort: string; position: Pos; karte?: Pos; blickrichtung: number;
-    boden?: number; kamerahoehe?: number; ebene?: string; startblick: { yaw: number; pitch: number }; zusaetzlicheInfopunkte?: string[]; blickZiel?: string[];
+    boden?: number; kamerahoehe?: number; ebene?: string; startblick: { yaw: number; pitch: number }; zusaetzlicheInfopunkte?: string[]; blickZiel?: string[]; ankunft?: string;
     verbindungen: (string | { ziel: string; yaw?: number; pitch?: number; label?: string; ueber?: Pos[]; wegpunkt?: 'umweg' })[];
     begleittext: string;
   };
@@ -1008,6 +1008,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       const lauf = r.yaw + von.blickrichtung;            // Himmelsrichtung der Bewegung
       yaw = wrap(lauf - ziel.blickrichtung); pitch = 0;
       /* Empore, vor der Kirche: eigener Startblick */ if (ziel.ebene || von.ebene) { yaw = ziel.startblick.yaw; pitch = ziel.startblick.pitch; }
+      // `"ankunft": "startblick"` (Frank 2026-12-17, z. B. Station 12): immer mit dem festen Startblick ankommen,
+      // egal aus welcher Richtung man kommt – dort sind mehrere Objekte zugleich im Bild
+      else if (ziel.ankunft === 'startblick') { yaw = ziel.startblick.yaw; pitch = ziel.startblick.pitch; }
       // Blickziel (Frank 2026-11-12): Hauptobjekt der Station (z. B. die Reliquie) soll beim Ankommen im Bild sein →
       // Laufrichtung höchstens bis BLICK_SPIELRAUM Grad neben das Objekt, sonst so weit dorthin gedreht.
       else if (ziel.blickZiel?.length) {
@@ -1253,6 +1256,10 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   let laufIdx = Math.max(0, laufweg.indexOf(viewer.getScene()));
   let laufVorher = viewer.getScene();
   let laufPerKnopf: number | null = null;
+  let amEnde = false;
+  const SN_WEITER = snWeiter.innerHTML;
+  const SN_NEU = '<span class="astro-rg-sn-lang">Von vorne starten</span><span class="astro-rg-sn-kurz">Von vorne</span>'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function laufStelle(id: string) {
     if (laufPerKnopf !== null && laufweg[laufPerKnopf] === id) return laufPerKnopf;
     const stellen = laufweg.map((x, i) => (x === id ? i : -1)).filter((i) => i >= 0);
@@ -1265,15 +1272,24 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     laufVorher = id;
     const vor = laufweg[laufIdx] === id && laufIdx > 0 ? stationen[laufweg[laufIdx - 1]] : null;
     const nach = laufweg[laufIdx] === id && laufIdx < laufweg.length - 1 ? stationen[laufweg[laufIdx + 1]] : null;
+    // Ende des Wegs (Frank 2026-12-17): statt eines ausgegrauten „Nächste Station“ → „Von vorne starten“
+    amEnde = laufweg[laufIdx] === id && laufIdx === laufweg.length - 1 && laufweg.length > 1;
+    snWeiter.innerHTML = amEnde ? SN_NEU : SN_WEITER;
     snZurueck.disabled = !vor;
-    snWeiter.disabled = !nach;
+    snWeiter.disabled = !nach && !amEnde;
     snZurueck.title = vor ? `Zurück zu ${vor.nr} · ${vor.titel}` : 'Sie sind am Anfang des Wegs';
-    snWeiter.title = nach ? `Weiter zu ${nach.nr} · ${nach.titel}` : 'Sie sind am Ende des Wegs';
+    snWeiter.title = nach ? `Weiter zu ${nach.nr} · ${nach.titel}` : amEnde ? `Von vorne starten: ${stationen[laufweg[0]].titel}` : 'Sie sind am Ende des Wegs';
     snZurueck.setAttribute('aria-label', snZurueck.title);
     snWeiter.setAttribute('aria-label', snWeiter.title);
   }
   function stationsSchritt(d: number) {
     anfangWeg();
+    if (d > 0 && amEnde) {
+      if (laeuft) return;
+      laufPerKnopf = 0;
+      gehZu(laufweg[0], { startblick: true });
+      return;
+    }
     const ziel = laufIdx + d;
     if (!laufweg[ziel] || laeuft) return;
     laufPerKnopf = ziel;
