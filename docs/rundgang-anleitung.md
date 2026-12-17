@@ -26,7 +26,10 @@ und Klammern stehen lassen.
 - **Titel einer Station:** `titel`, kurze Ortsangabe darunter: `ort`.
 - **Infopunkt-Text:** beim Infopunkt `"text": null` ersetzen durch `"text": "Ihr Text …"` (zwei bis
   drei Sätze, gleich sichtbar). Ausführlicheres optional als Liste `"mehr": ["Absatz 1", "Absatz 2"]`
-  – erscheint aufklappbar unter „Mehr erfahren“; das Infofenster scrollt dann.
+  – erscheint aufklappbar unter „Mehr erfahren“; das Infofenster scrollt dann. Ein Eintrag der Liste kann
+  statt eines Absatzes auch ein **weiteres Foto** sein: `{ "foto": "/uploads/…", "alt": "…", "text": "Bildunterschrift" }`
+  – es steht dann genau an dieser Stelle zwischen den Absätzen (seit 17.12.2026, erstes Beispiel: Himmelspost
+  bei der Trauernische).
 - **Detailfoto zum Infopunkt:** Foto nach `public/uploads/jubilaeum/rundgang/` legen und
   `"foto": null` ersetzen durch `"foto": "/uploads/jubilaeum/rundgang/A-taufstein.jpg"`.
 - **Reihenfolge des geführten Rundgangs:** Liste `fuehrung` (Stations-IDs in Wunschreihenfolge; seit 24.11.2026: vor der Kirche, 1–6, 15, 16, 7, 8, 18, 17, 9–14).
