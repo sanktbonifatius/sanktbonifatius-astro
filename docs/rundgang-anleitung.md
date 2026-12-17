@@ -43,8 +43,8 @@ und Klammern stehen lassen.
 
 Für ein wenig technikerfahrenes Publikum steht die Bedienung **vor** dem Bild und ist immer sichtbar:
 Überschrift mit einem Satz, darunter die Karte „So einfach navigieren Sie im virtuellen Kirchenraum“ mit fünf Schritten (Umschauen,
-Weitergehen, Grundriss, Mehr erfahren, Lebenslinien) – jeweils mit demselben Zeichen, das im Bild
-erscheint –, darunter die Knöpfe „Rundgang starten“ und „Direkt zu den Lebenslinien“ und aufklappbar
+Weitergehen, Grundriss, Mehr erfahren, Bonifatianer Galerie) – jeweils mit demselben Zeichen, das im Bild
+erscheint –, darunter die Knöpfe „Rundgang starten“ und „Direkt zur Bonifatianer Galerie“ und aufklappbar
 „Weitere Tipps“. Beim ersten Öffnen zeigt das Bild mitten drin „Zum Umschauen ins Bild tippen und
 ziehen“, bis man es einmal getan hat. Unten mittig im Bild stehen **„Vorherige Station“ / „Nächste
 Station“** (am Handy „Zurück“ / „Weiter“; seit 12.11.2026 nach Nutzertest): der einfachste Weg durch die Kirche,
@@ -87,15 +87,20 @@ genau diesem Ausschnitt zuschneiden und um 90° gegen den Uhrzeigersinn drehen. 
 12 m lang und läuft nach vorn ins Durchsichtige aus. Station 14 (Empore) steht im Plan per `karte` links
 neben dem Taufstein, damit sie sich im kleinen Plan nicht mit 1, 2 und 13 überlappt.
 
-**Übersichten unter dem Rundgang (seit 15.12.2026):** „Alle Orte im Überblick“ und „Alle Lebenslinien im
-Überblick“ sind zugeklappt (`<details class="astro-rg-uebersicht">`), damit die Seite übersichtlich bleibt. Die
-Lebenslinien-Karten entstehen automatisch aus den Geschichten, die auf einer Tafel hängen: Bild = `tafelbild`,
+**Übersichten unter dem Rundgang (seit 15.12.2026):** „Alle Orte im Überblick“ und „Bonifatianer Galerie im
+Überblick“ (bis 16.12. „Alle Lebenslinien im Überblick“) sind zugeklappt (`<details class="astro-rg-uebersicht">`), damit die Seite übersichtlich bleibt. Die
+Galerie-Karten entstehen automatisch aus den Geschichten, die auf einer Tafel hängen: Bild = `tafelbild`,
 Zeile darunter = Person · Art, Anlesetext = `text` (bzw. `einleitung` bei der Sammeltafel, gekürzt auf ~150 Zeichen),
 Knopf „Video ansehen / Anhören / Lesen“ öffnet dasselbe Fenster wie die Tafel.
 
-## Geschichten: die „Lebenslinien in St. Bonifatius“
+## Geschichten: die „Bonifatianer Galerie“
 
-**Name seit 15.12.2026:** „Lebenslinien in St. Bonifatius“ (vorher „Heiligengalerie von St. Bonifatius“ – in
+**Name seit 17.12.2026 (Frank):** „Bonifatianer Galerie“, Untertitel „Lebenslinien in St. Bonifatius“
+(`gedenktafeln.titel` / `untertitel`; der Untertitel steht klein und kursiv unter dem Namen in der „So geht’s“-Karte
+und im Anlesetext der Übersicht). Knopf: „Direkt zur Bonifatianer Galerie“ (Portalknopf am Handy „Zur Galerie“),
+Stationen 15–18 „Bonifatianer Galerie links/rechts (, ganz nah)“, Übersicht „Bonifatianer Galerie im Überblick“.
+
+**Davor, 15.–16.12.2026:** „Lebenslinien in St. Bonifatius“ (vorher „Heiligengalerie von St. Bonifatius“ – in
 Testläufen als irritierend empfunden). Knopf: „Direkt zu den Lebenslinien“, Stationen 15–18 „Lebenslinien links/rechts
 (, ganz nah)“. Interne IDs (`galerie-nord` usw., `heiligengalerie`, `gedenktafeln`) und Dateinamen bleiben unverändert.
 
@@ -103,15 +108,15 @@ Seit 05.11.2026 (Franks Konzept) hängen die Geschichten als **goldene Tafeln fe
 Chorwänden** links und rechts vom Hochaltar – 4 × 2 an der Nordwand, 2 × 2 an der Südwand neben der
 Marienfigur. Die Tafeln sind echte Rechtecke im Raum (55 × 74 cm, 2 cm stark, mit Wandschatten), die
 für jede Station perspektivisch ins Bild gerechnet werden; sie wirken deshalb von überall „angeschraubt“.
-Antippen öffnet die Geschichte. Der Knopf „Direkt zu den Lebenslinien“ springt zu Station 6 mit Blick
+Antippen öffnet die Geschichte. Der Knopf „Direkt zur Bonifatianer Galerie“ springt zu Station 6 mit Blick
 auf beide Wände. Unter der Ortsliste stehen die Geschichten der Tafeln zusätzlich als Liste.
 
 Alles steht in `gedenktafeln` (`rundgang.json`):
 
 - `aktiv: true` schaltet die Tafelwand ein. Mit `false` kommt die frühere Zylinder-Galerie an Station 5
   zurück (Einstellungen in `heiligengalerie`, Code ist noch vorhanden).
-- `titel`: Name überall auf der Seite („Lebenslinien in St. Bonifatius“).
-- `direkt`: Ziel des Knopfs „Direkt zu den Lebenslinien“ (Station und Blick in Grad).
+- `titel`: Name überall auf der Seite („Bonifatianer Galerie“), dazu `untertitel` („Lebenslinien in St. Bonifatius“).
+- `direkt`: Ziel des Knopfs „Direkt zur Bonifatianer Galerie“ (Station und Blick in Grad).
 - `format`: Tafelgröße in Metern. `waende`: die beiden Wandflächen als Strecke im Grundriss (`a`, `b` in
   Prozent wie die Stationen, Vorderseite links von a→b) mit Bodenhöhe davor.
 - `tafeln`: je Tafel `wand`, `entlang` (Mitte in m ab Punkt `a`, also vom Südende her; größere Zahl =
@@ -297,7 +302,7 @@ Neu aufgenommen am 24.11.2026 (Franks Dateinamen in `Inputs/Rundgang-Panoramen/`
   auf die Tür bei 158°). Im Grundriss steht der Punkt mit `karte` am Rand des Ausschnitts; der
   Hinweis unter dem Grundriss („0 = vor der Kirche · 14 = Empore“) entsteht automatisch aus `ebene`.
 - **Knöpfe auf dem Portal** (Frank 24.11.): `portalKnoepfe` bei „Vor der Kirche“ – links „Rundgang starten“ (rot),
-  rechts „Direkt zu den Lebenslinien“ (gold), je vor einem Flügel des Hauptportals (`yaw` ∓17, `pitch` −12;
+  rechts „Direkt zur Bonifatianer Galerie“ (gold), je vor einem Flügel des Hauptportals (`yaw` ∓17, `pitch` −12;
   `kurz` = kürzere Beschriftung fürs Handy). Sie lösen dieselben Knöpfe aus wie über dem Bild (`aktion`:
   `fuehrung` bzw. `galerie`) und sind während der Führung ausgeblendet. Eingefärbte Türflächen wurden
   ausprobiert und wieder verworfen (Frank: „zu viel des Guten“).
@@ -310,7 +315,7 @@ Neu aufgenommen am 24.11.2026 (Franks Dateinamen in `Inputs/Rundgang-Panoramen/`
   (ergibt Abstand, Drehung und Kamerahöhe), bei den Engelbild-Stationen beide Wände und die
   Marienfigur (Abweichung unter 1°). Prüfweg: Wandumriss und Tafeln ins Original-Panorama
   zeichnen und vergleichen.
-- **Knopf „Direkt zu den Lebenslinien“** (oben und auf dem Portal) führt seit 24.11. zu Station 16
+- **Knopf „Direkt zur Bonifatianer Galerie“** (oben und auf dem Portal) führt seit 24.11. zu Station 16
   (`gedenktafeln.direkt`).
 - **Tafelspalten Nordwand enger** (24.11.): `entlang` 0,7 / 1,53 / 2,37 / 3,2 statt 0,7 / 1,65 / 2,6 / 3,55 – aus der
   Nähe (Station 16) sah man, dass die glatte Wand nach oben durch den Bogen der Rippe schmaler wird; die
@@ -380,7 +385,7 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Wegpunkte führen zur richtigen Station, der Wechsel wirkt wie ein paar Schritte
 - [ ] Bodenlinien liegen auf dem Boden und enden am Wegpunkt; beim Drüberfahren leuchtet die Linie auf
 - [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (0 vor der Kirche … 14, siehe Abschnitt Lebenslinien-Stationen), an Anfang bzw. Ende ausgegraut; Führung beginnt vor der Kirche
-- [ ] Lebenslinien: Tafeln sitzen von allen Stationen auf den glatten Chorwänden, Pult/Kerze/Vorhang stehen davor, Antippen öffnet die Geschichte; „Direkt zu den Lebenslinien“ springt zu Station 6
+- [ ] Bonifatianer Galerie: Tafeln sitzen von allen Stationen auf den glatten Chorwänden, Pult/Kerze/Vorhang stehen davor, Antippen öffnet die Geschichte; „Direkt zur Bonifatianer Galerie“ springt zu Station 6
 - [ ] Hinweis „ins Bild tippen und ziehen“ erscheint beim Öffnen und verschwindet beim ersten Ziehen
 - [ ] Unter dem Bild wechselt „Hier stehen Sie“ mit jeder Station; in der Führung steht stattdessen die Führungskarte
 - [ ] Empore: Infopunkte sitzen an ihren Objekten und öffnen sich
