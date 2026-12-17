@@ -41,6 +41,10 @@ und Klammern stehen lassen.
   – so bleibt z. B. die Reliquie im Bild. Gesetzt für Taufstein (A), Reliquie (I), JONA-Nischen (E),
   Trauernische/Madonna (D + C, Mitte von beiden) und Marienbild (B); Chorraum-Stationen bewusst ohne, sonst
   blickte man auf dem Rückweg 8 → 7 wieder zum Altar.
+- **Feste Ankunftsansicht:** `"ankunft": "startblick"` an der Station – dann kommt man (per Pfeil oder
+  „Vorherige/Nächste Station“) immer mit dem `startblick` an, egal aus welcher Richtung; `blickZiel` wird dort
+  übergangen. Seit 17.12.2026 an Station 12 (Frank): Startblick yaw 11,5 / pitch −7,4 zeigt Madonna,
+  Mariengemälde und Trauernische zugleich.
 
 ## Seitenaufbau (seit 05.11.2026)
 
@@ -387,7 +391,7 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Ziehen mit der Maus dreht, Mausrad und +/− zoomen
 - [ ] Wegpunkte führen zur richtigen Station, der Wechsel wirkt wie ein paar Schritte
 - [ ] Bodenlinien liegen auf dem Boden und enden am Wegpunkt; beim Drüberfahren leuchtet die Linie auf
-- [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (0 vor der Kirche … 14, siehe Abschnitt Lebenslinien-Stationen), an Anfang bzw. Ende ausgegraut; Führung beginnt vor der Kirche
+- [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (0 vor der Kirche … 14, siehe Abschnitt Lebenslinien-Stationen), am Anfang „Vorherige“ ausgegraut, am Ende (Empore) wird „Nächste Station“ zu „Von vorne starten“ (zurück vor die Kirche, seit 17.12.2026); Führung beginnt vor der Kirche
 - [ ] Bonifatianer Galerie: Tafeln sitzen von allen Stationen auf den glatten Chorwänden, Pult/Kerze/Vorhang stehen davor, Antippen öffnet die Geschichte; „Direkt zur Bonifatianer Galerie“ springt zu Station 6
 - [ ] Hinweis „ins Bild tippen und ziehen“ erscheint beim Öffnen und verschwindet beim ersten Ziehen
 - [ ] Unter dem Bild wechselt „Hier stehen Sie“ mit jeder Station; in der Führung steht stattdessen die Führungskarte
