@@ -30,7 +30,7 @@
       "verbindungen": [{ "ziel": "taufstein", "yaw": 0, "pitch": -2, "label": "Hinein in die Kirche" }],
       "portalKnoepfe": [
         { "aktion": "fuehrung", "label": "Rundgang starten", "kurz": "Rundgang starten", "yaw": -17, "pitch": -12 },
-        { "aktion": "galerie", "label": "Direkt zur Bonifatianer-Galerie", "kurz": "Zur Bonifatianer-\u00adGalerie", "yaw": 17, "pitch": -12 }
+        { "aktion": "galerie", "label": "Direkt zur Bonifatianer Galerie", "kurz": "Zur Galerie", "yaw": 17, "pitch": -12 }
       ],
       "begleittext": "Herzlich willkommen in Sankt Bonifatius! Sie stehen vor dem Hauptportal. Gehen Sie einfach hinein – gleich hinter der Tür beginnt der Rundgang am Taufstein."
     },
@@ -42,7 +42,7 @@
       "startblick": { "yaw": 0, "pitch": -8 },
       "infoKorrektur": { "yaw": -6.8, "pitch": 0 },
       "verbindungen": [{ "ziel": "mittelgang-empore", "ueber": [{ "x": 29.4, "y": 44.5 }, { "x": 32.5, "y": 44.5 }], "wegpunkt": "umweg" }, "marienbild", { "ziel": "empore", "yaw": -150, "pitch": -4, "label": "Hinauf zur Empore" }, { "ziel": "vor-der-kirche", "yaw": 158, "pitch": -2, "label": "Hinaus vor die Kirche" }, "trauer-madonna"],
-      "begleittext": "Gleich hinter dem Eingang steht der Taufstein mit seiner goldglänzenden Kuppel. Hier werden Kinder und Erwachsene getauft – für viele beginnt der Weg mit dieser Kirche genau an dieser Stelle."
+      "begleittext": "Gleich hinter dem Eingang steht der Taufstein mit seiner goldglänzenden Kuppel. Sein Platz am Eingang ist kein Zufall: Die Taufe steht für einen Anfang – und genau hier beginnt auch Ihr Rundgang durch unsere Kirche."
     },
     {
       "nr": 2, "id": "mittelgang-empore", "titel": "Mittelgang vor der Empore",
@@ -61,7 +61,7 @@
       "position": { "x": 47.69, "y": 49.97 }, "blickrichtung": 0,
       "startblick": { "yaw": 0, "pitch": -4 }, "zusaetzlicheInfopunkte": ["B", "I", "J", "K"],
       "verbindungen": ["mittelgang-empore", "vor-dem-altar", "nischen-krypta", "reliquie", "jona-nischen", "trauer-madonna", { "ziel": "empore", "label": "Hinauf zur Empore" }],
-      "begleittext": "Auf dem Mittelweg steht ein Pult mit einem aufgeschlagenen Buch. Dahinter sieht man schon den Altar – er steht nicht vorne, sondern mitten im Raum."
+      "begleittext": "Hier liegt das Evangelium des Tages aufgeschlagen. Dahinter sehen Sie schon den Holzaltar: Er steht nicht vorne, sondern mitten im Raum und ist 2005 mit der Jugendkirche JONA nach St. Bonifatius gekommen."
     },
     {
       "nr": 4, "id": "vor-dem-altar", "titel": "Vor dem Altar",
@@ -108,7 +108,7 @@
       "position": { "x": 87.0, "y": 49.97 }, "blickrichtung": 0, "boden": 1.5,
       "startblick": { "yaw": 0, "pitch": 4 },
       "verbindungen": ["hochaltar", "galerie-nord-nah", "galerie-sued-nah"],
-      "begleittext": "Ganz vorne steht der Tabernakel, ein kleiner goldener Schrank. Darin wird das geweihte Brot aus dem Gottesdienst aufbewahrt."
+      "begleittext": "Ganz vorne steht der goldene Tabernakel. Darin werden die gewandelten Hostien aus der Eucharistiefeier aufbewahrt: das Brot, in dem nach katholischem Glauben Jesus Christus selbst gegenwärtig ist. Darüber hängt das Ewige Licht. Es brennt Tag und Nacht und zeigt, dass er hier da ist. Auf der Tür sehen Sie die griechischen Buchstaben X und P, die Anfangsbuchstaben von „Christus“."
     },
     {
       "nr": 9, "id": "reliquie", "blickZiel": ["I"], "titel": "Vor der Reliquie",
@@ -143,7 +143,7 @@
       "ort": "Südseite",
       "datei": "Station 12 Nischen Trauer+Madonna.jpg",
       "position": { "x": 41.15, "y": 74.66 }, "blickrichtung": 90,
-      "startblick": { "yaw": 0, "pitch": 0 },
+      "startblick": { "yaw": 11.5, "pitch": -7.4 }, "ankunft": "startblick", "_ankunft": "Frank 2026-12-17: beim Ankommen immer diese Ansicht – Madonna, Mariengemälde und Trauernische zugleich im Bild",
       "verbindungen": ["mittelgang-empore", "vor-dem-altar", "nischen-krypta", "marienbild", "mittelgang-pult", "taufstein", "jona-nischen", { "ziel": "empore", "label": "Hinauf zur Empore" }],
       "begleittext": "In dieser Nische ist Platz für Trauer und Erinnerung an Menschen, die uns fehlen. Gleich daneben steht eine Figur der Madonna mit dem Kind."
     },
@@ -168,58 +168,58 @@
       "begleittext": "Zum Schluss der Blick von der Orgelempore: Von hier oben sieht man den ganzen Raum – mit dem Altar in der Mitte und den Stühlen rundherum."
     },
     {
-      "nr": 15, "id": "galerie-nord", "titel": "Bonifatianer-Galerie links",
+      "nr": 15, "id": "galerie-nord", "titel": "Bonifatianer Galerie links",
       "ort": "Am Engelbild Nord, unten an der Chortreppe",
       "datei": "Heiligengalerie links von Engelbild.jpg",
       "position": { "x": 75.96, "y": 20.3 }, "blickrichtung": 4.1, "kamerahoehe": 1.95,
       "startblick": { "yaw": 0, "pitch": 6 },
       "verbindungen": ["galerie-nord-nah", "vor-der-treppe", "hinter-dem-altar", "reliquie"],
-      "begleittext": "Von hier sehen Sie die linke Wand der Bonifatianer-Galerie im Ganzen. Die goldenen Tafeln zeigen beeindruckende Zeugnisse von Gemeindemitgliedern – tippen Sie eine an. Direkt neben Ihnen hängt das Engelbild Nord."
+      "begleittext": "Von hier sehen Sie die linke Wand der „Bonifatianer Galerie“ im Ganzen. Die goldenen Tafeln erzählen Geschichten von Menschen aus unserer Gemeinde – tippen Sie eine an. Direkt neben Ihnen hängt das Engelbild Nord."
     },
     {
-      "nr": 16, "id": "galerie-nord-nah", "titel": "Bonifatianer-Galerie links, ganz nah",
+      "nr": 16, "id": "galerie-nord-nah", "titel": "Bonifatianer Galerie links, ganz nah",
       "ort": "Oben an der Chortreppe, direkt vor der Wand (+1,50 m)",
       "datei": "Heiligengalerie links nah.jpg",
       "position": { "x": 80.74, "y": 22.94 }, "blickrichtung": 1.5, "boden": 1.5, "kamerahoehe": 1.53,
       "startblick": { "yaw": 0, "pitch": 12 },
       "verbindungen": ["galerie-nord", "hochaltar", "tabernakel", "vor-der-treppe"],
-      "begleittext": "Direkt vor der Wand können Sie die Tafeln der Bonifatianer-Galerie in Ruhe aus der Nähe anschauen. Links neben Ihnen steht die Osterkerze."
+      "begleittext": "Direkt vor der Wand können Sie die Tafeln der Bonifatianer Galerie in Ruhe aus der Nähe anschauen. Links neben Ihnen steht die Osterkerze."
     },
     {
-      "nr": 17, "id": "galerie-sued", "titel": "Bonifatianer-Galerie rechts",
+      "nr": 17, "id": "galerie-sued", "titel": "Bonifatianer Galerie rechts",
       "ort": "Am Engelbild Süd, unten an der Chortreppe",
       "datei": "Heiligengalerie rechts vor Engelbild.jpg",
       "position": { "x": 75.88, "y": 78.73 }, "blickrichtung": -4.02, "kamerahoehe": 1.95,
       "startblick": { "yaw": 0, "pitch": 6 },
       "verbindungen": ["galerie-sued-nah", "vor-der-treppe", "hinter-dem-altar", "nischen-krypta"],
-      "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die große Tafel „Stimmen aus der Gemeinde“ mit kurzen Beiträgen zum Nachlesen. Hinter Ihnen hängt das Engelbild Süd."
+      "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die große Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius – zum Nachlesen einfach antippen. Hinter Ihnen hängt das Engelbild Süd."
     },
     {
-      "nr": 18, "id": "galerie-sued-nah", "titel": "Bonifatianer-Galerie rechts, ganz nah",
+      "nr": 18, "id": "galerie-sued-nah", "titel": "Bonifatianer Galerie rechts, ganz nah",
       "ort": "Oben an der Chortreppe, vor der Marienfigur (+1,50 m)",
       "datei": "Heiligengalerie rechts nah.jpg",
       "position": { "x": 80.79, "y": 77.83 }, "blickrichtung": -4.7, "boden": 1.5, "kamerahoehe": 1.535,
       "startblick": { "yaw": -8, "pitch": 10 },
       "verbindungen": ["galerie-sued", "hochaltar", "tabernakel", "vor-der-treppe"],
-      "begleittext": "Ganz nah an der rechten Wand: Hier steht die Marienfigur, und links daneben hängt die große Tafel „Stimmen aus der Gemeinde“ – tippen Sie sie an, um die Beiträge zu lesen."
+      "begleittext": "Ganz nah an der rechten Wand: Hier steht die Marienfigur, und links daneben hängt die große Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius – tippen Sie sie an, um die Beiträge zu lesen."
     }
   ],
   "infopunkte": [
     { "id": "A", "titel": "Taufstein", "position": { "x": 30.53, "y": 47.15 }, "hoehe": 0.9, "ansichten": { "taufstein": { "yaw": -1, "pitch": -28 }, "reliquie": { "yaw": -105.1, "pitch": -1.8 }, "nischen-krypta": { "yaw": 109.3, "pitch": -2.3 }, "trauer-madonna": { "yaw": 133.5, "pitch": -4.5 }, "marienbild": { "yaw": 176.1, "pitch": -6.7 }, "jona-nischen": { "yaw": -124.2, "pitch": -4.5 } }, "sichtbarVon": ["taufstein", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "reliquie", "jona-nischen", "nischen-krypta", "trauer-madonna", "marienbild"], "text": "Der Taufstein ist so alt wie die Kirche: Villeroy & Boch aus Mettlach hat ihn 1927 gefertigt, zum Teil aus Terrakotta. Er steht gleich am Eingang – denn mit der Taufe beginnt der Weg als Christ.", "mehr": ["Die goldene Halbkugel ruht auf einem Sockel in Kreuzform. Die lateinische Inschrift ist ein Satz aus dem Kolosserbrief: „Mit ihm seid ihr in der Taufe begraben …“ (Kol 2,12). Den Deckel hat der Frankfurter Schlossermeister Müller gemacht.", "Bei der Taufe geht es ums Eintauchen und Wiederauftauchen: das Alte hinter sich lassen und neu anfangen – verbunden mit Jesus. Genau das zeigt auch die Form: Ohne das Kreuz als Sockel gäbe es keine goldene Kugel darüber."], "foto": "/uploads/2023/07/taufstein-0-edited-1-1024x1024.jpg" },
     { "id": "B", "titel": "Mariengemälde", "position": { "x": 30.2, "y": 87.53 }, "hoehe": 2.0, "ansichten": { "mittelgang-empore": { "yaw": 119.7, "pitch": 1.0 }, "trauer-madonna": { "yaw": 57.1, "pitch": 0.9 }, "marienbild": { "yaw": -4.0, "pitch": 2.7 } }, "sichtbarVon": ["mittelgang-pult", "mittelgang-empore", "jona-nischen", "trauer-madonna", "marienbild"], "text": "Dieses farbenprächtige Bild ist rund 300 Jahre alt. Gemalt hat es Jan Kupecký (1667–1740), Hofmaler in Wien und einer der gefragtesten Porträtmaler seiner Zeit. Wie es in unsere Kirche kam, weiß leider niemand mehr.", "mehr": ["Das Jesuskind streckt uns fröhlich die Arme entgegen – schaut man genauer hin, segnet es mit der rechten Hand und hält in der linken eine gläserne Kugel mit Kreuz: ein altes Zeichen dafür, dass ihm die ganze Welt am Herzen liegt.", "Marias rotes Kleid steht für die Liebe, der blaue Mantel für Treue und Glauben. Ihr Blick führt uns zurück zu ihrem Kind."], "foto": "/uploads/2020/05/mariengemaelde-1-1024x671.jpg" },
     { "id": "C", "titel": "Madonna", "position": { "x": 37.43, "y": 86.71 }, "hoehe": 1.6, "ansichten": { "empore": { "yaw": -120.0, "pitch": -27.8 }, "taufstein": { "yaw": 47.6, "pitch": -0.2 }, "marienbild": { "yaw": -52.0, "pitch": -0.3 } }, "sichtbarVon": ["mittelgang-pult", "taufstein", "jona-nischen", "trauer-madonna", "marienbild", "empore"], "text": "Die barocke Holzfigur in der Seitennische stammt aus dem 18. Jahrhundert, vermutlich aus einer Mainzer Werkstatt. Hier zünden jeden Tag Menschen eine Kerze an – für sich selbst oder für jemanden, an den sie denken.", "mehr": ["Unten zeigt der Künstler Maria als Siegerin: Sie steht auf der Weltkugel und der Mondsichel und tritt auf eine Schlange, das Zeichen für das Böse.", "Weiter oben ist davon nichts mehr zu spüren. Kein Schmuck, die Haare schlicht zusammengebunden, den Kopf gesenkt – sie ist vor allem Mutter, die ihrem lebhaften Kind Halt gibt.", "Wer mag, kann hier eine Kerze aufstellen oder ein Anliegen ins Fürbittbuch schreiben. Die Kerze brennt weiter, auch wenn man selbst schon wieder im Alltag ist."], "foto": "/uploads/2020/05/immaculata-barock-1-1024x671.jpg" },
-    { "id": "D", "titel": "Trauernische", "position": { "x": 41.48, "y": 88.34 }, "hoehe": 1.1, "ansichten": { "empore": { "yaw": -132.8, "pitch": -27.5 } }, "sichtbarVon": ["mittelgang-pult", "trauer-madonna", "marienbild", "empore"], "text": null, "foto": null },
-    { "id": "E", "titel": "JONA-Wohnzimmer", "position": { "x": 39.52, "y": 19.64 }, "hoehe": 0.8, "ansichten": { "taufstein": { "yaw": -51.4, "pitch": -5.3 }, "mittelgang-empore": { "yaw": -70.0, "pitch": -7.2 } }, "sichtbarVon": ["taufstein", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "jona-nischen", "trauer-madonna", "marienbild"], "text": null, "foto": null },
+    { "id": "D", "titel": "Trauernische", "position": { "x": 41.48, "y": 88.34 }, "hoehe": 1.1, "ansichten": { "empore": { "yaw": -132.8, "pitch": -27.5 } }, "sichtbarVon": ["mittelgang-pult", "trauer-madonna", "marienbild", "empore"], "text": "„Ich denk an dich“ steht über dieser stillen Ecke. Sie ist für alle da, die einen Menschen vermissen – ganz gleich, ob Sie zur Kirche gehören oder an Gott glauben können.", "mehr": ["Jeder Mensch trauert auf seine eigene Weise. In das blaue Himmelsbuch können Sie den Namen eines Menschen schreiben, der Ihnen fehlt – und wenn Sie mögen, auch, was Sie verbunden hat: ob Freundin oder Bruder, Nachbarin, Kollege oder Mitschülerin.", "Manchmal bleibt etwas ungesagt. Dann können Sie einen Brief schreiben, ihn zukleben und in den Briefkasten der Himmelspost werfen. Gelesen wird diese Post nicht: Sie wird sicher aufbewahrt und am Ende des Jahres im Kirchgarten verbrannt – so geht sie in den Himmel.", {"foto": "/uploads/jubilaeum/rundgang/trauernische-himmelspost.webp", "alt": "Briefumschläge mit dem Stempel „Himmelspost – Ich denke an dich“ in einer Holzschale", "text": "Umschläge für die Himmelspost liegen in der Nische bereit."}, "Und wenn Sie mit jemandem über Ihre Trauer sprechen möchten, der Zeit hat und zuhört: Melden Sie sich gern im Pfarrbüro von Sankt Bonifatius unter 069 695 97 58 50 oder bei der Jugendkirche JONA unter 069 24 75 750."], "foto": "/uploads/jubilaeum/rundgang/trauernische.webp" },
+    { "id": "E", "titel": "JONA-Wohnzimmer", "position": { "x": 39.52, "y": 19.64 }, "hoehe": 0.8, "ansichten": { "jona-nischen": { "yaw": -36.5, "pitch": -13.5 }, "taufstein": { "yaw": -51.4, "pitch": -5.3 }, "mittelgang-empore": { "yaw": -70.0, "pitch": -7.2 } }, "sichtbarVon": ["taufstein", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "jona-nischen", "trauer-madonna", "marienbild"], "text": "Mitten in der Kirche steht ein Sofa: Das ist das Wohnzimmer der Jugendkirche JONA, die in St. Bonifatius zu Hause ist. Und wo man zu Hause ist, braucht es einen gemütlichen Platz.", "mehr": ["Im Regal stehen die Menschen, die JONA gerade mit Leben füllen – und jede und jeder von ihnen hat einen kleinen Gruß zum Mitnehmen dagelassen.", "Über dem Sofa hängt eine Leine mit Sprüchen, die nachdenklich machen oder einfach aufmuntern. Nehmen Sie sich gern einen mit, der zu Ihnen passt.", "Oder Sie setzen sich einfach hin, blättern in der Bibel und kommen einen Moment zur Ruhe – ganz wie zu Hause."], "foto": "/uploads/jubilaeum/rundgang/jona-wohnzimmer.webp" },
     { "id": "F", "titel": "Fenster zum Himmel", "position": { "x": 48.83, "y": 14.86 },
       "ansichten": {
         "empore": { "yaw": 133.1, "pitch": -17.7 }
-      }, "hoehe": 1.6, "sichtbarVon": ["mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "jona-nischen", "nischen-krypta", "trauer-madonna", "empore"], "text": null, "foto": null },
+      }, "hoehe": 1.6, "sichtbarVon": ["mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "jona-nischen", "nischen-krypta", "trauer-madonna", "empore"], "text": "Diese Glasscheibe haben sich Jugendliche der Jugendkirche JONA ausgedacht und selbst aufgebaut. Sie ist wie ein Fenster nach oben: Wer hier etwas aufschreibt, vertraut es Gott an.", "mehr": ["Mit Gott reden ist ein bisschen wie in einer guten Freundschaft: Man erzählt, was einen beschäftigt, bittet um Hilfe, wenn es schwer wird, und sagt Danke für das, was gut ist.", "Gibt es jemanden, der gerade besonders Kraft braucht? Hier können Sie ein paar Worte für diesen Menschen ans Fenster schreiben – oder für sich selbst. So ein Gebet für andere heißt Fürbitte."], "foto": "/uploads/jubilaeum/rundgang/fenster-zum-himmel.webp" },
     { "id": "G", "titel": "Altar", "position": { "x": 59.9, "y": 50.16 }, "hoehe": 1.0, "ansichten": {
         "empore": { "yaw": 173.2, "pitch": -21.9 },
-        "nischen-krypta": { "yaw": -165.2, "pitch": -11.2 }, "mittelgang-empore": { "yaw": 2.8, "pitch": -4.2 }, "reliquie": { "yaw": -166.3, "pitch": -7.4 }, "trauer-madonna": { "yaw": -114.3, "pitch": -3.9 } }, "sichtbarVon": ["mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe", "hochaltar", "tabernakel", "reliquie", "jona-nischen", "nischen-krypta", "trauer-madonna", "marienbild", "empore"], "text": "Der Altar steht nicht vorne, sondern mitten in der Kirche – wie ein großer Tisch, um den sich alle versammeln. Hier feiern wir Eucharistie, das heißt übersetzt „Danksagung“.", "mehr": ["Die Feier geht auf Jesus selbst zurück: Am Abend vor seinem Tod hat er mit seinen Freunden gegessen, Brot und Wein geteilt und gesagt: „Tut dies zu meinem Gedächtnis.“ Daran erinnern wir uns bis heute jeden Sonntag.", "Der Altar ist ein Zeichen für Jesus. In das Holz sind deshalb fünf kleine Kreuze eingebrannt – sie erinnern an seine Wunden am Kreuz."], "foto": "/uploads/2025/06/altar-stbonifatius-1024x1025.jpeg" },
+        "nischen-krypta": { "yaw": -165.2, "pitch": -11.2 }, "mittelgang-empore": { "yaw": 2.8, "pitch": -4.2 }, "reliquie": { "yaw": -166.3, "pitch": -7.4 }, "trauer-madonna": { "yaw": -114.3, "pitch": -3.9 } }, "sichtbarVon": ["mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe", "hochaltar", "tabernakel", "reliquie", "jona-nischen", "nischen-krypta", "trauer-madonna", "marienbild", "empore"], "text": "Der Altar steht nicht vorne, sondern mitten in der Kirche – wie ein großer Tisch, um den sich alle versammeln. Hier feiern wir Eucharistie, das heißt übersetzt „Danksagung“.", "mehr": ["Die Feier geht auf Jesus selbst zurück: Am Abend vor seinem Tod hat er mit seinen Freunden gegessen, Brot und Wein geteilt und gesagt: „Tut dies zu meinem Gedächtnis.“ Daran erinnern wir uns bis heute jeden Sonntag.", "Der Altar ist ein Zeichen für Jesus. In das Holz sind deshalb fünf kleine Kreuze eingebrannt – sie erinnern an seine Wunden am Kreuz.", "Gestaltet hat den Altar der Maler und Bildhauer Hans Rams aus Waldbreitbach – aus dem Holz desselben Baumes wie den Ambo gleich daneben."], "foto": "/uploads/2025/06/altar-stbonifatius-1024x1025.jpeg" },
     { "id": "H", "titel": "Ambo", "position": { "x": 60.4, "y": 58.89 }, "hoehe": 1.2, "ansichten": {
         "empore": { "yaw": -179.3, "pitch": -19.2 },
-        "nischen-krypta": { "yaw": -146.5, "pitch": -11.4 }, "mittelgang-empore": { "yaw": 11.7, "pitch": -3.5 }, "mittelgang-pult": { "yaw": 17.3, "pitch": -5.4 }, "reliquie": { "yaw": -172.6, "pitch": -5.8 }, "hinter-dem-altar": { "yaw": 147.8, "pitch": -10.9 }, "trauer-madonna": { "yaw": -104.2, "pitch": -2.5 } }, "sichtbarVon": ["mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe", "hochaltar", "tabernakel", "reliquie", "jona-nischen", "nischen-krypta", "trauer-madonna", "marienbild", "empore"], "text": null, "foto": null },
+        "nischen-krypta": { "yaw": -146.5, "pitch": -11.4 }, "mittelgang-empore": { "yaw": 11.7, "pitch": -3.5 }, "mittelgang-pult": { "yaw": 17.3, "pitch": -5.4 }, "reliquie": { "yaw": -172.6, "pitch": -5.8 }, "hinter-dem-altar": { "yaw": 147.8, "pitch": -10.9 }, "trauer-madonna": { "yaw": -104.2, "pitch": -2.5 } }, "sichtbarVon": ["mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe", "hochaltar", "tabernakel", "reliquie", "jona-nischen", "nischen-krypta", "trauer-madonna", "marienbild", "empore"], "text": "Vom Ambo werden im Gottesdienst Texte aus der Bibel vorgelesen. Die Geschichten von Jesus erzählen davon, wie Gott ist.", "mehr": ["Ambo und Altar gehören zusammen: Am Ambo wird erzählt und zugehört, am Altar wird miteinander gefeiert und geteilt. Deshalb nennt man den Ambo auch „Tisch des Wortes“ und den Altar „Tisch des Mahles“.", "Beide sind aus dem Holz desselben Baumes gemacht – ein schönes Zeichen dafür, dass Hören und Feiern zusammengehören. Gestaltet hat sie der Maler und Bildhauer Hans Rams aus Waldbreitbach."], "foto": "/uploads/jubilaeum/rundgang/ambo.webp" },
     { "id": "I", "titel": "Bonifatiusreliquie", "position": { "x": 62.04, "y": 10.45 }, "hoehe": 1.2, "ansichten": { "mittelgang-pult": { "yaw": -48.2, "pitch": -0.3 }, "vor-dem-altar": { "yaw": -71.7, "pitch": -1.8 }, "hinter-dem-altar": { "yaw": -115.3, "pitch": -0.6 }, "reliquie": { "yaw": 5.6, "pitch": -12.4 } }, "sichtbarVon": ["mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "reliquie", "empore"], "text": "In dem goldenen Gefäß wird eine Reliquie des heiligen Bonifatius aufbewahrt, nach dem unsere Kirche benannt ist. Der Bischof von Fulda hat sie der Gemeinde 1927 zur Kirchweihe geschenkt.", "mehr": ["Eine Reliquie ist ein Überrest eines Heiligen, etwa ein kleines Stück Knochen oder Stoff. Das kostbare Gefäß hat der Fuldaer Domgoldschmied Wilhelm Rauscher gestaltet.", "Bonifatius, eigentlich Wynfreth, kam um 673 in England zur Welt und zog als Missionar durch das damalige Germanien. Er gründete mehrere Klöster, darunter Fulda, und wird deshalb „Apostel der Deutschen“ genannt. Berühmt ist die Geschichte, wie er bei Geismar die Donar-Eiche fällte – und der befürchtete Zorn des Gottes einfach ausblieb."], "foto": "/uploads/2020/05/reliquie-1-1-1024x671.jpg" },
     { "id": "J", "titel": "Engelbild Nord", "position": { "x": 73.85, "y": 15.99 }, "hoehe": 2.0, "ansichten": { "galerie-nord": { "yaw": -100, "pitch": 7 }, "galerie-nord-nah": { "yaw": -150, "pitch": -17 }, "empore": { "yaw": 157.1, "pitch": -10.3 }, "hinter-dem-altar": { "yaw": -68.5, "pitch": 0.8 } }, "sichtbarVon": ["galerie-nord", "galerie-nord-nah", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe", "hochaltar", "tabernakel", "nischen-krypta", "trauer-madonna", "marienbild", "empore"], "text": "Links und rechts vor dem Chorraum hängen zwei Engelbilder der Frankfurter Malerin Carola Ströter. Sie ist in St. Bonifatius groß geworden und war hier Messdienerin. Nach einer Ausstellung 1997 hat die Gemeinde beide Bilder gekauft.", "mehr": ["Die Engel haben die Form geflügelter Herzen. „Der Engel ist ein Bote Gottes – er begleitet, schützt und stärkt uns“, sagt die Künstlerin. Farben und Linien hat sie bewusst auf diesen Kirchenraum abgestimmt.", "Jedes Bild besteht aus zwei Hälften, einem Diptychon: Jeder ist für sich, aber lebendig wird es erst gemeinsam. Und warum gerade hier? „Hier geht es hinauf, es ist die Schwelle zu einem geheiligten Raum. Wer könnte besser den Weg weisen als Engel?“"], "foto": "/uploads/2020/05/engel-2-1024x723.jpg" },
     { "id": "K", "titel": "Engelbild Süd", "position": { "x": 71.42, "y": 82.98 }, "hoehe": 2.0, "ansichten": { "galerie-sued": { "yaw": 102, "pitch": 2 }, "galerie-sued-nah": { "yaw": 151, "pitch": -15 }, "empore": { "yaw": -166.5, "pitch": -10.3 }, "mittelgang-empore": { "yaw": 23.3, "pitch": 0.3 }, "reliquie": { "yaw": 159.4, "pitch": 0.4 } }, "sichtbarVon": ["galerie-sued", "galerie-sued-nah", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe", "hochaltar", "tabernakel", "reliquie", "jona-nischen", "nischen-krypta", "empore"], "text": "Das Gegenstück auf der Südseite – ebenfalls von Carola Ströter. Golden scheint das Licht durch den Engel hindurch, so beschreibt sie es selbst. Zusammen mit dem Bild gegenüber begleiten die beiden Engel den Weg hinauf in den Chorraum.", "mehr": ["„Ich male oft Paare“, erzählt die Künstlerin. „Jeder existiert für sich in seinem eigenen Raum, aber wirklich lebendig wird der Mensch nur gemeinsam.“ Die Bilder waren keine Auftragsarbeit – sie passen trotzdem so gut hierher, weil dieser Raum sie selbst ihr Leben lang begleitet hat."], "foto": "/uploads/2020/05/engel-5-1024x768.jpg" },
@@ -229,15 +229,16 @@
   ],
   "heiligengalerie": {
     "_hinweis": "Alle Geschichten hängen gesammelt auf einem durchsichtigen Zylinder rund um diese Station (Frank 2026-11-04). knopf = Lage des Knopfs im Grundriss; ring = Unter-/Oberkante des Zylinders in Grad.",
-    "titel": "Bonifatianer-Galerie", "station": "hinter-dem-altar",
+    "titel": "Bonifatianer Galerie", "untertitel": "Lebenslinien in St. Bonifatius", "station": "hinter-dem-altar",
     "knopf": { "x": 74.5, "y": 49.97, "boden": 0.75, "hoehe": 0.35 },
     "ring": { "unten": -22, "oben": 30 }
   },
   "gedenktafeln": {
-    "_hinweis": "Prototyp (Frank 2026-11-05): Geschichten als goldene Tafeln fest an den glatten Chorwänden statt im Zylinder. aktiv = true ersetzt die frühere Zylinder-Galerie. Seit 17.12.2026 heißt die Tafelwand „Bonifatianer-Galerie“ (15.–17.12.2026 „Lebenslinien in St. Bonifatius“, vorher „Heiligengalerie“ – in Testläufen als irritierend empfunden). Wand = Strecke von a nach b im Grundriss (Prozent), Vorderseite links von a→b; boden = Fußbodenhöhe davor in m. Tafel: entlang = Mitte in m ab a, hoehe = Mitte in m über boden. Wände vermessen aus Station 4/5/6/7/11 (Triangulation der Wandkante).",
+    "_hinweis": "Prototyp (Frank 2026-11-05): Geschichten als goldene Tafeln fest an den glatten Chorwänden statt im Zylinder. aktiv = true ersetzt die frühere Zylinder-Galerie. Seit 17.12.2026 heißt die Tafelwand „Bonifatianer Galerie“ mit Untertitel „Lebenslinien in St. Bonifatius“ (15.–16.12. nur „Lebenslinien in St. Bonifatius“) (vorher „Heiligengalerie“ – in Testläufen als irritierend empfunden). Wand = Strecke von a nach b im Grundriss (Prozent), Vorderseite links von a→b; boden = Fußbodenhöhe davor in m. Tafel: entlang = Mitte in m ab a, hoehe = Mitte in m über boden. Wände vermessen aus Station 4/5/6/7/11 (Triangulation der Wandkante).",
     "aktiv": true,
-    "titel": "Bonifatianer-Galerie",
-    "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zur Bonifatianer-Galerie“: Station und Blick (Grad), von dort beide Tafelgruppen im Bild", "station": "galerie-nord-nah", "yaw": 0, "pitch": 12, "hfov": 100 },
+    "titel": "Bonifatianer Galerie",
+    "untertitel": "Lebenslinien in St. Bonifatius",
+    "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zur Bonifatianer Galerie“: Station und Blick (Grad), von dort beide Tafelgruppen im Bild", "station": "galerie-nord-nah", "yaw": 0, "pitch": 12, "hfov": 100 },
     "format": { "breite": 0.55, "hoehe": 0.74 },
     "reichweiteMeter": 45,
     "waende": [
@@ -256,7 +257,7 @@
       "nischen-krypta": { "chor-nord": 1.1, "chor-sued": -3.2 },
       "trauer-madonna": { "chor-nord": 2.6, "chor-sued": -0.6 },
       "marienbild": { "chor-nord": -0.75, "chor-sued": -3.9 },
-      "empore": { "chor-nord": 1.9, "chor-sued": -0.7 }
+      "empore": { "chor-nord": [6.4, -0.13], "chor-sued": [4.03, 0.07] }
     },
     "verdecker": {
       "_hinweis": "Dinge, die von einer Station aus VOR den Tafeln stehen (das Foto kennt keine Tiefe): Umriss in Blickwinkeln [Drehung, Neigung] wie bei Pannellum, abgelesen aus dem Panorama. Dort wird die Tafel-Ebene ausgeschnitten, das echte Objekt aus dem Foto bleibt sichtbar.",
