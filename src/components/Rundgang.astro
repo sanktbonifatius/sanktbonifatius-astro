@@ -1341,7 +1341,15 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     teile.push(el('p', i.text || 'Infotext und Detailfoto folgen.', i.text ? '' : 'astro-rg-platzhalter'));
     if (i.mehr?.length) {
       const d = el('details', '', 'astro-rg-mehr'); d.appendChild(el('summary', 'Mehr erfahren'));
-      i.mehr.forEach((absatz: string) => d.appendChild(el('p', absatz)));
+      // Eintrag in `mehr`: Absatz (Text) oder Foto { "foto", "alt", "text" } zwischen den Absätzen (Frank 2026-12-17)
+      i.mehr.forEach((absatz: any) => {
+        if (typeof absatz === 'string') { d.appendChild(el('p', absatz)); return; }
+        const f = el('figure', '', 'astro-rg-bild');
+        const img = el('img') as HTMLImageElement; img.src = absatz.foto; img.alt = absatz.alt || ''; img.loading = 'lazy';
+        f.appendChild(img);
+        if (absatz.text) f.appendChild(el('figcaption', absatz.text));
+        d.appendChild(f);
+      });
       teile.push(d);
     }
     oeffne(i.titel, teile, 'Infopunkt');
