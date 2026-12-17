@@ -30,7 +30,7 @@
       "verbindungen": [{ "ziel": "taufstein", "yaw": 0, "pitch": -2, "label": "Hinein in die Kirche" }],
       "portalKnoepfe": [
         { "aktion": "fuehrung", "label": "Rundgang starten", "kurz": "Rundgang starten", "yaw": -17, "pitch": -12 },
-        { "aktion": "galerie", "label": "Direkt zu den Lebenslinien", "kurz": "Zu den Lebens\u00adlinien", "yaw": 17, "pitch": -12 }
+        { "aktion": "galerie", "label": "Direkt zur Bonifatianer Galerie", "kurz": "Zur Galerie", "yaw": 17, "pitch": -12 }
       ],
       "begleittext": "Herzlich willkommen in Sankt Bonifatius! Sie stehen vor dem Hauptportal. Gehen Sie einfach hinein – gleich hinter der Tür beginnt der Rundgang am Taufstein."
     },
@@ -168,25 +168,25 @@
       "begleittext": "Zum Schluss der Blick von der Orgelempore: Von hier oben sieht man den ganzen Raum – mit dem Altar in der Mitte und den Stühlen rundherum."
     },
     {
-      "nr": 15, "id": "galerie-nord", "titel": "Lebenslinien links",
+      "nr": 15, "id": "galerie-nord", "titel": "Bonifatianer Galerie links",
       "ort": "Am Engelbild Nord, unten an der Chortreppe",
       "datei": "Heiligengalerie links von Engelbild.jpg",
       "position": { "x": 75.96, "y": 20.3 }, "blickrichtung": 4.1, "kamerahoehe": 1.95,
       "startblick": { "yaw": 0, "pitch": 6 },
       "verbindungen": ["galerie-nord-nah", "vor-der-treppe", "hinter-dem-altar", "reliquie"],
-      "begleittext": "Von hier sehen Sie die linke Wand der „Lebenslinien in St. Bonifatius“ im Ganzen. Die goldenen Tafeln erzählen Geschichten von Menschen aus unserer Gemeinde – tippen Sie eine an. Direkt neben Ihnen hängt das Engelbild Nord."
+      "begleittext": "Von hier sehen Sie die linke Wand der „Bonifatianer Galerie“ im Ganzen. Die goldenen Tafeln erzählen Geschichten von Menschen aus unserer Gemeinde – tippen Sie eine an. Direkt neben Ihnen hängt das Engelbild Nord."
     },
     {
-      "nr": 16, "id": "galerie-nord-nah", "titel": "Lebenslinien links, ganz nah",
+      "nr": 16, "id": "galerie-nord-nah", "titel": "Bonifatianer Galerie links, ganz nah",
       "ort": "Oben an der Chortreppe, direkt vor der Wand (+1,50 m)",
       "datei": "Heiligengalerie links nah.jpg",
       "position": { "x": 80.74, "y": 22.94 }, "blickrichtung": 1.5, "boden": 1.5, "kamerahoehe": 1.53,
       "startblick": { "yaw": 0, "pitch": 12 },
       "verbindungen": ["galerie-nord", "hochaltar", "tabernakel", "vor-der-treppe"],
-      "begleittext": "Direkt vor der Wand können Sie die Tafeln der Lebenslinien in Ruhe aus der Nähe anschauen. Links neben Ihnen steht die Osterkerze."
+      "begleittext": "Direkt vor der Wand können Sie die Tafeln der Bonifatianer Galerie in Ruhe aus der Nähe anschauen. Links neben Ihnen steht die Osterkerze."
     },
     {
-      "nr": 17, "id": "galerie-sued", "titel": "Lebenslinien rechts",
+      "nr": 17, "id": "galerie-sued", "titel": "Bonifatianer Galerie rechts",
       "ort": "Am Engelbild Süd, unten an der Chortreppe",
       "datei": "Heiligengalerie rechts vor Engelbild.jpg",
       "position": { "x": 75.88, "y": 78.73 }, "blickrichtung": -4.02, "kamerahoehe": 1.95,
@@ -195,7 +195,7 @@
       "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die große Tafel „Stimmen aus der Gemeinde“ mit kurzen Beiträgen zum Nachlesen. Hinter Ihnen hängt das Engelbild Süd."
     },
     {
-      "nr": 18, "id": "galerie-sued-nah", "titel": "Lebenslinien rechts, ganz nah",
+      "nr": 18, "id": "galerie-sued-nah", "titel": "Bonifatianer Galerie rechts, ganz nah",
       "ort": "Oben an der Chortreppe, vor der Marienfigur (+1,50 m)",
       "datei": "Heiligengalerie rechts nah.jpg",
       "position": { "x": 80.79, "y": 77.83 }, "blickrichtung": -4.7, "boden": 1.5, "kamerahoehe": 1.535,
@@ -229,15 +229,16 @@
   ],
   "heiligengalerie": {
     "_hinweis": "Alle Geschichten hängen gesammelt auf einem durchsichtigen Zylinder rund um diese Station (Frank 2026-11-04). knopf = Lage des Knopfs im Grundriss; ring = Unter-/Oberkante des Zylinders in Grad.",
-    "titel": "Lebenslinien in St. Bonifatius", "station": "hinter-dem-altar",
+    "titel": "Bonifatianer Galerie", "untertitel": "Lebenslinien in St. Bonifatius", "station": "hinter-dem-altar",
     "knopf": { "x": 74.5, "y": 49.97, "boden": 0.75, "hoehe": 0.35 },
     "ring": { "unten": -22, "oben": 30 }
   },
   "gedenktafeln": {
-    "_hinweis": "Prototyp (Frank 2026-11-05): Geschichten als goldene Tafeln fest an den glatten Chorwänden statt im Zylinder. aktiv = true ersetzt die frühere Zylinder-Galerie. Seit 15.12.2026 heißt die Tafelwand „Lebenslinien in St. Bonifatius“ (vorher „Heiligengalerie“ – in Testläufen als irritierend empfunden). Wand = Strecke von a nach b im Grundriss (Prozent), Vorderseite links von a→b; boden = Fußbodenhöhe davor in m. Tafel: entlang = Mitte in m ab a, hoehe = Mitte in m über boden. Wände vermessen aus Station 4/5/6/7/11 (Triangulation der Wandkante).",
+    "_hinweis": "Prototyp (Frank 2026-11-05): Geschichten als goldene Tafeln fest an den glatten Chorwänden statt im Zylinder. aktiv = true ersetzt die frühere Zylinder-Galerie. Seit 17.12.2026 heißt die Tafelwand „Bonifatianer Galerie“ mit Untertitel „Lebenslinien in St. Bonifatius“ (15.–16.12. nur „Lebenslinien in St. Bonifatius“) (vorher „Heiligengalerie“ – in Testläufen als irritierend empfunden). Wand = Strecke von a nach b im Grundriss (Prozent), Vorderseite links von a→b; boden = Fußbodenhöhe davor in m. Tafel: entlang = Mitte in m ab a, hoehe = Mitte in m über boden. Wände vermessen aus Station 4/5/6/7/11 (Triangulation der Wandkante).",
     "aktiv": true,
-    "titel": "Lebenslinien in St. Bonifatius",
-    "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zu den Lebenslinien“: Station und Blick (Grad), von dort beide Tafelgruppen im Bild", "station": "galerie-nord-nah", "yaw": 0, "pitch": 12, "hfov": 100 },
+    "titel": "Bonifatianer Galerie",
+    "untertitel": "Lebenslinien in St. Bonifatius",
+    "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zur Bonifatianer Galerie“: Station und Blick (Grad), von dort beide Tafelgruppen im Bild", "station": "galerie-nord-nah", "yaw": 0, "pitch": 12, "hfov": 100 },
     "format": { "breite": 0.55, "hoehe": 0.74 },
     "reichweiteMeter": 45,
     "waende": [

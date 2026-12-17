@@ -31,7 +31,7 @@ const geschichtenTitel = TF ? TF.titel : daten.heiligengalerie.titel;
 const geschichtenListe = TF
   ? TF.tafeln.map((t: any) => daten.geschichten.find((g) => g.id === t.geschichte)).filter(Boolean)
   : daten.geschichten;
-// Übersicht „Alle Lebenslinien“: Art der Geschichte, Knopftext und ein kurzer Anlesetext je Karte
+// Übersicht „Bonifatianer Galerie im Überblick“: Art der Geschichte, Knopftext und ein kurzer Anlesetext je Karte
 const MEDIUM_NAME: Record<string, string> = { video: 'Video', audio: 'Tonaufnahme', text: 'Text', foto: 'Fotos' };
 const KNOPF_NAME: Record<string, string> = { video: 'Video ansehen', audio: 'Anhören', text: 'Lesen', sammlung: 'Lesen' };
 // Hinweis „sanktbonifatius.de/meinboni“ in der Einleitung der Sammeltafel als Link (Frank 2026-12-15)
@@ -99,6 +99,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       <li>
         <span class="astro-rg-schritt-bild astro-rg-sb-tafel" aria-hidden="true"><span></span></span>
         <strong>{TF ? TF.titel : daten.heiligengalerie.titel}</strong>
+        {TF?.untertitel && <em class="astro-rg-schritt-unter">{TF.untertitel}</em>}
         {TF
           ? <span>Vorne an den Wänden eine goldene Tafel antippen – Menschen aus unserer Gemeinde erzählen ihre Geschichte von und mit St. Bonifatius.</span>
           : <span>Hinter dem Altar den goldenen Knopf antippen – ringsum erscheinen Geschichten von Menschen aus unserer Gemeinde.</span>}
@@ -114,7 +115,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         {TF?.direkt && (
           <button type="button" class="astro-rg-knopf astro-rg-knopf-gold" id="astro-rg-zur-galerie">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            Direkt zu den Lebenslinien
+            Direkt zur Bonifatianer Galerie
           </button>
         )}
       </div>
@@ -127,7 +128,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         <li>Näher heranholen: mit zwei Fingern im Bild auseinanderziehen, mit dem Mausrad oder mit den Knöpfen + und − oben links.</li>
         <li>Der Knopf mit den vier Ecken oben rechts im Bild schaltet auf Vollbild – noch einmal antippen, und alles ist wieder wie vorher.</li>
         <li>Mit der Tastatur: Pfeiltasten drehen, Plus und Minus zoomen, mit der Tabulatortaste erreichen Sie Pfeile, Punkte und Tafeln.</li>
-        <li>Ganz unten auf dieser Seite stehen alle Orte und alle Lebenslinien noch einmal als Liste zum Aufklappen – zum Lesen oder um direkt dorthin zu springen.</li>
+        <li>Ganz unten auf dieser Seite stehen alle Orte und alle Geschichten der Bonifatianer Galerie noch einmal als Liste zum Aufklappen – zum Lesen oder um direkt dorthin zu springen.</li>
       </ul>
     </details>
   </section>
@@ -262,8 +263,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     <details class="astro-rg-uebersicht">
       <summary>
         <span class="astro-rg-uebersicht-kopf">
-          <h2>Alle Lebenslinien im Überblick</h2>
-          <span class="astro-rg-orte-intro">Die Geschichten von den Tafeln als Liste – zum Lesen, Anschauen oder Anhören.</span>
+          <h2>Bonifatianer Galerie im Überblick</h2>
+          <span class="astro-rg-orte-intro">Lebenslinien in St. Bonifatius: die Geschichten von den Tafeln als Liste – zum Lesen, Anschauen oder Anhören.</span>
         </span>
         <span class="astro-rg-uebersicht-pfeil" aria-hidden="true"></span>
       </summary>
@@ -1214,7 +1215,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   rgViewerEl.addEventListener('keydown', anfangWeg, { once: true });
   // Pannellum meldet beim ersten Laden auch einen „Wechsel“ zur Startstation – nur echte Wechsel zählen
   viewer.on('scenechange', (id: string) => { if (id !== erste) anfangWeg(); });
-  // „Direkt zu den Lebenslinien“: zur Station mit dem besten Blick auf beide Tafelwände springen
+  // „Direkt zur Bonifatianer Galerie“: zur Station mit dem besten Blick auf beide Tafelwände springen
   document.getElementById('astro-rg-zur-galerie')?.addEventListener('click', () => {
     const z = daten.gedenktafeln.direkt;
     anfangWeg();
@@ -1786,6 +1787,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
   .astro-rg-schritte li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
   .astro-rg-schritte strong { font-size: 18px; color: var(--rg-schwarz); margin-top: 4px; }
+  /* Untertitel der Bonifatianer Galerie (Frank 2026-12-17) */
+  .astro-rg-schritte .astro-rg-schritt-unter { margin-top: -6px; font-size: 14px; font-style: italic; color: #6b5a2e; }
   .astro-rg-schritte li > span:not(.astro-rg-schritt-bild) { font-size: 16px; line-height: 1.45; color: #333; max-width: 240px; }
   .astro-rg-schritt-bild { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
   .astro-rg-schritt-bild svg { width: 30px; height: 30px; }
