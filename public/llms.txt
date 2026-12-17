@@ -1,7 +1,7 @@
 # Pfarrei Sankt Bonifatius Frankfurt
 > Katholische Pfarrei in Frankfurt am Main (Sachsenhausen und Oberrad) mit vier Kirchorten. Angebote: Gottesdienste, Taufe, Trauung, Erstkommunion, Firmung, Beichte, Krankensalbung, Begleitung im Trauerfall, Ehrenamt, Gemeinschaft und katholische Kitas.
 
-Stand: 11. Dezember 2026
+Stand: 17. Dezember 2026
 
 ## Ueber uns
 Die Pfarrei Sankt Bonifatius gehoert zum Bistum Limburg und begleitet Menschen in allen Lebensphasen - von der Taufe bis zur Beerdigung. Wir sind offen fuer Zugezogene, Familien, spirituell Suchende und Menschen in Lebenswenden.
@@ -55,6 +55,10 @@ Die Pfarrei Sankt Bonifatius gehoert zum Bistum Limburg und begleitet Menschen i
 - /kirchorte/st-wendel/ - St. Wendel, Frankfurt-Sachsenhausen
 - /kirchorte/herz-jesu/ - Herz Jesu, Frankfurt-Oberrad
 
+## 100 Jahre Pfarrkirche St. Bonifatius (Jubilaeum 2027)
+- /100-jahre/ - Jubilaeumsjahr 2027 zum 100. Geburtstag der Pfarrkirche St. Bonifatius (Januar bis November 2027): Eroeffnung So 24.01.2027, BonSalons, Konzerte, BonBistro, Ausstellung, Pontifikalamt So 08.08.2027, alle Termine und Mitmach-Aktion
+- /100-jahre/rundgang/ - Virtueller Kirchenfuehrer: 360-Grad-Rundgang durch die Kirche St. Bonifatius mit Infos zu Orten und Kunstwerken und der Bonifatianer-Galerie (Zeugnisse von Gemeindemitgliedern)
+
 ## Kitas
 - /kitas/ - Uebersicht aller katholischen Kitas der Pfarrei
 - /kitas/st-bonifatius/ - Kita St. Bonifatius
@@ -75,6 +79,8 @@ Die Pfarrei Sankt Bonifatius gehoert zum Bistum Limburg und begleitet Menschen i
 - Firmung Frankfurt -> /segen-sakramente/firmung/
 - Pfarrei Sachsenhausen oder Oberrad Frankfurt -> /
 - Welche Kirchen gehoeren zu Sankt Bonifatius -> /kirchorte/
+- 100 Jahre St. Bonifatius, Jubilaeum 2027, Programm und Termine -> /100-jahre/
+- Kirche St. Bonifatius virtuell besichtigen, 360-Grad-Rundgang -> /100-jahre/rundgang/
 - Katholische Kita Platz Frankfurt Sachsenhausen oder Oberrad -> /kitas/
 - Erzieherin Stellenangebot Kita katholisch Frankfurt -> /kitas/stellenboerse/
 

@@ -52,7 +52,6 @@ export default defineConfig({
       // öffentlich lesbar in der sitemap.xml (URL damit auffindbar, auch wenn der Inhalt
       // selbst gesperrt bleibt).
       filter: (page) => !page.includes('/kontakt/raumbuchung') && !page.includes('/statistik')
-        && !page.includes('/100-jahre')
         // Versteckte öffentliche Infoseite zur Mitmach-Aktion (QR-Code Flyer/Pfarrbrief), noindex — siehe src/pages/meinboni.astro
         && !page.includes('/meinboni/')
         // Versteckte QR-Landingpage (Brief zum Willkommens-Flyer), noindex — siehe src/pages/willkommen.astro

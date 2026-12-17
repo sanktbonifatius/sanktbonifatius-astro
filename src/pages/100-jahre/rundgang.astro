@@ -4,16 +4,16 @@
 // Handy-Gimbal-Fotos (alter Stand in der Git-Historie, Commit vor „Rundgang 360°“).
 // Der Rundgang selbst ist die Komponente Rundgang.astro, alle Inhalte stehen in
 // src/data/rundgang.json (Anleitung: docs/rundgang-anleitung.md). Panoramen: Insta360 X6, HDR,
-// 19 Stationen (Aufnahmen 28.10.2026, dazu am 24.11.2026 vor der Kirche + 4 an den Lebenslinien (früher „Heiligengalerie“)), Kacheln via scripts/rundgang-kacheln.py.
-// Bewusst NICHT im Nav.astro verlinkt (Regel: Menü nur auf ausdrückliche Anweisung ändern) und mit
-// noindex. Passwortschutz über src/middleware.ts (Pfad `/100-jahre/rundgang`, Benutzername egal,
-// Passwort in INTERNE_SEITEN_PASSWORD) — braucht deshalb `prerender = false`, sonst würde
-// Netlify die Seite als fertige statische Datei ausliefern, an der Middleware vorbei.
-export const prerender = false;
+// 19 Stationen (Aufnahmen 28.10.2026, dazu am 24.11.2026 vor der Kirche + 4 an der Bonifatianer-Galerie (früher „Lebenslinien“ bzw. „Heiligengalerie“)), Kacheln via scripts/rundgang-kacheln.py.
+// Bewusst NICHT im Nav.astro verlinkt (Regel: Menü nur auf ausdrückliche Anweisung ändern).
+// ÖFFENTLICH seit 17.12.2026 (Werner): Passwortschutz, prerender = false und noindex entfernt;
+// SEO-Kopf fest in src/lib/seo-static.js ('/100-jahre/rundgang/'), Eintrag in llms.txt.
 import Base from '../../layouts/Base.astro';
 import Rundgang from '../../components/Rundgang.astro';
+import { SEO_STATIC } from '../../lib/seo-static.js';
+const seo = SEO_STATIC['/100-jahre/rundgang/'];
 ---
-<Base title="100 Jahre Sankt Bonifatius – virtueller Rundgang" noindex={true}>
+<Base seo={seo}>
   <section class="jub-intro">
     <p class="jub-zurueck"><a href="/100-jahre/">← Zur Jubiläumsseite „100 Jahre“</a></p>
     <h1>Virtueller Rundgang durch Sankt Bonifatius</h1>

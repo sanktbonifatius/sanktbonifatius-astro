@@ -1,5 +1,5 @@
 // Passwortschutz für nicht-öffentliche Seiten (Raumbuchung, Download-Statistik,
-// 100 Jahre; Pause für die Seele seit 16.12.2026 öffentlich) + Schlussstrich-Weiterleitung für Function-Seiten (unten).
+// Pause für die Seele seit 16.12.2026, 100 Jahre + Rundgang seit 17.12.2026 öffentlich) + Schlussstrich-Weiterleitung für Function-Seiten (unten).
 // Läuft als Netlify-Function (HTTP-Basic-Auth), NICHT nur clientseitig — dadurch bekommt
 // Google/jeder Crawler ohne Zugangsdaten grundsätzlich nur ein 401, nie den Seiteninhalt.
 // Betroffene Route muss `export const prerender = false` setzen (sonst liefert Netlify die
@@ -14,29 +14,15 @@ import { defineMiddleware } from 'astro:middleware';
 const GESCHUETZTE_PFADE: Record<string, { envVar: string; zusatzEnvVar?: string; benutzername?: string; realm: string }> = {
   '/kontakt/raumbuchung': {
     envVar: 'RAUMBUCHUNG_PASSWORD',
-    // Zusätzlich gilt das gemeinsame interne Passwort (wie Statistik/Jubiläum).
+    // Zusätzlich gilt das gemeinsame interne Passwort (wie Statistik).
     zusatzEnvVar: 'INTERNE_SEITEN_PASSWORD',
     benutzername: 'anfrage',
     realm: 'Raumbuchung Sankt Bonifatius',
   },
   '/statistik': {
-    // Seit 03.10.2026 gemeinsames Passwort mit der Jubiläumsseite, Benutzername egal.
+    // Gemeinsames internes Passwort (INTERNE_SEITEN_PASSWORD), Benutzername egal.
     envVar: 'INTERNE_SEITEN_PASSWORD',
     realm: 'Download-Statistik Sankt Bonifatius',
-  },
-  '/100-jahre': {
-    // Ohne `benutzername`: Benutzername wird ignoriert, nur das Passwort zählt.
-    envVar: 'INTERNE_SEITEN_PASSWORD',
-    // Vorübergehendes ZWEITES Passwort (04.10.2026), damit Werner die Seite einer Gruppe zeigen kann,
-    // ohne das interne Passwort herauszugeben. Gilt NUR für diese Seite (nicht für /rundgang, Statistik
-    // usw.). Zurückziehen: Variable in Netlify löschen (kein Code nötig) — ist sie nicht gesetzt, wird
-    // sie ignoriert.
-    zusatzEnvVar: 'JUBILAEUM_GRUPPE_PASSWORD',
-    realm: '100 Jahre Sankt Bonifatius',
-  },
-  '/100-jahre/rundgang': {
-    envVar: 'INTERNE_SEITEN_PASSWORD',
-    realm: '100 Jahre Sankt Bonifatius (Prototyp)',
   },
 };
 

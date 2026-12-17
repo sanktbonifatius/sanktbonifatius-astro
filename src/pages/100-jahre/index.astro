@@ -6,21 +6,15 @@
 // lib/seo-static.js (Handbuch 1e).
 //
 // ADRESSE: /100-jahre/ (Kurz-Adresse /100/ in public/_redirects). Der virtuelle Rundgang ist
-// Unterseite /100-jahre/rundgang/ (src/pages/100-jahre/rundgang.astro, Prototyp mit eigenem Passwortschutz).
+// Unterseite /100-jahre/rundgang/ (src/pages/100-jahre/rundgang.astro, seit 17.12.2026 ebenfalls öffentlich).
 //
-// PASSWORTSCHUTZ (Werner, 03.10.2026): HTTP-Basic-Auth über src/middleware.ts (Benutzername
-// egal, Passwort in Env INTERNE_SEITEN_PASSWORD — lokal .env, produktiv Netlify). Dafür ist
-// `prerender = false` zwingend (sonst liefert Netlify die Seite an der Middleware vorbei aus).
-// Zum Freischalten: Eintrag '/100-jahre' in middleware.ts entfernen, prerender-Zeile löschen.
-//
-// STATUS: noch NICHT öffentlich beworben — noindex, nicht in Sitemap, robots-Disallow, nicht im
-// Nav (Regel: Menü nur auf Werners Freigabe). Zum Freischalten: `noindex` an <Base> entfernen,
-// Filter in astro.config.mjs (/100-jahre/ ohne Rundgang) + Disallow in robots.txt zurücknehmen, llms.txt-Zeile ergänzen.
+// STATUS: ÖFFENTLICH seit 17.12.2026 (Werner): Passwortschutz (middleware.ts), prerender = false,
+// noindex, Sitemap-Filter und robots-Disallow entfernt, Eintrag in llms.txt. Weiterhin NICHT im
+// Nav (Regel: Menü nur auf Werners ausdrückliche Freigabe).
 //
 // PFLEGE: Alle Inhalte stehen als Arrays hier im Frontmatter — Programmblöcke `bloecke` (Items mit `href` = Link; Items ohne Datum
 // zeigen „Termin folgt"; neue Items einfach ergänzen), Downloads (`pdf` setzen = Button statt „erscheint …"). Hero-Foto: public/uploads/2027/jubilaeum/hero-1927.webp
 // (historisches Foto 1927). PDFs liegen lokal unter public/uploads/2027/jubilaeum/ (Handbuch 1g).
-export const prerender = false;
 
 import Base from '../../layouts/Base.astro';
 import JubHero from '../../components/JubHero.astro';
@@ -59,7 +53,7 @@ const sparten = [
     vorschau: [
       { wann: 'Do 25.02.2027', was: 'BonSalon: 100 Jahre St. Bonifatius in Frankfurt-Sachsenhausen' },
       { wann: 'Di 13.04.2027', was: 'Sofagespräch: Zeitzeugen erzählen' },
-      { wann: 'Di 08.06.2027', was: 'BonSalon: Bonifatius – Ein Angelsachse als Apostel der Deutschen' },
+      { wann: 'Di 08.06.2027', was: 'BonSalon: Mehr als die Axt an der Donareiche: Bonifatius neu entdeckt' },
     ],
     fakten: ['BonSalon Do 25.02.2027', 'Sofagespräch Di 13.04.2027', 'BonSalon Di 08.06.2027'],
     items: [
@@ -70,9 +64,9 @@ const sparten = [
           'Diesen Fragen geht der aus unserer Pfarrei stammende Kirchenhistoriker Prof. Dr. Martin Belz (Universität Osnabrück) in seinem Vortrag nach.',
         ] },
       { datum: 'Di 13.04.2027', zeit: '19:30 Uhr', ort: 'Kirche St. Bonifatius', von: '2027-04-13', kurz: 'Di 13.04.', ueb: 'Sofagespräch: Zeitzeugen erzählen', titel: 'Sofagespräch. Zeitzeugen erzählen', text: 'Pfr. Werner Otto lädt Menschen verschiedener Generationen ein, die in St. Bonifatius für ihr Leben und ihren Glauben wichtige Erfahrungen gemacht haben, zu erzählen – auf dem Sofa in der Kirche.' },
-      { datum: 'Di 08.06.2027', zeit: '19:30 Uhr', ort: 'Kleiner Pfarrsaal', titel: 'BonSalon: Bonifatius – Ein Angelsachse als Apostel der Deutschen', von: '2027-06-08', kurz: 'Di 08.06.', ueb: 'BonSalon: Ein Angelsachse als Apostel der Deutschen',
+      { datum: 'Di 08.06.2027', zeit: '19:30 Uhr', ort: 'Kleiner Pfarrsaal', titel: 'BonSalon: Mehr als die Axt an der Donareiche: Bonifatius neu entdeckt', von: '2027-06-08', kurz: 'Di 08.06.', ueb: 'BonSalon: Bonifatius neu entdeckt',
         text: [
-          '„St. Bonifatius – immer noch aktuell?“ Mehr als die Axt an der Donareiche: Zum 100-jährigen Jubiläum blicken wir auf den gelehrten Mönch, Missionar und Bischof aus Südengland als selbstbewussten Organisator, Netzwerker und Reformer – den idealen Patron einer Gemeinde in den Aufbrüchen der Weimarer Demokratie. Prof. Niccolò Steiner SJ stellt diese schillernde Figur vor und spricht mit Pfr. Werner Otto darüber, was der Heilige den heutigen „Bonifatianern“ zu sagen hätte.',
+          'Zum 100-jährigen Jubiläum blicken wir auf den gelehrten Mönch, Missionar und Bischof aus Südengland als selbstbewussten Organisator, Netzwerker und Reformer – den idealen Patron einer Gemeinde in den Aufbrüchen der Weimarer Demokratie. Prof. Niccolò Steiner SJ stellt diese schillernde Figur in seinem Vortrag vor und fragt, was der Heilige den heutigen „Bonifatianern“ zu sagen hat.',
         ] },
     ] },
   { id: 'mitmachen', kurz: 'Mitmachen', slot: 'mitmachen', items: [] },
@@ -134,7 +128,7 @@ const sparten = [
       { datum: 'So 20.06.2027', zeit: '11 Uhr', titel: 'Familiengottesdienst mit dem Kindergarten: Bonifatius-Musical', von: '2027-06-20', kurz: 'So 20.06.', ueb: 'Bonifatius-Musical (Kindergarten)', text: 'Aufführung des Bonifatius-Musicals im Gottesdienst mit dem Kindergarten.' },
     ] },
   { id: 'entdecken', kurz: 'Kirche entdecken', label: 'Entdecken', titel: 'Die Kirche mit neuen Augen',
-    teaser: 'Unsere Pfarrkirche mit neuen Augen: In der Kirche zeigt eine Ausstellung mit Zeitstrahl und historischen Bildern ein bewegtes Jahrhundert. Und unser Virtueller Kirchenführer zeigt Ihre Kirche aus ganz neuen Blickwinkeln, mit Infos zu Orten und Kunstwerken, der Schatzkammer und den „Lebenslinien in St. Bonifatius“ mit Texten und Videos von Gemeindemitgliedern. Er ist schon zur Hälfte begehbar und wird laufend erweitert.',
+    teaser: 'Unsere Pfarrkirche mit neuen Augen: In der Kirche zeigt eine Ausstellung mit Zeitstrahl und historischen Bildern ein bewegtes Jahrhundert. Und unser Virtueller Kirchenführer zeigt Ihre Kirche aus ganz neuen Blickwinkeln, mit Infos zu Orten und Kunstwerken, der Schatzkammer und der Bonifatianer-Galerie mit beeindruckenden Zeugnissen von Gemeindemitgliedern. Er ist schon zur Hälfte begehbar und wird laufend erweitert.',
     fotos: [{ src: IMG + 'kirchenfuehrer.webp', alt: 'Blick in das Kirchenschiff von St. Bonifatius: weit geschwungene graue Gewölbebögen, in der Mitte ein Kronleuchter, vorn der Altarraum', h: 1062, pos: '50% 60%' }],
     vorschau: [
       { wann: 'ab Ende Januar 2027', was: 'Ausstellung in der Kirche' },
@@ -169,7 +163,7 @@ const downloads = [
 ];
 
 ---
-<Base seo={seo} noindex={true}>
+<Base seo={seo}>
   <div class="astro-jub">
     <JubHero />
     <JubIntro />
