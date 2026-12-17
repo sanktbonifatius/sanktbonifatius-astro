@@ -57,6 +57,8 @@ const kartePos = (p: any) => ({
   left: ((p.y - AS.y0) / (AS.y1 - AS.y0)) * 100,
   top: 100 - ((p.x - AS.x0) / (AS.x1 - AS.x0)) * 100,
 });
+// Schatzkammer: erste (einzige) Galerie in `galerien`
+const SK = (daten as any).galerien?.find((g: any) => g.id === 'schatzkammer');
 const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 ---
 <link rel="stylesheet" href="/vendor/pannellum/pannellum.css" />
@@ -151,6 +153,39 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       <button type="button" id="astro-rg-hg-zu"><span class="astro-rg-hg-lang">Galerie schließen</span><span class="astro-rg-hg-kurz">Schließen</span></button>
       <button type="button" id="astro-rg-hg-rechts" aria-label="Zur nächsten Geschichte drehen">→</button>
     </div>
+
+    <!-- Schatzkammer (Frank 2026-12-17): Knopf auf der Tür der Südsakristei → Türflügel öffnen sich,
+         dahinter Vitrinen-Ansicht über dem ganzen Panorama; beim Zurück schließen sich die Flügel wieder. -->
+    {SK && (
+      <div class="astro-rg-sk" id="astro-rg-sk" role="dialog" aria-modal="true" aria-labelledby="astro-rg-sk-titel" hidden>
+        <div class="astro-rg-sk-kammer">
+          <div class="astro-rg-sk-kopf">
+            <div>
+              <p class="astro-rg-sk-vorzeile">{SK.vorzeile}</p>
+              <h2 id="astro-rg-sk-titel">{SK.untertitel || SK.titel}</h2>
+            </div>
+            <button type="button" class="astro-rg-sk-zu" id="astro-rg-sk-zu">
+              <span aria-hidden="true">✕</span> <span class="astro-rg-sk-lang">Zurück in die Kirche</span><span class="astro-rg-sk-kurz">Zurück</span>
+            </button>
+          </div>
+          <div class="astro-rg-sk-mitte">
+            <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-l" id="astro-rg-sk-vor" aria-label="Voriges Stück">‹</button>
+            <div class="astro-rg-sk-vitrine"><img id="astro-rg-sk-bild" alt="" /></div>
+            <div class="astro-rg-sk-text" id="astro-rg-sk-text" aria-live="polite"></div>
+            <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-r" id="astro-rg-sk-nach" aria-label="Nächstes Stück">›</button>
+          </div>
+          <div class="astro-rg-sk-reihe" id="astro-rg-sk-reihe" role="group" aria-label="Alle Stücke der Schatzkammer">
+            {SK.objekte.map((o: any, i: number) => (
+              <button type="button" class="astro-rg-sk-fach" data-nr={i} aria-label={o.titel}>
+                <img src={o.foto} alt="" loading="lazy" />
+                <span>{o.titel}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="astro-rg-sk-tuer" aria-hidden="true"><span class="astro-rg-sk-fluegel astro-rg-sk-fluegel-l"></span><span class="astro-rg-sk-fluegel astro-rg-sk-fluegel-r"></span></div>
+      </div>
+    )}
 
     <div class="astro-rg-werkzeuge">
       <button type="button" class="astro-rg-rund" id="astro-rg-karte-knopf" aria-expanded="false" aria-controls="astro-rg-karte" title="Grundriss">
@@ -284,6 +319,31 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         ))}
       </ol>
     </details>
+
+    {SK && (
+      <details class="astro-rg-uebersicht">
+        <summary>
+          <span class="astro-rg-uebersicht-kopf">
+            <h2>Schatzkammer im Überblick</h2>
+            <span class="astro-rg-orte-intro">{SK.untertitel}: alle Stücke als Liste – zum Lesen oder um sie in der Schatzkammer anzusehen.</span>
+          </span>
+          <span class="astro-rg-uebersicht-pfeil" aria-hidden="true"></span>
+        </summary>
+        <ol class="astro-rg-orte-liste astro-rg-sk-liste">
+          {SK.objekte.map((o: any, i: number) => (
+            <li class="astro-rg-ort-karte">
+              <img src={o.foto} alt="" loading="lazy" width="480" height="600" />
+              <div class="astro-rg-ort-text">
+                <h3>{o.titel}</h3>
+                <p class="astro-rg-ort-lage">{o.art}</p>
+                <p>{o.text}</p>
+                <button type="button" class="astro-rg-knopf" data-schatz={i}>In der Schatzkammer ansehen</button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
   </div>
 
   <dialog class="astro-rg-dialog" id="astro-rg-dialog" aria-labelledby="astro-rg-dialog-titel">
@@ -348,6 +408,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2" fill="currentColor"/><path d="M17 10l4-2v8l-4-2z" fill="currentColor"/></svg>',
     audio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="currentColor"/></svg>',
     text: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    schatz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3z M3 10l2-5h14l2 5 M10 14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     galerie: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   };
   ICON.foto = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="currentColor"/><circle cx="12" cy="12.5" r="3.4" fill="#c5a55a"/><path d="M8 6l1.5-2h5L16 6z" fill="currentColor"/></svg>';
@@ -435,7 +496,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       liste.push({
         yaw: gal.yaw, pitch: gal.pitch, type: 'custom', cssClass: 'astro-rg-hs-info',
         createTooltipFunc: (div: HTMLElement) =>
-          knopf(div, 'astro-rg-galerie',`${ICON.galerie}<span>${gal.titel}</span>`, `${gal.titel} öffnen`, () => zeigeGalerie(gal)),
+          knopf(div, 'astro-rg-sk-knopf', `${ICON.schatz}<span>${gal.titel}</span>`, `${gal.titel} öffnen`, () => oeffneSchatzkammer(gal), 0, '1'),
       });
     }
     // Knöpfe auf den Portalflügeln vor der Kirche (Frank 2026-11-24)
@@ -1462,23 +1523,93 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     huelle.append(box, hinweis);
     return huelle;
   }
-  function zeigeGalerie(gal: any) {
-    const raster = el('div', '', 'astro-rg-galerie');
-    gal.objekte.forEach((o: any) => {
-      const b = el('button', '', 'astro-rg-galerie-objekt') as HTMLButtonElement;
-      b.type = 'button';
-      const img = el('img') as HTMLImageElement; img.src = o.foto; img.alt = '';
-      b.append(img, el('span', o.titel));
-      b.addEventListener('click', () => {
-        const zurueck = el('button', '← Zurück zur Übersicht', 'astro-rg-knopf') as HTMLButtonElement;
-        zurueck.type = 'button';
-        zurueck.addEventListener('click', () => zeigeGalerie(gal));
-        const bild = el('img') as HTMLImageElement; bild.src = o.foto; bild.alt = o.titel; bild.className = 'astro-rg-galerie-gross';
-        oeffne(o.titel, [bild, el('p', o.text, 'astro-rg-platzhalter'), zurueck], gal.titel);
-      });
-      raster.appendChild(b);
+  // ---------- Schatzkammer (Frank 2026-12-17) ----------
+  // Türflügel öffnen sich über dem Panorama, dahinter eine Vitrine je Stück; „Zurück in die Kirche“ schließt die Flügel wieder.
+  const sk = document.getElementById('astro-rg-sk');
+  const skDaten = daten.galerien?.find((g: any) => g.id === 'schatzkammer');
+  let skNr = 0, skOffen = false, skZuletzt: HTMLElement | null = null;
+  const skFluegel = () => sk!.querySelectorAll<HTMLElement>('.astro-rg-sk-fluegel');
+  function skZeige(n: number) {
+    if (!sk || !skDaten) return;
+    const L = skDaten.objekte.length;
+    skNr = (n + L) % L;
+    const o = skDaten.objekte[skNr];
+    const bild = document.getElementById('astro-rg-sk-bild') as HTMLImageElement;
+    bild.classList.add('astro-rg-sk-wechsel');
+    setTimeout(() => { bild.src = o.foto; bild.alt = o.titel; bild.classList.remove('astro-rg-sk-wechsel'); }, 160);
+    const text = document.getElementById('astro-rg-sk-text')!;
+    text.replaceChildren(el('h3', o.titel));
+    if (o.art) text.appendChild(el('p', o.art, 'astro-rg-sk-art'));
+    text.appendChild(el('p', o.text));
+    if (o.mehr?.length) {
+      const d = el('details', '', 'astro-rg-sk-mehr'); d.appendChild(el('summary', 'Mehr erfahren'));
+      o.mehr.forEach((absatz: string) => d.appendChild(el('p', absatz)));
+      text.appendChild(d);
+    }
+    text.scrollTop = 0;
+    sk.querySelectorAll<HTMLButtonElement>('.astro-rg-sk-fach').forEach((f, i) => f.setAttribute('aria-pressed', String(i === skNr)));
+  }
+  function oeffneSchatzkammer(gal: any, nr = 0) {
+    if (!sk || skOffen) return;
+    skOffen = true; skZuletzt = document.activeElement as HTMLElement;
+    skZeige(nr);
+    const fl = skFluegel();
+    fl.forEach((f) => (f.style.transition = 'none'));
+    sk.classList.remove('astro-rg-sk-offen');
+    sk.hidden = false; sk.classList.add('astro-rg-sk-tuer-an');
+    void sk.offsetWidth;
+    fl.forEach((f) => (f.style.transition = ''));
+    requestAnimationFrame(() => sk.classList.add('astro-rg-sk-offen'));
+    setTimeout(() => sk.classList.remove('astro-rg-sk-tuer-an'), 1200);
+    (document.getElementById('astro-rg-sk-zu') as HTMLButtonElement).focus({ preventScroll: true });
+  }
+  function schliesseSchatzkammer(sofort = false) {
+    if (!sk || !skOffen) return;
+    skOffen = false;
+    const fertig = () => { sk.hidden = true; sk.classList.remove('astro-rg-sk-tuer-an', 'astro-rg-sk-offen', 'astro-rg-sk-zu-blende'); skZuletzt?.focus?.({ preventScroll: true }); };
+    if (sofort) return fertig();
+    // Flügel stehen offen → zuschwingen lassen, dann ausblenden
+    const fl = skFluegel();
+    fl.forEach((f) => (f.style.transition = 'none'));
+    sk.classList.add('astro-rg-sk-tuer-an', 'astro-rg-sk-offen');
+    void sk.offsetWidth;
+    fl.forEach((f) => (f.style.transition = ''));
+    requestAnimationFrame(() => sk.classList.remove('astro-rg-sk-offen'));
+    setTimeout(() => { sk.classList.add('astro-rg-sk-zu-blende'); setTimeout(fertig, 450); }, 1150);
+  }
+  if (sk && skDaten) {
+    document.getElementById('astro-rg-sk-zu')!.addEventListener('click', () => schliesseSchatzkammer());
+    document.getElementById('astro-rg-sk-vor')!.addEventListener('click', () => skZeige(skNr - 1));
+    document.getElementById('astro-rg-sk-nach')!.addEventListener('click', () => skZeige(skNr + 1));
+    sk.querySelectorAll<HTMLButtonElement>('.astro-rg-sk-fach').forEach((f) => f.addEventListener('click', () => skZeige(Number(f.dataset.nr))));
+    // Tastatur: Esc schließt, Pfeile blättern; nichts davon an Pannellum durchreichen
+    sk.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); schliesseSchatzkammer(); }
+      else if (e.key === 'ArrowLeft' && !(e.target as HTMLElement).closest('summary')) skZeige(skNr - 1);
+      else if (e.key === 'ArrowRight' && !(e.target as HTMLElement).closest('summary')) skZeige(skNr + 1);
+      e.stopPropagation();
     });
-    oeffne(gal.titel, [el('p', gal.hinweis), raster]);
+    // Wischen auf dem Handy
+    let x0: number | null = null;
+    sk.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    sk.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) skZeige(skNr + (dx < 0 ? 1 : -1));
+    });
+    ['pointerdown', 'mousedown', 'wheel'].forEach((t) => sk.addEventListener(t, (e) => e.stopPropagation()));
+    viewer.on('scenechange', () => schliesseSchatzkammer(true));
+    // „In der Schatzkammer ansehen“ aus der Übersicht: erst zur Station vor der Tür, dann öffnen
+    document.querySelectorAll<HTMLButtonElement>('button[data-schatz]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const nr = Number(b.dataset.schatz);
+        buehne.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (viewer.getScene() === skDaten.station) { viewer.lookAt(skDaten.pitch, skDaten.yaw, 100); oeffneSchatzkammer(skDaten, nr); return; }
+        const nachLaden = () => { viewer.off('load', nachLaden); setTimeout(() => oeffneSchatzkammer(skDaten, nr), 300); };
+        viewer.on('load', nachLaden);
+        viewer.loadScene(skDaten.station, skDaten.pitch, skDaten.yaw, 100);
+      }),
+    );
   }
 
   // ---------- Mini-Anleitungen „Zeigen, wie es geht“ (RundgangDemo.astro) ----------
@@ -1591,10 +1722,75 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-weg .astro-rg-hs-label { background: #fff; }
   .astro-rg-weg:focus-visible { outline: none; }
 
-  .astro-rg-galerie { display: inline-flex; align-items: center; gap: 6px; transform: translate(-50%, -50%); white-space: nowrap; padding: 8px 14px 8px 10px;
-    border-radius: 999px; border: 2px solid #fff; background: var(--rg-rot); color: #fff; font-weight: 700; font-size: 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
-  .astro-rg-galerie svg { width: 18px; height: 18px; }
-  .astro-rg-galerie:hover, .astro-rg-galerie:focus-visible { background: #b80015; outline: none; transform: translate(-50%, -50%) scale(1.06); }
+  /* Schatzkammer-Knopf auf der Tür der Südsakristei: gold wie die Bonifatianer Galerie, pulsiert leicht (Frank 2026-12-17) */
+  .astro-rg-sk-knopf { display: inline-flex; align-items: center; gap: 7px; transform: translate(-50%, -50%); white-space: nowrap; padding: 9px 16px 9px 11px;
+    border-radius: 999px; border: 2px solid #fff; background: linear-gradient(135deg, #d9bd74, #a8873c); color: #2a1d05; font-weight: 700; font-size: 15px;
+    animation: astro-rg-sk-puls 2.4s infinite; }
+  .astro-rg-sk-knopf svg { width: 20px; height: 20px; }
+  .astro-rg-sk-knopf:hover, .astro-rg-sk-knopf:focus-visible { outline: none; transform: translate(-50%, -50%) scale(1.06); }
+  @keyframes astro-rg-sk-puls {
+    0% { box-shadow: 0 0 0 0 rgba(230, 207, 143, 0.75), 0 3px 12px rgba(0, 0, 0, 0.45); }
+    70% { box-shadow: 0 0 0 16px rgba(230, 207, 143, 0), 0 3px 12px rgba(0, 0, 0, 0.45); }
+    100% { box-shadow: 0 0 0 0 rgba(230, 207, 143, 0), 0 3px 12px rgba(0, 0, 0, 0.45); }
+  }
+  @media (prefers-reduced-motion: reduce) { .astro-rg-sk-knopf { animation: none; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45); } }
+
+  /* Schatzkammer: Vitrinen-Ansicht über dem Panorama, mit Türflügeln */
+  .astro-rg-sk { position: absolute; inset: 0; z-index: 20; color: #f3ead6; }
+  .astro-rg-sk[hidden] { display: none; }
+  .astro-rg-sk-kammer { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    background: radial-gradient(ellipse 50% 60% at 33% 45%, rgba(230, 207, 143, 0.2), transparent 70%), radial-gradient(ellipse at center, #2b2118 0%, #120d09 70%, #070504 100%); }
+  .astro-rg-sk-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 20px 0; }
+  .astro-rg-sk-vorzeile { margin: 0; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rg-gold); font-size: 12px; font-weight: 700; }
+  .astro-rg-sk-kopf h2 { margin: 2px 0 0; font: 700 clamp(19px, 2.6vw, 26px)/1.2 'Playfair Display', serif; color: #fff; }
+  .astro-rg-sk-zu { flex: none; display: inline-flex; gap: 6px; align-items: center; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
+    border-radius: 999px; padding: 9px 16px; font: 600 14px 'Source Sans 3', sans-serif; cursor: pointer; }
+  .astro-rg-sk-zu:hover, .astro-rg-sk-zu:focus-visible { background: rgba(255, 255, 255, 0.2); outline: none; }
+  .astro-rg-sk-kurz { display: none; }
+  .astro-rg-sk-mitte { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: 8px 70px; min-height: 0; }
+  .astro-rg-sk-vitrine { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .astro-rg-sk-vitrine img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; margin: 0; transition: opacity 0.3s;
+    -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 60%, transparent 100%); }
+  .astro-rg-sk-vitrine img.astro-rg-sk-wechsel { opacity: 0; }
+  .astro-rg-sk-text { max-height: 100%; overflow: auto; padding-right: 6px; }
+  .astro-rg-sk-text h3 { margin: 0 0 4px; font: 700 clamp(22px, 3vw, 30px)/1.2 'Playfair Display', serif; color: #fff; }
+  .astro-rg-sk-text p { margin: 0 0 12px; line-height: 1.55; font-size: 16.5px; color: #e9e0cc; }
+  .astro-rg-sk-text .astro-rg-sk-art { color: #e6cf8f; font-size: 14px; margin-bottom: 14px; }
+  .astro-rg-sk-mehr { border-top: 1px solid rgba(197, 165, 90, 0.35); padding-top: 10px; }
+  .astro-rg-sk-mehr summary { cursor: pointer; color: #e6cf8f; font-weight: 700; margin-bottom: 8px; }
+  .astro-rg-sk-pfeil { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+  .astro-rg-sk-pfeil:hover, .astro-rg-sk-pfeil:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
+  .astro-rg-sk-pfeil-l { left: 12px; } .astro-rg-sk-pfeil-r { right: 12px; }
+  .astro-rg-sk-reihe { display: flex; justify-content: center; gap: 12px; padding: 8px 16px 30px; overflow-x: auto; }
+  .astro-rg-sk-fach { position: relative; flex: none; width: 70px; height: 86px; padding: 0; border-radius: 6px; border: 2px solid rgba(197, 165, 90, 0.35); background: #000;
+    cursor: pointer; opacity: 0.6; transition: opacity 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .astro-rg-sk-fach img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; margin: 0; }
+  .astro-rg-sk-fach span { position: absolute; left: -10px; right: -10px; top: calc(100% + 3px); font-size: 11px; text-align: center; color: #cbbf9f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .astro-rg-sk-fach[aria-pressed='true'], .astro-rg-sk-fach:hover, .astro-rg-sk-fach:focus-visible { opacity: 1; border-color: #e6cf8f; outline: none; }
+  .astro-rg-sk-fach[aria-pressed='true'] { box-shadow: 0 0 14px rgba(230, 207, 143, 0.45); }
+  /* Türflügel: liegen über der Kammer, schwingen beim Öffnen nach außen und beim Zurück wieder zu */
+  .astro-rg-sk-tuer { position: absolute; inset: 0; display: none; perspective: 1400px; pointer-events: none; transition: opacity 0.45s; }
+  .astro-rg-sk-tuer-an .astro-rg-sk-tuer { display: block; }
+  .astro-rg-sk-zu-blende .astro-rg-sk-kammer { visibility: hidden; }
+  .astro-rg-sk-zu-blende .astro-rg-sk-tuer { opacity: 0; }
+  .astro-rg-sk-fluegel { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #3b2414, #5a3720 50%, #3b2414); border: 3px solid #2a170b;
+    transition: transform 1.1s cubic-bezier(0.6, 0.05, 0.3, 1); }
+  .astro-rg-sk-fluegel::after { content: ''; position: absolute; inset: 8%; border: 2px solid rgba(197, 165, 90, 0.35); border-radius: 4px; }
+  .astro-rg-sk-fluegel-l { left: 0; transform-origin: left center; }
+  .astro-rg-sk-fluegel-r { right: 0; transform-origin: right center; }
+  .astro-rg-sk-offen .astro-rg-sk-fluegel-l { transform: rotateY(-100deg); }
+  .astro-rg-sk-offen .astro-rg-sk-fluegel-r { transform: rotateY(100deg); }
+  @media (prefers-reduced-motion: reduce) { .astro-rg-sk-fluegel { transition-duration: 0.01s; } }
+  @media (max-width: 760px) {
+    .astro-rg-sk-kopf { padding: 12px 14px 0; }
+    .astro-rg-sk-lang { display: none; } .astro-rg-sk-kurz { display: inline; }
+    .astro-rg-sk-mitte { grid-template-columns: 1fr; grid-template-rows: minmax(110px, 38%) minmax(0, 1fr); gap: 10px; padding: 6px 16px; }
+    .astro-rg-sk-pfeil { display: none; }
+    .astro-rg-sk-text p { font-size: 15.5px; }
+    .astro-rg-sk-reihe { justify-content: flex-start; gap: 10px; padding: 6px 14px 24px; }
+    .astro-rg-sk-fach { width: 54px; height: 66px; }
+  }
 
   .astro-rg-info { position: relative; transform: translate(-50%, -50%); width: calc(38px * var(--rg-gross, 1)); height: calc(38px * var(--rg-gross, 1)); border-radius: 50%; padding: 0;
     border: max(1.5px, calc(3px * var(--rg-gross, 1))) solid #fff; background: var(--rg-rot); color: #fff; font: 700 calc(20px * var(--rg-gross, 1))/1 Georgia, serif;
@@ -1919,11 +2115,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-zitat { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.45; }
   .astro-rg-dialog-vorzeile { margin: 0 0 4px; color: var(--rg-rot); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
   .astro-rg-platzhalter { color: #6b6b6b; font-style: italic; }
-  .astro-rg-galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin-top: 12px; }
-  .astro-rg-galerie-objekt { border: 1px solid #ddd; border-radius: 8px; background: var(--rg-creme); padding: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: 600 14px 'Source Sans 3', sans-serif; }
-  .astro-rg-galerie-objekt img { aspect-ratio: 3 / 4; object-fit: cover; margin: 0; }
-  .astro-rg-galerie-objekt:hover, .astro-rg-galerie-objekt:focus-visible { border-color: var(--rg-rot); outline: none; }
-  .astro-rg-galerie-gross { max-height: 50vh; object-fit: contain; }
   .astro-rg-dialog-box > div > img { max-height: 45vh; object-fit: contain; background: var(--rg-creme); }
   .astro-rg-mehr { margin-top: 4px; border-top: 1px solid #e5e0d8; padding-top: 10px; }
   .astro-rg-mehr p { margin: 10px 0 0; }
@@ -1933,7 +2124,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   @media (max-width: 640px) {
     .astro-rg { padding: 0 12px; }
     .astro-rg .astro-rg-viewer { height: 68vh; }
-    .astro-rg-galerie { font-size: 13px; padding: 7px 12px 7px 8px; }
+    .astro-rg-sk-knopf { font-size: 13px; padding: 7px 12px 7px 9px; }
     .astro-rg-portrait { width: calc(52px * var(--rg-gross, 1)); height: calc(52px * var(--rg-gross, 1)); }
     .astro-rg-punkt { width: 20px; height: 20px; font-size: 10px; border-width: 1.5px; }
     .astro-rg-karte { padding: 10px; }

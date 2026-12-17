@@ -330,13 +330,21 @@
   ],
   "galerien": [
     {
-      "id": "schatzkammer", "titel": "Schatzkammer", "station": "tabernakel", "yaw": -73, "pitch": 2,
-      "hinweis": "Die Vasa Sacra unserer Pfarrei. Erläuterungen folgen.",
+      "id": "schatzkammer", "titel": "Schatzkammer", "station": "tabernakel", "yaw": -74.5, "pitch": -9,
+      "_hinweis": "Knopf auf der Tür der Südsakristei. Öffnet die Schatzkammer als Vitrinen-Ansicht über dem Panorama (Frank 2026-12-17). Fotos sind vorerst Platzhalter.",
+      "untertitel": "Die heiligen Gefäße von St. Bonifatius",
+      "vorzeile": "Schatzkammer · Vasa Sacra",
+      "hinweis": "Kelch, Monstranz und andere kostbare Gefäße für den Gottesdienst – Vasa Sacra, „heilige Gefäße“. Viele davon sind Geschenke aus der Gemeinde.",
       "objekte": [
-        { "titel": "Altarkreuz", "foto": "/uploads/jubilaeum/vasa-kreuz.jpg", "text": "Erläuterung folgt." },
-        { "titel": "Monstranz", "foto": "/uploads/jubilaeum/vasa-monstranz.jpg", "text": "Erläuterung folgt." },
-        { "titel": "Kelch", "foto": "/uploads/jubilaeum/vasa-kelch.jpg", "text": "Erläuterung folgt." },
-        { "titel": "Ziborium", "foto": "/uploads/jubilaeum/vasa-ziborium.jpg", "text": "Erläuterung folgt." }
+        { "id": "festtagsmonstranz", "titel": "Festtagsmonstranz", "art": "Goldschmied Karl Borromäus Berthold, Frankfurt · um 1927", "foto": "/uploads/jubilaeum/schatzkammer/monstranz.webp",
+          "text": "In der Monstranz wird an hohen Feiertagen die gewandelte Hostie gezeigt, damit alle sie sehen können. Unsere Festtagsmonstranz ist ein kleines Gesamtkunstwerk aus Silber, Elfenbein und Edelsteinen.",
+          "mehr": ["Bezahlt wurde sie aus Silber und Edelsteinen, die Menschen aus der Gemeinde über Jahre gespendet oder vererbt hatten – allen voran Cornelia Höster und Georg Anton Günther. In der Mitte sitzt ein kleines Gehäuse aus Silber und Elfenbein, umgeben von einem doppelten Strahlenkranz.", "Die Eichenblätter erinnern an Bonifatius, der der Legende nach die Donar-Eiche fällte. Amethyste schmücken Kreuz, Knauf und Fuß."] },
+        { "id": "kelch", "titel": "Kelch", "art": "Vasa Sacra", "foto": "/uploads/jubilaeum/schatzkammer/kelch.webp",
+          "text": "Im Kelch wird bei der Eucharistiefeier der Wein gereicht. Er erinnert an den Becher, den Jesus beim letzten Abendmahl mit seinen Freunden geteilt hat." },
+        { "id": "ziborium", "titel": "Ziborium", "art": "Vasa Sacra", "foto": "/uploads/jubilaeum/schatzkammer/ziborium.webp",
+          "text": "Im Ziborium, einem Gefäß mit Deckel, werden die Hostien aufbewahrt und bei der Kommunion ausgeteilt." },
+        { "id": "altarkreuz", "titel": "Altarkreuz", "art": "Vasa Sacra", "foto": "/uploads/jubilaeum/schatzkammer/kreuz.webp",
+          "text": "Das Kreuz auf oder neben dem Altar erinnert in jedem Gottesdienst an Jesus, der gestorben und auferstanden ist." }
       ]
     }
   ]
