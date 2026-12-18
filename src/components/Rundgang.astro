@@ -33,6 +33,11 @@ const geschichtenListe = TF
   : daten.geschichten;
 // Übersicht „Bonifatianer Galerie im Überblick“: Art der Geschichte, Knopftext und ein kurzer Anlesetext je Karte
 const MEDIUM_NAME: Record<string, string> = { video: 'Video', audio: 'Tonaufnahme', text: 'Text', foto: 'Fotos' };
+// Strahlenkranz-Zeichen für Schatzkammer-Stücke ohne Foto (z. B. Monstranz) – 24 Strahlen, abwechselnd lang/kurz
+const STRAHLEN_D = Array.from({ length: 24 }, (_, k) => {
+  const w = (k * 15 * Math.PI) / 180, r2 = k % 2 ? 40 : 46, f = (r: number) => `${(50 + r * Math.cos(w)).toFixed(1)} ${(50 + r * Math.sin(w)).toFixed(1)}`;
+  return `M${f(24)}L${f(r2)}`;
+}).join('');
 const KNOPF_NAME: Record<string, string> = { video: 'Video ansehen', audio: 'Anhören', text: 'Lesen', sammlung: 'Lesen' };
 // Hinweis „sanktbonifatius.de/meinboni“ in der Einleitung der Sammeltafel als Link (Frank 2026-12-15)
 const MEINBONI = 'sanktbonifatius.de/meinboni';
@@ -170,14 +175,14 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
           </div>
           <div class="astro-rg-sk-mitte">
             <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-l" id="astro-rg-sk-vor" aria-label="Voriges Stück">‹</button>
-            <div class="astro-rg-sk-vitrine"><img id="astro-rg-sk-bild" alt="" /><span class="astro-rg-sk-ohnefoto" id="astro-rg-sk-ohnefoto" hidden>Foto folgt</span></div>
+            <div class="astro-rg-sk-vitrine"><img id="astro-rg-sk-bild" alt="" /><span class="astro-rg-sk-ohnefoto" id="astro-rg-sk-ohnefoto" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></div>
             <div class="astro-rg-sk-text" id="astro-rg-sk-text" aria-live="polite"></div>
             <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-r" id="astro-rg-sk-nach" aria-label="Nächstes Stück">›</button>
           </div>
-          <div class="astro-rg-sk-reihe" id="astro-rg-sk-reihe" role="group" aria-label="Alle Stücke der Schatzkammer">
+          <div class="astro-rg-sk-reihe" id="astro-rg-sk-reihe" role="group" aria-label="Stücke der Schatzkammer">
             {SK.objekte.map((o: any, i: number) => (
-              <button type="button" class="astro-rg-sk-fach" data-nr={i} aria-label={o.titel || `Stück ${i + 1} von ${SK.objekte.length}`}>
-                {o.foto ? <img src={o.foto} alt="" loading="lazy" /> : <b class="astro-rg-sk-fach-leer" aria-hidden="true">Foto folgt</b>}
+              <button type="button" class="astro-rg-sk-fach" data-nr={i} aria-label={o.titel || `Stück ${i + 1}`}>
+                {o.foto ? <img src={o.foto} alt="" loading="lazy" /> : <b class="astro-rg-sk-fach-leer" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></b>}
                 {o.titel && <span>{o.titel}</span>}
               </button>
             ))}
@@ -283,7 +288,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
             )}
             {(infoProStation[s.id].length > 0 || geschichtenHier(s)) && (
               <ul class="astro-rg-ort-details" aria-labelledby={`astro-rg-details-${s.id}`}>
-                {infoProStation[s.id].map((i) => <li>{i.titel}{!i.text && <em> – Infotext folgt</em>}</li>)}
+                {infoProStation[s.id].map((i) => <li>{i.titel}</li>)}
                 {geschichtenHier(s) && <li>{geschichtenTitel}: {geschichtenListe.length} Geschichten</li>}
               </ul>
             )}
@@ -325,7 +330,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         <summary>
           <span class="astro-rg-uebersicht-kopf">
             <h2>Schatzkammer im Überblick</h2>
-            <span class="astro-rg-orte-intro">{SK.untertitel}: alle Stücke als Liste – zum Lesen oder um sie in der Schatzkammer anzusehen.</span>
+            <span class="astro-rg-orte-intro">{SK.untertitel}: die Stücke als Liste – zum Lesen oder um sie in der Schatzkammer anzusehen.</span>
           </span>
           <span class="astro-rg-uebersicht-pfeil" aria-hidden="true"></span>
         </summary>
@@ -338,11 +343,11 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         <ol class="astro-rg-orte-liste astro-rg-sk-liste">
           {SK.objekte.map((o: any, i: number) => (
             <li class="astro-rg-ort-karte">
-              {o.foto ? <img src={o.foto} alt="" loading="lazy" width="480" height="600" /> : <span class="astro-rg-sk-liste-leer" aria-hidden="true">Foto folgt</span>}
+              {o.foto && <img src={o.foto} alt="" loading="lazy" width="480" height="600" />}
               <div class="astro-rg-ort-text">
                 {o.titel && <h3>{o.titel}</h3>}
                 {o.art && <p class="astro-rg-ort-lage">{o.art}</p>}
-                <p>{o.text || 'Mehr zu diesem Stück ergänzen wir, sobald wir es wissen.'}</p>
+                {o.text && <p>{o.text}</p>}
                 <button type="button" class="astro-rg-knopf" data-schatz={i}>In der Schatzkammer ansehen</button>
               </div>
             </li>
@@ -831,7 +836,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         el.classList.add('astro-rg-tafel-leer');
         el.tabIndex = -1;
         el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = '<span class="astro-rg-tafel-bild"></span><span class="astro-rg-tafel-titel">Weitere Geschichten folgen</span>';
+        el.innerHTML = '<span class="astro-rg-tafel-bild"></span><span class="astro-rg-tafel-titel"></span>';
       }
       const tafel: Tafel = { g, wand: w, mitte: [cx, cy, cz], n, el, stufe: 0, punkte, kanten, schatten,
         seiten: tho / tbr, mass: tbr / GT.format.breite, w: 0, h: 0 };
@@ -1475,7 +1480,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       liste(st.text).forEach((a: string) => d.appendChild(el('p', a)));
       teile.push(d);
     });
-    if (g.medium === 'audio' && g.datei && !g.abschrift) teile.push(el('p', 'Der Wortlaut zum Nachlesen folgt.', 'astro-rg-platzhalter'));
     if (g.abschrift) {
       const d = el('details', '', 'astro-rg-mehr'); d.appendChild(el('summary', 'Zum Nachlesen: alles, was gesagt wird'));
       liste(g.abschrift).forEach((absatz: string) => d.appendChild(el('p', absatz)));
@@ -1547,7 +1551,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     bild.classList.add('astro-rg-sk-wechsel');
     const ohneFoto = document.getElementById('astro-rg-sk-ohnefoto')!;
     setTimeout(() => {
-      // Stück ohne Foto (z. B. Monstranz, Foto folgt): Platzhalter statt Bild
+      // Stück ohne Foto (z. B. Monstranz): Strahlenkranz-Zeichen statt Bild, ohne Ankündigung
       bild.hidden = !o.foto; ohneFoto.hidden = !!o.foto;
       if (o.foto) { bild.src = o.foto; bild.alt = o.titel || `Gefäß aus der Schatzkammer, Stück ${skNr + 1}`; }
       bild.classList.remove('astro-rg-sk-wechsel');
@@ -1564,8 +1568,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     // Stücke ohne gesicherte Bezeichnung bleiben vorerst ohne Titel (Frank 18.12.2026)
     if (o.titel) text.appendChild(el('h3', o.titel));
     if (o.art) text.appendChild(el('p', o.art, 'astro-rg-sk-art'));
-    // Stücke ohne Erklärung (Infos werden noch gesammelt): nur Betrachtung, mit kurzem Hinweis
-    text.appendChild(o.text ? el('p', o.text) : el('p', 'Mehr zu diesem Stück ergänzen wir, sobald wir es wissen.', 'astro-rg-sk-folgt'));
+    // Stücke ohne Erklärung: nur Betrachtung, ohne Ankündigung (Frank 18.12.2026: Ergänzungen kommen unangekündigt)
+    if (o.text) text.appendChild(el('p', o.text));
     if (o.mehr?.length) {
       const d = el('details', '', 'astro-rg-sk-mehr'); d.appendChild(el('summary', 'Mehr erfahren'));
       o.mehr.forEach((absatz: string) => d.appendChild(el('p', absatz)));
@@ -1778,13 +1782,12 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 60%, transparent 100%); }
   .astro-rg-sk-vitrine img.astro-rg-sk-wechsel { opacity: 0; }
   .astro-rg-sk-vitrine img[hidden] { display: none; }
-  .astro-rg-sk-ohnefoto { display: grid; place-items: center; width: min(70%, 320px); aspect-ratio: 2 / 3; border: 2px dashed rgba(197, 165, 90, 0.45); border-radius: 8px;
-    color: #cbbf9f; font: italic 600 18px 'Source Sans 3', sans-serif; letter-spacing: 0.04em; }
+  .astro-rg-sk-ohnefoto { display: grid; place-items: center; width: min(60%, 260px); aspect-ratio: 1; color: rgba(230, 207, 143, 0.75); }
+  .astro-rg-sk-ohnefoto svg { width: 100%; height: 100%; }
   .astro-rg-sk-ohnefoto[hidden] { display: none; }
   .astro-rg-sk-einfuehrung { border: 1px solid rgba(197, 165, 90, 0.4); background: rgba(197, 165, 90, 0.08); border-radius: 8px; padding: 14px 16px 4px; margin-bottom: 18px; }
   .astro-rg-sk-einfuehrung h4 { margin: 0 0 8px; color: #e6cf8f; font: 700 17px/1.3 'Playfair Display', serif; }
   .astro-rg-sk-text .astro-rg-sk-einfuehrung p { font-size: 15px; margin-bottom: 10px; }
-  .astro-rg-sk-text .astro-rg-sk-folgt { color: #b9ad8f; font-style: italic; font-size: 15px; }
   .astro-rg-sk-text { max-height: 100%; overflow: auto; padding-right: 6px; }
   .astro-rg-sk-text h3 { margin: 0 0 4px; font: 700 clamp(22px, 3vw, 30px)/1.2 'Playfair Display', serif; color: #fff; }
   .astro-rg-sk-text p { margin: 0 0 12px; line-height: 1.55; font-size: 16.5px; color: #e9e0cc; }
@@ -1799,7 +1802,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-sk-fach { position: relative; flex: none; width: 70px; height: 86px; padding: 0; border-radius: 6px; border: 2px solid rgba(197, 165, 90, 0.35); background: #000;
     cursor: pointer; opacity: 0.6; transition: opacity 0.2s, border-color 0.2s, box-shadow 0.2s; }
   .astro-rg-sk-fach img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; margin: 0; }
-  .astro-rg-sk-fach-leer { background: #2a2116; display: grid; place-items: center; height: 100%; font-size: 10px; font-weight: 600; color: #cbbf9f; text-align: center; line-height: 1.2; padding: 4px; }
+  .astro-rg-sk-fach-leer { background: #2a2116; display: grid; place-items: center; height: 100%; padding: 12px; color: #e6cf8f; }
+  .astro-rg-sk-fach-leer svg { width: 100%; height: 100%; }
   .astro-rg-sk-fach span { position: absolute; left: -10px; right: -10px; top: calc(100% + 3px); font-size: 11px; text-align: center; color: #cbbf9f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .astro-rg-sk-fach[aria-pressed='true'], .astro-rg-sk-fach:hover, .astro-rg-sk-fach:focus-visible { opacity: 1; border-color: #e6cf8f; outline: none; }
   .astro-rg-sk-fach[aria-pressed='true'] { box-shadow: 0 0 14px rgba(230, 207, 143, 0.45); }
@@ -2095,7 +2099,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-lebenslinien .astro-rg-ll-ohnebild { aspect-ratio: 1 / 1; }
   /* Schatzkammer-Übersicht: Gefäße stehen hochkant, daher 3:4 statt 8:5 (Frank 18.12.2026) */
   .astro-rg-sk-liste .astro-rg-ort-karte img { aspect-ratio: 3 / 4; }
-  .astro-rg-sk-liste-leer { display: grid; place-items: center; aspect-ratio: 3 / 4; background: #ece4d2; color: #8a7a55; font: italic 600 18px 'Source Sans 3', sans-serif; }
   .astro-rg-sk-liste-intro { max-width: 760px; margin: 0 0 20px; padding: 16px 20px 6px; background: var(--rg-creme); border-left: 4px solid var(--rg-gold); border-radius: 6px; }
   .astro-rg-sk-liste-intro h3 { margin: 0 0 8px; font-size: 18px; }
   .astro-rg-sk-liste-intro p { margin: 0 0 10px; line-height: 1.55; }
