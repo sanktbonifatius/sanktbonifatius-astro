@@ -176,9 +176,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
           </div>
           <div class="astro-rg-sk-reihe" id="astro-rg-sk-reihe" role="group" aria-label="Alle Stücke der Schatzkammer">
             {SK.objekte.map((o: any, i: number) => (
-              <button type="button" class="astro-rg-sk-fach" data-nr={i} aria-label={o.titel}>
+              <button type="button" class="astro-rg-sk-fach" data-nr={i} aria-label={o.titel || `Stück ${i + 1} von ${SK.objekte.length}`}>
                 {o.foto ? <img src={o.foto} alt="" loading="lazy" /> : <b class="astro-rg-sk-fach-leer" aria-hidden="true">Foto folgt</b>}
-                <span>{o.titel}</span>
+                {o.titel && <span>{o.titel}</span>}
               </button>
             ))}
           </div>
@@ -340,7 +340,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
             <li class="astro-rg-ort-karte">
               {o.foto ? <img src={o.foto} alt="" loading="lazy" width="480" height="600" /> : <span class="astro-rg-sk-liste-leer" aria-hidden="true">Foto folgt</span>}
               <div class="astro-rg-ort-text">
-                <h3>{o.titel}</h3>
+                {o.titel && <h3>{o.titel}</h3>}
                 {o.art && <p class="astro-rg-ort-lage">{o.art}</p>}
                 <p>{o.text || 'Mehr zu diesem Stück ergänzen wir, sobald wir es wissen.'}</p>
                 <button type="button" class="astro-rg-knopf" data-schatz={i}>In der Schatzkammer ansehen</button>
@@ -1549,7 +1549,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     setTimeout(() => {
       // Stück ohne Foto (z. B. Monstranz, Foto folgt): Platzhalter statt Bild
       bild.hidden = !o.foto; ohneFoto.hidden = !!o.foto;
-      if (o.foto) { bild.src = o.foto; bild.alt = o.titel; }
+      if (o.foto) { bild.src = o.foto; bild.alt = o.titel || `Gefäß aus der Schatzkammer, Stück ${skNr + 1}`; }
       bild.classList.remove('astro-rg-sk-wechsel');
     }, 160);
     const text = document.getElementById('astro-rg-sk-text')!;
@@ -1561,7 +1561,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       skDaten.einfuehrung.text.forEach((t: string) => ein.appendChild(el('p', t)));
       text.appendChild(ein);
     }
-    text.appendChild(el('h3', o.titel));
+    // Stücke ohne gesicherte Bezeichnung bleiben vorerst ohne Titel (Frank 18.12.2026)
+    if (o.titel) text.appendChild(el('h3', o.titel));
     if (o.art) text.appendChild(el('p', o.art, 'astro-rg-sk-art'));
     // Stücke ohne Erklärung (Infos werden noch gesammelt): nur Betrachtung, mit kurzem Hinweis
     text.appendChild(o.text ? el('p', o.text) : el('p', 'Mehr zu diesem Stück ergänzen wir, sobald wir es wissen.', 'astro-rg-sk-folgt'));

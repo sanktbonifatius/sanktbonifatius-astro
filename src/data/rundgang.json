@@ -348,33 +348,28 @@
         "titel": "Vasa sacra – die heiligen Gefäße",
         "text": [
           "„Vasa sacra“ ist Latein und heißt „heilige Gefäße“. Gemeint sind die Gefäße, in denen im Gottesdienst Brot und Wein bereitet, ausgeteilt und aufbewahrt werden: der Kelch für den Wein, Hostienschale und Ziborium für das Brot und die Monstranz, in der die Hostie an Festtagen gezeigt wird.",
-          "Weil sie für den Kern der Messe gebraucht werden, sind sie meist aus edlem Metall gefertigt und innen vergoldet und werden besonders sorgfältig behandelt. Hinter vielen Stücken steckt eine eigene Geschichte – die zu unseren Gefäßen tragen wir nach und nach zusammen."
+          "Weil sie für den Kern der Messe gebraucht werden, sind sie meist aus edlem Metall gefertigt und innen vergoldet und werden besonders sorgfältig behandelt. Hinter vielen Stücken steckt eine eigene Geschichte."
         ]
       },
       "objekte": [
         {
           "id": "kelch-gotisch",
-          "titel": "Kelch",
           "foto": "/uploads/jubilaeum/schatzkammer/kelch-gotisch.webp"
         },
         {
           "id": "schale-aehren",
-          "titel": "Schale mit Ährenmotiv",
           "foto": "/uploads/jubilaeum/schatzkammer/schale-modern.webp"
         },
         {
           "id": "ziborium-kreuz",
-          "titel": "Ziborium mit Kreuz",
           "foto": "/uploads/jubilaeum/schatzkammer/ziborium-kreuzknauf.webp"
         },
         {
           "id": "ziborium-kristall",
-          "titel": "Ziborium mit Kristall",
           "foto": "/uploads/jubilaeum/schatzkammer/ziborium-kristallknauf.webp"
         },
         {
           "id": "hostienschale-deckel",
-          "titel": "Hostienschale mit Deckel",
           "foto": "/uploads/jubilaeum/schatzkammer/hostienschale-deckel.webp"
         },
         {
