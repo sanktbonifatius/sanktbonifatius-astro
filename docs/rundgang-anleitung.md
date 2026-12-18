@@ -151,7 +151,7 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Damit sind beide Wände voll. Ausprobiert und
   verworfen: eine Spalte rechts neben der Marienfigur (rechts beginnt an Station 18 der Pfeiler, von 6/7 aus
   schiebt sich die Figur vor die Tafeln).
-- Eine Tafel **ohne `geschichte`** bleibt als leere Messingplatte mit der Gravur „Weitere Geschichten folgen“
+- Eine Tafel **ohne `geschichte`** bleibt als leere Messingplatte mit der Gravur (leere Gravur, seit 18.12.2026 ohne „Weitere Geschichten folgen“)
   hängen (nicht anklickbar, nicht in der Liste). So bleibt die Wand gefüllt, bis weitere Beiträge kommen.
 - Für jede Geschichte auf einer Tafel ein **`tafelbild`** anlegen: Hochformat 480 × 600 px als WebP,
   Gesicht mittig (ovales Medaillon). Ohne `tafelbild` wird das kleine `vorschaubild` genommen, ohne beides
@@ -201,7 +201,7 @@ nur über den Rundgang bzw. den Link zu finden). Muster für ein Video:
   Beitrag selbst in normaler Schrift.
 - `stimmen`: mehrere Personen in einem Beitrag, je `{ "name", "text" }` (Beispiel: Familie Lehrnbecher-Lanzeni).
 - Ton: `"medium": "audio"`, `datei` = M4A (`afconvert -f m4af -d aac -b 64000 -c 1 ein.wav aus.m4a`, 1¾ Minuten
-  ≈ 0,9 MB). Solange `abschrift` fehlt, steht „Der Wortlaut zum Nachlesen folgt.“ darunter. Abschreiben kann Claude
+  ≈ 0,9 MB). Solange `abschrift` fehlt, steht nichts darunter (seit 18.12.2026 keine Ankündigungen mehr, siehe Schatzkammer). Abschreiben kann Claude
   Ton nicht selbst (macOS lässt die Spracherkennung aus dem Terminal nicht zu) – mit Superwhisper abschreiben.
 - Gruppenfotos passen schlecht ins ovale Medaillon (Köpfe am Rand werden abgeschnitten): dann für die Tafel ein
   Foto mit wenigen, mittig stehenden Gesichtern nehmen.
@@ -325,9 +325,11 @@ Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wis
   hochkant zugeschnitten, ca. 880 × 1200 px (Dateinamen nach Augenschein: kelch-gotisch, schale-modern,
   ziborium-kreuzknauf, ziborium-kristallknauf, hostienschale-deckel). **Frank 18.12.: vorerst KEINE Bezeichnungen** –
   `titel` weglassen (kein Titel in Vitrine, Fach und Übersicht; Screenreader hören „Stück N von M“). Zu diesen
-  Stücken gibt es noch **keine Informationen**: `text` weglassen, dann erscheint „Mehr zu diesem Stück ergänzen wir, sobald
-  wir es wissen.“ Festtagsmonstranz mit Text (Festschrift S. 39 f.), aber **ohne `foto`** → Vitrine, Fach und
-  Übersicht zeigen „Foto folgt“. Alte Platzhalter (kelch/kreuz/monstranz/ziborium.webp) entfernt.
+  Stücken gibt es noch **keine Informationen**: `text` weglassen, dann steht nur das Foto da. Festtagsmonstranz mit
+  Text (Festschrift S. 39 f.), aber **ohne `foto`** → Vitrine und Fach zeigen ein goldenes Strahlenkranz-Zeichen, die
+  Übersicht nur den Text. **Grundregel (Frank 18.12.2026): nichts ankündigen** – keine Sätze wie „folgt“, „ergänzen
+  wir“, „nach und nach“, und keine Angabe, ob die Sammlung vollständig ist („alle Stücke“, „Stück 2 von 6“).
+  Ergänzungen kommen einfach unangekündigt dazu. Alte Platzhalter (kelch/kreuz/monstranz/ziborium.webp) entfernt.
 - `einfuehrung` (`titel` + `text` als Absatzliste): allgemeine Info „Vasa sacra – die heiligen Gefäße“. Erscheint
   in der Vitrine über dem **ersten** Stück (also gleich beim Öffnen) und oben in der Übersicht.
 - Übersichtskarten zeigen die Fotos im Format 3 : 4 (die Gefäße stehen hochkant).
