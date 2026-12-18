@@ -143,6 +143,12 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   das echte Objekt aus dem Foto bleibt sichtbar, Klicks darauf öffnen keine Tafel. Bisher: Lesepult am
   Chorraum (Stationen 1–5, 10–13), Osterkerze (Empore), an Station 9 Pfeiler, Osterkerze und Vorhang.
   Ausmessen: Ausschnitt des Panoramas mit Gradraster erzeugen, Ecken des Objekts ablesen.
+- **Belegung seit 18.12.2026:** Nordwand voll (4 × 2 Tafeln, zuletzt Norbert unten rechts). An der Südwand hängt
+  zusätzlich zur Sammeltafel eine Spalte mit zwei Einzeltafeln **rechts neben der Marienfigur** (`entlang` 0,75,
+  `hoehe` 2,6 / 1,48 – dieselben Reihenhöhen wie links): Mechthild oben, Luitgard unten. Weiter nach rechts geht es
+  nicht (an Station 18 beginnt dort der graue Pfeiler), weiter nach links auch nicht (von den Stationen 6 und 7 aus
+  schiebt sich die Figur sonst vor die Tafeln, weil sie vor der Wand steht). Damit sind beide Wände voll – für
+  weitere Beiträge braucht es eine neue Idee (z. B. Sammeltafel verkleinern oder weitere Wandfläche).
 - Eine Tafel **ohne `geschichte`** bleibt als leere Messingplatte mit der Gravur „Weitere Geschichten folgen“
   hängen (nicht anklickbar, nicht in der Liste). So bleibt die Wand gefüllt, bis weitere Beiträge kommen.
 - Für jede Geschichte auf einer Tafel ein **`tafelbild`** anlegen: Hochformat 480 × 600 px als WebP,
@@ -164,6 +170,13 @@ nur über den Rundgang bzw. den Link zu finden). Muster für ein Video:
 }
 ```
 
+- **Hochkant-Videos (YouTube-Shorts):** `"hochformat": true` setzen. Das Fenster zeigt den Player dann im Format
+  9 : 16 (höchstens 70 % der Bildschirmhöhe), `poster` entsprechend 540 × 960 WebP aus dem Hochkant-Vorschaubild
+  `https://i.ytimg.com/vi/<ID>/oar2.jpg` (1080 × 1920). Die Video-ID ist der Teil nach `shorts/`.
+- **Untertitel auslesen:** Im eingebauten Browser die Seite `youtube.com/watch?v=<ID>` öffnen, Untertitel einschalten
+  (bei Videos ohne eigene Untertitel die automatischen: `setOption('captions','track',{languageCode:'de',kind:'asr'})`),
+  dann per `seekTo` in kleinen Schritten durchgehen und `.ytp-caption-segment` lesen. Automatische Untertitel sind
+  fehlerhaft (Namen, Fachwörter) – unsichere Stellen beim Glätten markieren und gegenhören lassen.
 - **Keine Jahreszahlen** auf Tafeln und im Fenster (Frank, 15.12.2026): Feld `jahr` weglassen.
 - `youtube` = Video-ID (der Teil nach `youtu.be/`). **Zwei-Klick-Lösung:** Im Fenster steht zuerst nur das
   lokale `poster` (16:9, 960 × 540 WebP) mit dem Knopf „Video abspielen“ und einem Datenschutzhinweis; erst
