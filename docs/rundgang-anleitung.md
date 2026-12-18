@@ -321,9 +321,15 @@ Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wis
 - Ein Stück in `objekte`: `titel`, `art` (Herkunft/Jahr, goldene Zeile), `foto`, `text`, optional `mehr`
   (Liste von Absätzen). Reihenfolge der Liste = Reihenfolge in der Vitrine.
 - Fotos unter `public/uploads/jubilaeum/schatzkammer/` als WebP (ca. 800 px breit, hochkant wirkt am besten).
-- **Stand 17.12.:** Fotos sind Platzhalter (alte Vasa-Fotos). Das Monstranz-Foto zeigt eine schlichte moderne
-  Monstranz, der Text beschreibt aber die Festtagsmonstranz von 1927 (Festschrift S. 39 f.) – eigenes Foto folgt.
-  Texte zu Kelch, Ziborium und Altarkreuz sind vorläufig.
+- **Stand 18.12.2026:** Echte Fotos von Frank (`Inputs/Rundgang-Panoramen/Bilder Vasa sacra`, DSC06514–06528),
+  hochkant zugeschnitten, ca. 880 × 1200 px: Kelch (gotische Form), Schale mit Ährenmotiv, Ziborium mit Kreuz,
+  Ziborium mit Kristall, Hostienschale mit Deckel – Titel vorläufig von Claude nach Augenschein. Zu diesen Stücken
+  gibt es noch **keine Informationen**: `text` weglassen, dann erscheint „Mehr zu diesem Stück ergänzen wir, sobald
+  wir es wissen.“ Festtagsmonstranz mit Text (Festschrift S. 39 f.), aber **ohne `foto`** → Vitrine, Fach und
+  Übersicht zeigen „Foto folgt“. Alte Platzhalter (kelch/kreuz/monstranz/ziborium.webp) entfernt.
+- `einfuehrung` (`titel` + `text` als Absatzliste): allgemeine Info „Vasa sacra – die heiligen Gefäße“. Erscheint
+  in der Vitrine über dem **ersten** Stück (also gleich beim Öffnen) und oben in der Übersicht.
+- Übersichtskarten zeigen die Fotos im Format 3 : 4 (die Gefäße stehen hochkant).
 - Code: Markup und Logik in `src/components/Rundgang.astro` (Klassen `astro-rg-sk-…`, Funktionen
   `oeffneSchatzkammer` / `schliesseSchatzkammer`).
 
