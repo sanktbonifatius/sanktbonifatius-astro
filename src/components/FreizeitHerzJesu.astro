@@ -1,0 +1,122 @@
+---
+// Zusatzbausteine für die Termin-Detailseite „Herz Jesu Sommerfreizeit"
+// (/termine/herz-jesu-sommerfreizeit/, Termin-Text kommt weiter aus WordPress).
+// Wird in src/pages/termine/[slug].astro per Slug eingeblendet.
+//   position="top"    → Kurz-Steckbrief + Button „Jetzt anmelden" (springt zu #anmeldung)
+//   position="bottom" → „Das erwartet dich", Team, Anmeldeformular (ChurchDesk-Embed), Kontakt
+// Eigene Klassen `astro-hjf` (Handbuch Abschnitt 3). Inhalte aus dem Flyer 2027 + Bedingungen.
+// Bei neuer Freizeit (neues Jahr): Daten, Preis, Anmeldeschluss und Formular-ID hier anpassen.
+const { position = 'bottom' } = Astro.props;
+const FORM_ID = '_C20X7a4oj';
+const BEDINGUNGEN = '/reisebedingungen-herzjesu/';
+---
+{position === 'top' && (
+  <div class="astro-hjf-top">
+    <dl class="astro-hjf-facts">
+      <div><dt>Wann</dt><dd>2.&ndash;17. Juli 2027</dd></div>
+      <div><dt>Wo</dt><dd>Lynggaarden, D&auml;nemark</dd></div>
+      <div><dt>F&uuml;r wen</dt><dd>Kinder und Jugendliche von 8 bis 17 Jahren</dd></div>
+      <div><dt>Teilnahmebeitrag</dt><dd>630&nbsp;&euro; &middot; Geschwisterkind 600&nbsp;&euro;</dd></div>
+      <div><dt>Anmeldeschluss</dt><dd>30. April 2027</dd></div>
+    </dl>
+    <a class="astro-hjf-btn" href="#anmeldung">Jetzt anmelden</a>
+  </div>
+)}
+
+{position === 'bottom' && (
+  <div class="astro-hjf">
+    <h2>Das erwartet dich</h2>
+    <ul class="astro-hjf-list">
+      <li>Zwei Wochen im <strong>Selbstversorgerhaus</strong> &ndash; gemeinsam leben, kochen und die Freizeit mitgestalten</li>
+      <li><strong>Frisch gekochtes Essen</strong> von zwei ausgebildeten K&ouml;chen</li>
+      <li>Gemeinsame <strong>Ausfl&uuml;ge mit den mitgebrachten Fahrr&auml;dern</strong></li>
+      <li><strong>Baden am Strand</strong> und viele coole Spiele</li>
+      <li>Neue Leute kennenlernen und <strong>Freunde f&uuml;rs Leben</strong> finden</li>
+    </ul>
+
+    <h2>Wer fährt mit?</h2>
+    <p>
+      Wir sind ein junges, freizeiterfahrenes Team aus Frankfurt (Oberrad und Sachsenhausen) und
+      organisieren die D&auml;nemark-Sommerfreizeit seit vielen Jahren. Im Team sind unter anderem
+      auch p&auml;dagogisch erfahrene Fachkr&auml;fte dabei.
+    </p>
+
+    <h2>Jetzt anmelden</h2>
+    <p>
+      Die Anmeldung l&auml;uft online. Danach erhalten Sie eine Best&auml;tigung per E-Mail mit der Bitte,
+      den Teilnahmebeitrag innerhalb von zehn Tagen zu &uuml;berweisen. Bitte lesen Sie vorab unsere
+      <a href={BEDINGUNGEN}>Anmelde- und Teilnahmebedingungen</a> (Zahlung, R&uuml;cktritt, Versicherungen,
+      Datenschutz).
+    </p>
+    <details class="astro-hjf-acc" id="anmeldung">
+      <summary>
+        <span>Zum Anmeldeformular</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="astro-hjf-form" id="form__hj2027">
+        <iframe
+          src={`https://forms.churchdesk.com/f/${FORM_ID}/embed`}
+          title="Anmeldeformular Herz Jesu Sommerfreizeit 2027 in Dänemark"
+          data-cookieconsent="ignore"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <p class="astro-hjf-note">
+          Das Formular l&auml;dt nicht? &Ouml;ffnen Sie es
+          <a href={`https://forms.churchdesk.com/f/${FORM_ID}`} target="_blank" rel="noopener">in einem eigenen Fenster</a>.
+        </p>
+      </div>
+    </details>
+
+    <h2>Fragen?</h2>
+    <p>
+      Wir helfen gern weiter: Pfarrb&uuml;ro, Telefon <a href="tel:+496959758550">069&nbsp;695&nbsp;975&nbsp;850</a>,
+      E-Mail <a href="mailto:info@sanktbonifatius.de">info@sanktbonifatius.de</a>.
+      Mehr zu allen Ferienangeboten finden Sie unter
+      <a href="/jugend/kinder-und-jugendfreizeiten/">Kinder- und Jugendfreizeiten</a>.
+    </p>
+  </div>
+)}
+
+<script is:inline>
+// Passt die Höhe des ChurchDesk-Iframes an, sobald das Formular seine Höhe per postMessage meldet.
+(function(){
+  function openAcc(){ var d=document.getElementById('anmeldung'); if (d && location.hash==='#anmeldung'){ d.open=true; setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'});},50);} }
+  openAcc(); window.addEventListener('hashchange',openAcc);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#anmeldung"]'); if(a){ var d=document.getElementById('anmeldung'); if(d){d.open=true;} }});
+  if (window.hjfFormResize) return; window.hjfFormResize = true;
+  window.addEventListener('message', function(ev){
+    if (!ev.data || ev.data.source !== 'cdFormEmbed' || ev.data.action !== 'FORM_RESIZE_HEIGHT') return;
+    var f = document.querySelector('.astro-hjf-form iframe');
+    if (f && ev.source === f.contentWindow) f.style.height = (ev.data.height + 40) + 'px';
+  }, false);
+})();
+</script>
+
+<style is:global>
+.astro-hjf-top{margin:0 0 32px}
+.astro-hjf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin:0 0 22px;padding:20px 24px;background:#f7f3ef;border-radius:12px}
+.astro-hjf-facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b5c52;margin:0 0 2px}
+.astro-hjf-facts dd{margin:0;font-size:17px;line-height:1.4;color:#2c2420;font-weight:600}
+.astro-hjf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 34px;border-radius:50px;background:#9a2d2d;color:#fff!important;font-size:16px;font-weight:600;text-decoration:none!important;transition:background .2s}
+.astro-hjf-btn:hover{background:#7e2424}
+.astro-hjf h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#2c2420;margin:40px 0 12px;scroll-margin-top:96px}
+.astro-hjf p{font-size:17px;line-height:1.75;color:#3a3228;margin:0 0 16px}
+.astro-hjf a{color:#9a2d2d;text-decoration:underline;text-underline-offset:2px}
+.astro-hjf-list{margin:0 0 8px;padding-left:24px}
+.astro-hjf-list li{font-size:17px;line-height:1.7;color:#3a3228;margin:0 0 8px}
+.astro-hjf-acc{border:1px solid #e6dccf;border-radius:12px;background:#fff;margin:8px 0 12px;scroll-margin-top:96px}
+.astro-hjf-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 22px;font-size:17px;font-weight:600;color:#9a2d2d;border-radius:12px}
+.astro-hjf-acc>summary::-webkit-details-marker{display:none}
+.astro-hjf-acc>summary:hover{background:#f7f3ef}
+.astro-hjf-acc>summary:focus-visible{outline:3px solid #9a2d2d;outline-offset:2px}
+.astro-hjf-acc>summary svg{transition:transform .2s;flex-shrink:0}
+.astro-hjf-acc[open]>summary{border-bottom:1px solid #e6dccf;border-radius:12px 12px 0 0}
+.astro-hjf-acc[open]>summary svg{transform:rotate(180deg)}
+.astro-hjf-acc .astro-hjf-form{margin:0;border-radius:0 0 12px 12px}
+@media(prefers-reduced-motion:reduce){.astro-hjf-acc>summary svg{transition:none}}
+.astro-hjf-form{background:#f7f3ef;border-radius:12px;padding:12px;margin:8px 0 12px}
+.astro-hjf-form iframe{display:block;width:100%;height:900px;border:0;background:#fff;border-radius:8px}
+.astro-hjf .astro-hjf-note{font-size:14px;color:#6b5c52}
+@media(max-width:600px){.astro-hjf-btn{width:100%}.astro-hjf-form{padding:6px}}
+</style>

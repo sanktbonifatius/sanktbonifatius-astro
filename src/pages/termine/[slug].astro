@@ -15,6 +15,7 @@
 export const prerender = false;
 
 import Base from '../../layouts/Base.astro';
+import FreizeitHerzJesu from '../../components/FreizeitHerzJesu.astro';
 import { getEventBySlug, getEventDetail } from '../../lib/wordpress.js';
 
 const { slug } = Astro.params;
@@ -61,6 +62,8 @@ const heroStyle = event.image ? `background-image:url('${event.image}')` : '';
 const PLAKAT_TERMINE = {
   'grosses-weihnachtssingen-am-nox': '#ac1424',
 };
+// Sonder-Termine mit Zusatzbausteinen (Steckbrief, Anmeldeformular, Link zu den Bedingungen)
+const FREIZEIT_HERZJESU = slug === 'herz-jesu-sommerfreizeit';
 const plakatBg = event.image ? PLAKAT_TERMINE[slug] : undefined;
 ---
 <Base seo={seo} title={title}>
@@ -87,9 +90,11 @@ const plakatBg = event.image ? PLAKAT_TERMINE[slug] : undefined;
           {metaParts.join(' · ')}
         </p>
       )}
+      {FREIZEIT_HERZJESU && <FreizeitHerzJesu position="top" />}
       {description
         ? <div class="astro-evd__desc" set:html={description} />
         : <p class="astro-evd__desc astro-evd__desc--empty">Weitere Informationen folgen.</p>}
+      {FREIZEIT_HERZJESU && <FreizeitHerzJesu position="bottom" />}
       <a href="/terminkalender/" class="astro-evd__back">← Alle Termine</a>
     </div>
   </section>

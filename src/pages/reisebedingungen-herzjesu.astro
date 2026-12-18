@@ -1,0 +1,15 @@
+---
+// Seite „Anmelde- und Teilnahmebedingungen Herz Jesu" (/reisebedingungen-herzjesu/) —
+// Kinder- und Jugendfreizeiten am Kirchort Herz Jesu. Eigene astro-Komponenten, kein WP-Inhalt.
+// Nav + Footer kommen global aus Base.astro. Kein Menüpunkt (Nav nur auf Anweisung).
+import Base from '../layouts/Base.astro';
+import ReisebedingungenHero from '../components/ReisebedingungenHero.astro';
+import ReisebedingungenBody from '../components/ReisebedingungenBody.astro';
+---
+<Base
+  title="Teilnahmebedingungen Freizeiten Herz Jesu"
+  description="Anmelde- und Teilnahmebedingungen für alle Kinder- und Jugendfreizeiten am Kirchort Herz Jesu der Pfarrei Sankt Bonifatius Frankfurt: Anmeldung, Zahlung, Rücktritt, Haftung, Datenschutz."
+>
+  <ReisebedingungenHero />
+  <ReisebedingungenBody />
+</Base>

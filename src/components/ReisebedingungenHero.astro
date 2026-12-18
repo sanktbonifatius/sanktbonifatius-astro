@@ -1,0 +1,24 @@
+---
+// Hero der Seite „Reisebedingungen Herz Jesu" (/reisebedingungen-herzjesu/).
+// Eigene Klassen `astro-rbhero` (Handbuch Abschnitt 3). Kein Foto → dunkel-warmer Verlauf
+// (konsistent mit ImpressumHero/DatenschutzHero, rechtlicher Text ohne Bildschmuck).
+---
+<section class="astro-rbhero">
+  <div class="astro-rbhero__inner">
+    <p class="astro-rbhero__eyebrow">Kinder- und Jugendfreizeiten am Kirchort Herz Jesu</p>
+    <h1 class="astro-rbhero__title">Anmelde- und Teilnahmebedingungen</h1>
+    <p class="astro-rbhero__sub">
+      G&uuml;ltig ab sofort f&uuml;r alle Kinder- und Jugendfreizeiten am Kirchort Herz Jesu.
+    </p>
+  </div>
+</section>
+
+<style is:global>
+.astro-rbhero{position:relative;width:100vw;left:50%;margin-left:-50vw;margin-right:-50vw;display:flex;align-items:flex-end;min-height:340px;overflow:hidden;background:linear-gradient(135deg,#2c1a14 0%,#3a241b 55%,#1f130d 100%)}
+.astro-rbhero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(197,165,90,.18),transparent 55%)}
+.astro-rbhero__inner{position:relative;z-index:1;max-width:1200px;width:100%;margin:0 auto;padding:96px 40px 52px;color:#f0e8d8}
+.astro-rbhero__eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-gold-deco);margin:0 0 14px}
+.astro-rbhero__title{font-family:'Playfair Display',serif;font-weight:700;line-height:1.05;color:#fff;font-size:clamp(34px,5vw,60px);margin:0;max-width:900px}
+.astro-rbhero__sub{font-size:clamp(16px,1.9vw,20px);color:#e8ddc9;line-height:1.55;margin:18px 0 0;max-width:640px}
+@media(max-width:600px){.astro-rbhero__title{font-size:27px;overflow-wrap:anywhere;hyphens:auto}.astro-rbhero{min-height:280px}.astro-rbhero__inner{padding:80px 20px 40px}}
+</style>
