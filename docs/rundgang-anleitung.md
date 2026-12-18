@@ -145,9 +145,10 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   Ausmessen: Ausschnitt des Panoramas mit Gradraster erzeugen, Ecken des Objekts ablesen.
 - **Belegung seit 18.12.2026:** Nordwand voll (4 × 2 Tafeln, zuletzt Norbert unten rechts). Südwand links der
   Marienfigur (Frank, 18.12.): oben die verkleinerte Sammeltafel „Stimmen aus der Gemeinde“ (`groesse` [1.4, 0.86],
-  Mitte `entlang` 3,2 / `hoehe` 2,54, Oberkante 2,97 m wie die obere Nordreihe – höher wird die Wand durch den
-  Rippenbogen schmaler), darunter zwei Einzeltafeln nebeneinander (`entlang` 3,625 und 2,775, `hoehe` 1,44):
-  Mechthild links, Luitgard rechts – bündig mit der Sammeltafel. Damit sind beide Wände voll. Ausprobiert und
+  Mitte `entlang` 3,3 / `hoehe` 2,54, Oberkante 2,97 m wie die obere Nordreihe – höher wird die Wand durch den
+  Rippenbogen schmaler), darunter zwei Einzeltafeln nebeneinander (`entlang` 3,725 und 2,875, `hoehe` 1,44):
+  Mechthild links, Luitgard rechts – bündig mit der Sammeltafel. Die Gruppe sitzt 10 cm weiter zur Kirchenmitte als
+  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Damit sind beide Wände voll. Ausprobiert und
   verworfen: eine Spalte rechts neben der Marienfigur (rechts beginnt an Station 18 der Pfeiler, von 6/7 aus
   schiebt sich die Figur vor die Tafeln).
 - Eine Tafel **ohne `geschichte`** bleibt als leere Messingplatte mit der Gravur „Weitere Geschichten folgen“
@@ -207,8 +208,8 @@ nur über den Rundgang bzw. den Link zu finden). Muster für ein Video:
 
 **Sammeltafel „Stimmen aus der Gemeinde“ (seit 15.12.2026):** Kurze Textbeiträge ohne Foto bekommen keine eigene
 Tafel, sondern stehen gesammelt auf einer großen Messingtafel an der Südwand neben der Marienfigur. Sie füllt die
-obere Hälfte der früheren vier Südtafeln (seit 18.12.2026 `"groesse": [1.4, 0.86]` in m, Mitte `entlang` 3,2 / `hoehe` 2,54; vorher [1.3, 1.7] auf der ganzen Fläche). Darauf sind
-Überschrift und bis zu drei Auszüge eingraviert, Antippen öffnet alle Beiträge untereinander. Neuer Beitrag: in der
+obere Hälfte der früheren vier Südtafeln (seit 18.12.2026 `"groesse": [1.4, 0.86]` in m, Mitte `entlang` 3,3 / `hoehe` 2,54; vorher [1.3, 1.7] auf der ganzen Fläche). Darauf sind
+Überschrift und bis zu drei Auszüge eingraviert (seit 18.12.2026 stattdessen der allgemeine Satz aus `tafeltext`, weil die kleinere Tafel für Auszüge zu knapp ist; ohne `tafeltext` kommen wieder die Auszüge), Antippen öffnet alle Beiträge untereinander. Neuer Beitrag: in der
 Geschichte `stimmen-aus-der-gemeinde` unter `beitraege` anhängen – `{ "name", "auszug", "text" }`; `auszug` =
 ein kurzer Satz für die Gravur (nur die ersten drei mit `auszug` erscheinen auf der Tafel), `text` = der ganze
 Beitrag (Absätze als Liste möglich). Texte behutsam korrigieren (Tippfehler, Satzzeichen), Wortlaut sonst lassen.
