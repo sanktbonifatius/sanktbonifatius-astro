@@ -1498,7 +1498,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // lädt den Player von youtube-nocookie.com (erweiterter Datenschutzmodus). Videos sind dort „nicht gelistet“.
   function youtubeFeld(g: any) {
     const huelle = el('div');
-    const box = el('div', '', 'astro-rg-yt');
+    const box = el('div', '', g.hochformat ? 'astro-rg-yt astro-rg-yt-hoch' : 'astro-rg-yt');   // hochformat: YouTube-Shorts (9:16)
     const start = el('button', '', 'astro-rg-yt-start') as HTMLButtonElement;
     start.type = 'button';
     start.setAttribute('aria-label', `Video abspielen: ${g.titel} – ${g.person}`);
@@ -2086,6 +2086,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-dialog img, .astro-rg-dialog video { width: 100%; border-radius: 8px; display: block; margin-bottom: 12px; background: #111; }
   .astro-rg-dialog audio { width: 100%; margin-bottom: 12px; }
   .astro-rg-yt { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; }
+  .astro-rg-yt-hoch { aspect-ratio: 9 / 16; height: min(70vh, 640px); max-width: 100%; margin-inline: auto; }
   .astro-rg-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .astro-rg-yt-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: pointer; display: grid; place-items: center; }
   .astro-rg-dialog .astro-rg-yt-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
