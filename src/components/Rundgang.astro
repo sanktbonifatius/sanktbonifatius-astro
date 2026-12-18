@@ -799,8 +799,11 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         el.classList.add('astro-rg-tafel-sammel');
         const n = g.beitraege.length;
         el.setAttribute('aria-label', `${g.titel}: ${n} Beiträge zum Lesen`);
-        const auszuege = g.beitraege.filter((b: any) => b.auszug).slice(0, 3)
-          .map((b: any) => `<span class="astro-rg-sammel-zitat">„${b.auszug}“<span class="astro-rg-sammel-name">${b.name}</span></span>`).join('');
+        // `tafeltext`: allgemeiner Satz statt der Auszüge (Frank 18.12.2026, seit die Tafel kleiner ist)
+        const auszuege = g.tafeltext
+          ? `<span class="astro-rg-sammel-zitat astro-rg-sammel-allgemein">${g.tafeltext}</span>`
+          : g.beitraege.filter((b: any) => b.auszug).slice(0, 3)
+            .map((b: any) => `<span class="astro-rg-sammel-zitat">„${b.auszug}“<span class="astro-rg-sammel-name">${b.name}</span></span>`).join('');
         el.innerHTML = `<span class="astro-rg-sammel-kopf">${g.titel}</span><span class="astro-rg-sammel-linie"></span>${auszuege}`
           + `<span class="astro-rg-sammel-linie"></span><span class="astro-rg-sammel-fuss">${n} ${n === 1 ? 'Beitrag' : 'Beiträge'} · zum Lesen antippen</span>`;
         el.addEventListener('click', () => zeigeGeschichte(g));
@@ -1887,6 +1890,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     box-shadow: 0 calc(0.8 * var(--u)) 0 rgba(255, 240, 196, 0.6); }
   .astro-rg-sammel-zitat { font-size: calc(22 * var(--u)); line-height: 1.35; font-style: italic; max-width: 92%; }
   .astro-rg-sammel-name { display: block; font-style: normal; font-weight: 700; font-size: calc(15 * var(--u)); letter-spacing: calc(2 * var(--u)); text-transform: uppercase; margin-top: calc(6 * var(--u)); }
+  .astro-rg-sammel-allgemein { font-style: normal; max-width: 86%; }
   .astro-rg-sammel-fuss { font-size: calc(16 * var(--u)); letter-spacing: calc(1 * var(--u)); }
   .astro-rg-sammel-kopf, .astro-rg-sammel-zitat, .astro-rg-sammel-fuss { color: #36250a;
     text-shadow: 0 calc(0.7 * var(--u)) 0 rgba(255, 240, 196, 0.7), 0 calc(-0.5 * var(--u)) 0 rgba(30, 18, 2, 0.5); }
