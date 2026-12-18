@@ -322,9 +322,10 @@ Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wis
   (Liste von Absätzen). Reihenfolge der Liste = Reihenfolge in der Vitrine.
 - Fotos unter `public/uploads/jubilaeum/schatzkammer/` als WebP (ca. 800 px breit, hochkant wirkt am besten).
 - **Stand 18.12.2026:** Echte Fotos von Frank (`Inputs/Rundgang-Panoramen/Bilder Vasa sacra`, DSC06514–06528),
-  hochkant zugeschnitten, ca. 880 × 1200 px: Kelch (gotische Form), Schale mit Ährenmotiv, Ziborium mit Kreuz,
-  Ziborium mit Kristall, Hostienschale mit Deckel – Titel vorläufig von Claude nach Augenschein. Zu diesen Stücken
-  gibt es noch **keine Informationen**: `text` weglassen, dann erscheint „Mehr zu diesem Stück ergänzen wir, sobald
+  hochkant zugeschnitten, ca. 880 × 1200 px (Dateinamen nach Augenschein: kelch-gotisch, schale-modern,
+  ziborium-kreuzknauf, ziborium-kristallknauf, hostienschale-deckel). **Frank 18.12.: vorerst KEINE Bezeichnungen** –
+  `titel` weglassen (kein Titel in Vitrine, Fach und Übersicht; Screenreader hören „Stück N von M“). Zu diesen
+  Stücken gibt es noch **keine Informationen**: `text` weglassen, dann erscheint „Mehr zu diesem Stück ergänzen wir, sobald
   wir es wissen.“ Festtagsmonstranz mit Text (Festschrift S. 39 f.), aber **ohne `foto`** → Vitrine, Fach und
   Übersicht zeigen „Foto folgt“. Alte Platzhalter (kelch/kreuz/monstranz/ziborium.webp) entfernt.
 - `einfuehrung` (`titel` + `text` als Absatzliste): allgemeine Info „Vasa sacra – die heiligen Gefäße“. Erscheint
