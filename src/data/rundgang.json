@@ -192,7 +192,7 @@
       "position": { "x": 75.88, "y": 78.73 }, "blickrichtung": -4.02, "kamerahoehe": 1.95,
       "startblick": { "yaw": 0, "pitch": 6 },
       "verbindungen": ["galerie-sued-nah", "vor-der-treppe", "hinter-dem-altar", "nischen-krypta"],
-      "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die große Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius – zum Nachlesen einfach antippen. Hinter Ihnen hängt das Engelbild Süd."
+      "begleittext": "Auf der rechten Seite, gleich neben der Marienfigur, hängt die Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius, darunter zwei Video-Tafeln – zum Nachlesen und Anschauen einfach antippen. Hinter Ihnen hängt das Engelbild Süd."
     },
     {
       "nr": 18, "id": "galerie-sued-nah", "titel": "Bonifatianer Galerie rechts, ganz nah",
@@ -201,7 +201,7 @@
       "position": { "x": 80.79, "y": 77.83 }, "blickrichtung": -4.7, "boden": 1.5, "kamerahoehe": 1.535,
       "startblick": { "yaw": -8, "pitch": 10 },
       "verbindungen": ["galerie-sued", "hochaltar", "tabernakel", "vor-der-treppe"],
-      "begleittext": "Ganz nah an der rechten Wand: Hier steht die Marienfigur, und links daneben hängt die große Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius – tippen Sie sie an, um die Beiträge zu lesen."
+      "begleittext": "Ganz nah an der rechten Wand: Hier steht die Marienfigur, und links daneben hängt die Tafel mit Stimmen aus der Gemeinde anlässlich des 100-jährigen Jubiläums von St. Bonifatius, darunter zwei Video-Tafeln – tippen Sie eine Tafel an, um die Beiträge zu lesen oder anzuschauen."
     }
   ],
   "infopunkte": [
@@ -304,7 +304,7 @@
         { "titel": "Vorhang mit Glasrahmen", "umriss": [[98.31, 20.2], [105.44, 20.05], [105.35, -18.07], [98.31, -18.2]] }
       ]
     },
-    "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ bleibt als leere Messingplatte hängen (Platz für kommende Beiträge). „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ füllt die Fläche der früheren vier Südtafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
+    "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ bleibt als leere Messingplatte hängen (Platz für kommende Beiträge). „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ hängt seit 18.12.2026 verkleinert oben, darunter zwei Einzeltafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
     "tafeln": [
       { "wand": "chor-nord", "entlang": 3.2, "hoehe": 2.6, "geschichte": "barbara-lamprecht" },
       { "wand": "chor-nord", "entlang": 2.37, "hoehe": 2.6, "geschichte": "martina-laudan" },
@@ -314,9 +314,9 @@
       { "wand": "chor-nord", "entlang": 2.37, "hoehe": 1.48, "geschichte": "marianne-vogel" },
       { "wand": "chor-nord", "entlang": 1.53, "hoehe": 1.48, "geschichte": "familie-lehrnbecher-lanzeni" },
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 1.48, "geschichte": "norbert-mueller" },
-      { "wand": "chor-sued", "entlang": 3.2, "hoehe": 2.04, "groesse": [1.3, 1.7], "geschichte": "stimmen-aus-der-gemeinde" },
-      { "wand": "chor-sued", "entlang": 0.75, "hoehe": 2.6, "geschichte": "mechthild-vogel" },
-      { "wand": "chor-sued", "entlang": 0.75, "hoehe": 1.48, "geschichte": "luitgard-lintl" }
+      { "wand": "chor-sued", "entlang": 3.2, "hoehe": 2.54, "groesse": [1.4, 0.86], "geschichte": "stimmen-aus-der-gemeinde" },
+      { "wand": "chor-sued", "entlang": 3.625, "hoehe": 1.44, "geschichte": "mechthild-vogel" },
+      { "wand": "chor-sued", "entlang": 2.775, "hoehe": 1.44, "geschichte": "luitgard-lintl" }
     ]
   },
   "_geschichtenHinweis": "Videos liegen nicht gelistet auf YouTube (Kanal @bonifatiusffm), Feld „youtube“ = Video-ID. poster = lokales 16:9-Bild für die Zwei-Klick-Lösung, tafelbild = 480 × 600 Hochformat für die Tafel. abschrift = Wortlaut (Absätze) zum Nachlesen. Beiträge mit Foto: medium „text“ (oder „audio“ mit „datei“), Fotos in „bilder“, Text in „text“ (Absätze als Liste), mehrere Personen in „stimmen“. Kurze Texte ohne Foto: in „beitraege“ der Sammeltafel „stimmen-aus-der-gemeinde“ (name, auszug = eingravierter Satz, text).",
