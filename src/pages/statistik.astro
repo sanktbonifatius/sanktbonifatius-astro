@@ -10,6 +10,7 @@ export const prerender = false;
 import Base from '../layouts/Base.astro';
 import { leseWochenZaehler } from '../lib/download-counter.js';
 import { leseQrZaehler } from '../lib/qr-counter.js';
+import { leseSeitenZaehler, ZAEHLSEITEN } from '../lib/seiten-counter.js';
 
 const wochen = await leseWochenZaehler();
 const gesamtPfarrbrief = wochen.reduce((summe, w) => summe + w.pfarrbrief, 0);
@@ -19,6 +20,11 @@ const gesamtHighlights = wochen.reduce((summe, w) => summe + w.highlights, 0);
 const summeSonstige = (feld) => wochen.reduce((summe, w) => summe + (w[feld] ?? 0), 0);
 const gesamtPfarrbriefSonstige = summeSonstige('pfarrbriefSonstige');
 const gesamtHighlightsSonstige = summeSonstige('highlightsSonstige');
+
+// Seitenaufrufe (Jubiläumsseite, Virtueller Kirchenführer) — Zähler seit 19.12.2026.
+let seitenZeilen = Object.entries(ZAEHLSEITEN).map(([name, e]) => ({ name, ...e, jahre: {}, monate: {}, gesamt: 0 }));
+try { seitenZeilen = await leseSeitenZaehler(); } catch (err) { console.error('[statistik] Seitenzähler nicht lesbar:', err); }
+const seitenMonate = [...new Set(seitenZeilen.flatMap((z) => Object.keys(z.monate)))].sort().reverse();
 
 const qrZeilen = (await leseQrZaehler()).sort(
   (a, b) => a.kampagne.localeCompare(b.kampagne) || a.quelle.localeCompare(b.quelle)
@@ -110,6 +116,39 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
             </table>
           </div>
       }
+
+      <h2 id="seitenaufrufe">Seitenaufrufe</h2>
+      <p class="astro-dlstat__hinweis">Zählt jeden Aufruf der Jubiläumsseite und des Virtuellen Kirchenführers, unabhängig von der Cookie-Einwilligung (kein Cookie, keine Kennung, nur eine Zahl pro Seite und Monat). Seit 19.12.2026; Bots und Browser mit „Do Not Track“ werden nicht gezählt. Jedes Laden der Seite zählt, auch ein erneuter Aufruf desselben Besuchers.</p>
+      <div class="astro-dlstat__scroll">
+        <table class="astro-dlstat__table">
+          <thead>
+            <tr>
+              <th scope="col">Seite</th>
+              <th scope="col">Monat</th>
+              <th scope="col">Aufrufe</th>
+            </tr>
+          </thead>
+          <tbody>
+            {seitenMonate.length === 0
+              ? seitenZeilen.map((z) => (
+                  <tr><th scope="row">{z.titel}<span class="astro-dlstat__sub">{z.pfad}</span></th><td class="astro-dlstat__txt">–</td><td>0</td></tr>
+                ))
+              : seitenZeilen.flatMap((z) => seitenMonate.map((m, i) => (
+                  <tr>
+                    <th scope="row">{i === 0 ? z.titel : ''}{i === 0 && <span class="astro-dlstat__sub">{z.pfad}</span>}</th>
+                    <td class="astro-dlstat__txt">{formatMonat(m)}</td>
+                    <td>{z.monate[m] || 0}</td>
+                  </tr>
+                )))
+            }
+          </tbody>
+          <tfoot>
+            {seitenZeilen.map((z) => (
+              <tr><th scope="row">Gesamt: {z.titel}</th><td></td><td>{z.gesamt}</td></tr>
+            ))}
+          </tfoot>
+        </table>
+      </div>
 
       {qrGruppen.map((g) => (
         <>

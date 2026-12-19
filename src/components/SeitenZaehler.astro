@@ -1,0 +1,16 @@
+---
+// Unsichtbarer Aufruf-Zähler für /statistik (seiten-counter.js). Einbinden mit
+// <SeitenZaehler name="100-jahre" /> (Namen siehe ZAEHLSEITEN). Kein Cookie, keine Speicherung
+// im Browser, keine Kennung — gesendet wird nur der Seitenname. Browser mit Do-Not-Track und
+// Automatisierung (navigator.webdriver) werden nicht gezählt.
+const { name } = Astro.props;
+---
+<script is:inline define:vars={{ name }}>
+  (function () {
+    try {
+      if (navigator.webdriver || navigator.doNotTrack === '1') return;
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/seitenaufruf', name);
+      else fetch('/api/seitenaufruf', { method: 'POST', body: name, keepalive: true });
+    } catch (e) {}
+  })();
+</script>

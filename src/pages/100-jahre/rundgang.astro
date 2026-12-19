@@ -10,10 +10,12 @@
 // SEO-Kopf fest in src/lib/seo-static.js ('/100-jahre/rundgang/'), Eintrag in llms.txt.
 import Base from '../../layouts/Base.astro';
 import Rundgang from '../../components/Rundgang.astro';
+import SeitenZaehler from '../../components/SeitenZaehler.astro';
 import { SEO_STATIC } from '../../lib/seo-static.js';
 const seo = SEO_STATIC['/100-jahre/rundgang/'];
 ---
 <Base seo={seo}>
+  <SeitenZaehler name="kirchenfuehrer" />
   <section class="jub-intro">
     <p class="jub-zurueck"><a href="/100-jahre/">← Zur Jubiläumsseite „100 Jahre“</a></p>
     <h1>Virtueller Rundgang durch Sankt Bonifatius</h1>

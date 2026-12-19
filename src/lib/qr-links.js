@@ -95,6 +95,16 @@ export const QR_LINKS = {
     quelle: 'liedheft',
     kampagne: 'christmette-2026',
   },
+  // Flyer zum Jubiläum „100 Jahre Pfarrkirche" (Auftrag Werner, 2026-12-19): QR-Code führt auf die
+  // Jubiläumsseite /100-jahre/. Zählung auf /statistik; die Aufrufe der Seite selbst zählt der
+  // Seitenzähler (seiten-counter.js). Druckvorlage: public/uploads/2027/jubilaeum/qr-flyer-100-jahre.svg/.png.
+  '100-jahre-flyer': {
+    titel: 'Flyer 100 Jahre Pfarrkirche',
+    aktiv: true, // Werner, 2026-12-19: Code kommt auf den Flyer zum Jubiläum
+    ziel: '/100-jahre/',
+    quelle: 'flyer',
+    kampagne: '100-jahre-jubilaeum-2027',
+  },
 };
 
 // Vollständige Weiterleitungs-Adresse (relativ) inkl. UTM-Etiketten für GA4.
