@@ -84,6 +84,17 @@ export const QR_LINKS = {
     quelle: 'plakat',
     kampagne: 'weihnachtssingen-nox-2026',
   },
+  // Liedheft zur Christmette 2026 (Auftrag Werner, 2026-12-19): QR-Code direkt zum
+  // WhatsApp-Kanal der Pfarrei (wie 'boniwein-whatsapp'). Externes Ziel → keine UTM-Etiketten,
+  // gezählt wird nur über den eigenen Zähler. Druckvorlage:
+  // public/uploads/2026/12/qr-christmette-whatsapp.svg/.png.
+  'christmette-whatsapp': {
+    titel: 'Liedheft Christmette – WhatsApp-Kanal',
+    aktiv: true, // Werner, 2026-12-19: Code kommt ins Liedheft
+    ziel: 'https://whatsapp.com/channel/0029VbB7E1CLikgAZ8cyHk1a',
+    quelle: 'liedheft',
+    kampagne: 'christmette-2026',
+  },
 };
 
 // Vollständige Weiterleitungs-Adresse (relativ) inkl. UTM-Etiketten für GA4.
