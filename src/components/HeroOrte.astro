@@ -9,15 +9,15 @@
 // nur das erste lädt mit hoher Priorität, die übrigen lazy.
 const IMG = '/uploads/startseite/';
 // ADVENT (vorübergehend, Werner 2026-12-13): zusätzliche Lasche „Advent" VOR den vier Kirchorten,
-// beim Laden sichtbar (Adventskranz im Altarraum von St. Bonifatius), Dreiklang „… Mitten im
+// beim Laden sichtbar (Adventskranz im Altarraum von St. Bonifatius; seit 2026-12-19 Foto 4. Advent), Dreiklang „… Mitten im
 // Advent." Nach Weihnachten auf `false` setzen — dann ist alles wie vorher. Kontrast: eigener
 // Verlauf (.astro-hn--advent), am 2026-12-13 bei 375/1024/1200/1440 px nachgemessen (WCAG AA).
 const ADVENT = true;
 const DREIKLANG = ADVENT
   ? ['Mitten in Frankfurt.', 'Mitten im Leben.', 'Mitten im Advent.']
   : ['Mitten in Frankfurt.', 'Mitten im Leben.', 'Mitten im Glauben.'];
-const adventLasche = { id: 'ad', name: 'Advent', img: 'hero-advent2', mobil: 'hero-advent2-mobil', w: 1600, h: 1067,
-  advent: true, alt: 'Adventskranz mit drei brennenden violetten Kerzen vor dem warm beleuchteten Altar mit Kreuz in St. Bonifatius' };
+const adventLasche = { id: 'ad', name: 'Advent', img: 'hero-advent4', mobil: 'hero-advent4-mobil', w: 1600, h: 1067,
+  advent: true, alt: 'Adventskranz mit vier brennenden roten Kerzen vor dem violett angestrahlten Altarraum mit Kreuz in St. Bonifatius' };
 const orte = [
   ...(ADVENT ? [adventLasche] : []),
   { id: 'bo', name: 'St. Bonifatius', img: 'hero-pfarrkirche', w: 1600, h: 1066,
