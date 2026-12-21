@@ -331,8 +331,10 @@ Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wis
   Inventarfotos eng zugeschnitten (Vignette weg), leicht aufgehellt. Die Festtagsmonstranz ist die
   „Strahlen-Monstranz Karl Borromäus Berthold“ der Liste. **Grundregel (Frank 18.12.2026): nichts ankündigen** –
   keine Sätze wie „folgt“, „ergänzen wir“, und keine Angabe, ob die Sammlung vollständig ist.
-- `einfuehrung` (`titel` + `text` als Absatzliste): allgemeine Info „Vasa sacra – die heiligen Gefäße“. Erscheint
-  in der Vitrine über dem **ersten** Stück (also gleich beim Öffnen) und oben in der Übersicht. Übersichtskarten
+- `einfuehrung` (`titel` + `text` als Absatzliste): allgemeine Info „Vasa sacra – die heiligen Gefäße“. Seit
+  21.12.2026 (Frank) eine **eigene Startseite** beim Betreten der Schatzkammer (Strahlenkranz, Text, Knopf „Zu den
+  Stücken“), als erstes Fach „Vasa sacra“ in der Reihe; Pfeile laufen im Kreis über Startseite und Stücke. Der Knopf
+  „In der Schatzkammer ansehen“ in der Übersicht springt direkt zum Stück. Oben in der Übersicht steht der Text auch. Übersichtskarten
   zeigen die Fotos im Format 3 : 4. Die Fächerreihe ist seitlich wischbar und rollt das aktive Fach in die Mitte.
 - Code: Markup und Logik in `src/components/Rundgang.astro` (Klassen `astro-rg-sk-…`, Funktionen
   `oeffneSchatzkammer` / `schliesseSchatzkammer`).
