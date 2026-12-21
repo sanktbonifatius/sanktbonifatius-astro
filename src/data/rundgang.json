@@ -380,14 +380,6 @@
           ]
         },
         {
-          "id": "kelch-schoepping",
-          "titel": "Messkelch",
-          "art": "Pfarrer Wolfgang Schöpping",
-          "fotos": [
-            "/uploads/jubilaeum/schatzkammer/kelch-schoepping-1.webp"
-          ]
-        },
-        {
           "id": "ziborium-kristall",
           "titel": "Ziborium",
           "fotos": [
@@ -491,6 +483,14 @@
           "titel": "Messkelch",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-knauf-1.webp"
+          ]
+        },
+        {
+          "id": "kelch-schoepping",
+          "titel": "Messkelch",
+          "art": "Pfarrer Wolfgang Schöpping",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-schoepping-1.webp"
           ]
         },
         {
