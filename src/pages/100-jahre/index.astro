@@ -13,14 +13,13 @@
 // Nav (Regel: Menü nur auf Werners ausdrückliche Freigabe).
 //
 // PFLEGE: Alle Inhalte stehen als Arrays hier im Frontmatter — Programmblöcke `bloecke` (Items mit `href` = Link; Items ohne Datum
-// zeigen „Termin folgt"; neue Items einfach ergänzen), Downloads (`pdf` setzen = Button statt „erscheint …"). Hero-Foto: public/uploads/2027/jubilaeum/hero-1927.webp
+// zeigen „Termin folgt"; neue Items einfach ergänzen), Hero-Foto: public/uploads/2027/jubilaeum/hero-1927.webp
 // (historisches Foto 1927). PDFs liegen lokal unter public/uploads/2027/jubilaeum/ (Handbuch 1g).
 
 import Base from '../../layouts/Base.astro';
 import JubHero from '../../components/JubHero.astro';
 import JubIntro from '../../components/JubIntro.astro';
 import JubSparten from '../../components/JubSparten.astro';
-import JubDownloads from '../../components/JubDownloads.astro';
 import JubTermine from '../../components/JubTermine.astro';
 import JubMitmachen from '../../components/JubMitmachen.astro';
 import JubFaq from '../../components/JubFaq.astro';
@@ -157,11 +156,6 @@ const sparten = [
 const termine = sparten.flatMap((b) => b.items.filter((i) => i.von).map((i) => ({ ...i, anker: b.id })));
 const termineOffen = ['Überraschende Begegnung am Schweizer Platz', 'Boni-Dinner: einzelne Abende', 'Virtueller Kirchenführer'];
 
-// PDFs: `pdf: '/uploads/2027/jubilaeum/<datei>.pdf'` eintragen, sobald die Datei vorliegt.
-const downloads = [
-  // Flyer-Karte entfällt, bis eine PDF vorliegt (dann hier wieder aufnehmen).
-  { titel: 'Programmheft', text: 'Alle Veranstaltungen des Jubiläumsjahrs.', pdf: '', erscheint: 'im neuen Jahr' },
-];
 
 ---
 <Base seo={seo}>
@@ -172,7 +166,6 @@ const downloads = [
     <JubSparten sparten={sparten}>
       <JubMitmachen slot="mitmachen" />
     </JubSparten>
-    <JubDownloads downloads={downloads} />
     <JubTermine termine={termine} offen={termineOffen} />
     <JubFaq />
   </div>

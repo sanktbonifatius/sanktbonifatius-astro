@@ -11,8 +11,6 @@ const faqs = [
     a: 'Bei einzelnen Veranstaltungen bitten wir um eine Spende für die Verpflegung.' },
   { q: 'Ist die Kirche barrierefrei zugänglich?',
     a: 'Informationen zur Barrierefreiheit finden Sie auf unserer Seite „Barrierefreiheit“.', link: { href: '/ueberuns/barrierefreiheit/', text: 'Zur Seite Barrierefreiheit' } },
-  { q: 'Wo finde ich das Programm?',
-    a: 'Im Bereich „Zum Mitnehmen“ weiter oben finden Sie das Programmheft als PDF, sobald es erschienen ist.', link: { href: '#downloads', text: 'Zu den Downloads' } },
   { q: 'Wen kann ich bei Fragen ansprechen?',
     a: 'Ansprechpersonen für das Jubiläum sind Pfr. Dr. Werner Otto und Pastoralreferentin Dorothea Schneider. Das Pfarrbüro erreichen Sie über die Seite „Pfarrbüro“.', link: { href: '/kontakt/pfarrbuero/', text: 'Zum Pfarrbüro' } },
 ];
@@ -45,6 +43,6 @@ const faqs = [
 .astro-jub-faq__a{padding:12px 20px 16px;border-top:1px solid var(--bf-border)}
 .astro-jub-faq__a p{font-size:16px;max-width:68ch;color:var(--txt-muted-light);line-height:1.7;margin:0 0 8px}
 .astro-jub-faq__a p:last-child{margin-bottom:0}
-.astro-jub-faq__a a{color:var(--bf-accent);font-weight:600}
+.astro-jub-faq__a a{display:inline-flex;align-items:center;min-height:44px;color:var(--bf-accent);font-weight:600}
 @media(max-width:600px){.astro-jub-faq__item summary{padding:16px 18px;font-size:16px}.astro-jub-faq__a{padding:14px 18px 18px}}
 </style>
