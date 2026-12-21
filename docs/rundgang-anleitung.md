@@ -318,21 +318,22 @@ Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wis
 
 - Daten: `galerien[0]` in `src/data/rundgang.json` (`id: "schatzkammer"`). Knopfposition `yaw`/`pitch` (von Hand
   auf die Tür gesetzt), Kopfzeile `vorzeile` + `untertitel`.
-- Ein Stück in `objekte`: `titel`, `art` (Herkunft/Jahr, goldene Zeile), `foto`, `text`, optional `mehr`
-  (Liste von Absätzen). Reihenfolge der Liste = Reihenfolge in der Vitrine.
-- Fotos unter `public/uploads/jubilaeum/schatzkammer/` als WebP (ca. 800 px breit, hochkant wirkt am besten).
-- **Stand 18.12.2026:** Echte Fotos von Frank (`Inputs/Rundgang-Panoramen/Bilder Vasa sacra`, DSC06514–06528),
-  hochkant zugeschnitten, ca. 880 × 1200 px (Dateinamen nach Augenschein: kelch-gotisch, schale-modern,
-  ziborium-kreuzknauf, ziborium-kristallknauf, hostienschale-deckel). **Frank 18.12.: vorerst KEINE Bezeichnungen** –
-  `titel` weglassen (kein Titel in Vitrine, Fach und Übersicht; Screenreader hören „Stück N von M“). Zu diesen
-  Stücken gibt es noch **keine Informationen**: `text` weglassen, dann steht nur das Foto da. Festtagsmonstranz mit
-  Text (Festschrift S. 39 f.), aber **ohne `foto`** → Vitrine und Fach zeigen ein goldenes Strahlenkranz-Zeichen, die
-  Übersicht nur den Text. **Grundregel (Frank 18.12.2026): nichts ankündigen** – keine Sätze wie „folgt“, „ergänzen
-  wir“, „nach und nach“, und keine Angabe, ob die Sammlung vollständig ist („alle Stücke“, „Stück 2 von 6“).
-  Ergänzungen kommen einfach unangekündigt dazu. Alte Platzhalter (kelch/kreuz/monstranz/ziborium.webp) entfernt.
+- Ein Stück in `objekte`: `titel`, `art` (Herkunft/Jahr, goldene Zeile), `fotos` (Liste von Ansichten; ab zwei
+  erscheinen unter dem Bild Punkte zum Wechseln, das erste Foto gilt für Fach und Übersicht; altes Einzelfeld `foto`
+  geht weiter), `text`, optional `mehr` (Liste von Absätzen). Reihenfolge der Liste = Reihenfolge in der Vitrine.
+- Fotos unter `public/uploads/jubilaeum/schatzkammer/` als WebP 880 × 1200, Name `<id>-<n>.webp`.
+- **Stand 21.12.2026:** 24 Stücke nach dem **Inventarverzeichnis vasa sacra** (Stand 13.04.2018, liegt mit den
+  Inventarfotos SVN_xxxx in `Inputs/Rundgang-Panoramen/Bilder Vasa sacra`). Bezeichnung = Eintrag der Liste, Zusätze
+  der Liste (Goldschmied, Jahr, Primiz, Vorbesitzer) als `art`. Weggelassen: Leuchter, Tabernakel, Altarkreuz.
+  Bewusst drin: das Bonifatius-Reliquiar (Frank) und Kelch + Hostienschale „Eigentum von Peter Deutsch“ (er ist
+  einverstanden). Franks eigene Fotos (DSC065xx) jeweils als erste Ansicht; das Ziborium mit Kreuz (DSC06517) steht
+  nicht in der Liste, heißt schlicht „Ziborium“. Der Heinzmann-Kelch hat nur das Foto aus dem Inventar-PDF.
+  Inventarfotos eng zugeschnitten (Vignette weg), leicht aufgehellt. Die Festtagsmonstranz ist die
+  „Strahlen-Monstranz Karl Borromäus Berthold“ der Liste. **Grundregel (Frank 18.12.2026): nichts ankündigen** –
+  keine Sätze wie „folgt“, „ergänzen wir“, und keine Angabe, ob die Sammlung vollständig ist.
 - `einfuehrung` (`titel` + `text` als Absatzliste): allgemeine Info „Vasa sacra – die heiligen Gefäße“. Erscheint
-  in der Vitrine über dem **ersten** Stück (also gleich beim Öffnen) und oben in der Übersicht.
-- Übersichtskarten zeigen die Fotos im Format 3 : 4 (die Gefäße stehen hochkant).
+  in der Vitrine über dem **ersten** Stück (also gleich beim Öffnen) und oben in der Übersicht. Übersichtskarten
+  zeigen die Fotos im Format 3 : 4. Die Fächerreihe ist seitlich wischbar und rollt das aktive Fach in die Mitte.
 - Code: Markup und Logik in `src/components/Rundgang.astro` (Klassen `astro-rg-sk-…`, Funktionen
   `oeffneSchatzkammer` / `schliesseSchatzkammer`).
 
