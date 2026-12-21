@@ -64,6 +64,8 @@ const kartePos = (p: any) => ({
 });
 // Schatzkammer: erste (einzige) Galerie in `galerien`
 const SK = (daten as any).galerien?.find((g: any) => g.id === 'schatzkammer');
+// Erstes Foto je Stück (Stücke haben „fotos“ = mehrere Ansichten; altes Einzelfeld „foto“ geht weiter)
+const erstesFoto = (o: any) => (o.fotos && o.fotos[0]) || o.foto || '';
 const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 ---
 <link rel="stylesheet" href="/vendor/pannellum/pannellum.css" />
@@ -175,14 +177,14 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
           </div>
           <div class="astro-rg-sk-mitte">
             <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-l" id="astro-rg-sk-vor" aria-label="Voriges Stück">‹</button>
-            <div class="astro-rg-sk-vitrine"><img id="astro-rg-sk-bild" alt="" /><span class="astro-rg-sk-ohnefoto" id="astro-rg-sk-ohnefoto" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></div>
+            <div class="astro-rg-sk-vitrine"><img id="astro-rg-sk-bild" alt="" /><span class="astro-rg-sk-ohnefoto" id="astro-rg-sk-ohnefoto" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span><div class="astro-rg-sk-ansichten" id="astro-rg-sk-ansichten" role="group" aria-label="Ansichten dieses Stücks" hidden></div></div>
             <div class="astro-rg-sk-text" id="astro-rg-sk-text" aria-live="polite"></div>
             <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-r" id="astro-rg-sk-nach" aria-label="Nächstes Stück">›</button>
           </div>
           <div class="astro-rg-sk-reihe" id="astro-rg-sk-reihe" role="group" aria-label="Stücke der Schatzkammer">
             {SK.objekte.map((o: any, i: number) => (
               <button type="button" class="astro-rg-sk-fach" data-nr={i} aria-label={o.titel || `Stück ${i + 1}`}>
-                {o.foto ? <img src={o.foto} alt="" loading="lazy" /> : <b class="astro-rg-sk-fach-leer" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></b>}
+                {erstesFoto(o) ? <img src={erstesFoto(o)} alt="" loading="lazy" /> : <b class="astro-rg-sk-fach-leer" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></b>}
                 {o.titel && <span>{o.titel}</span>}
               </button>
             ))}
@@ -343,7 +345,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         <ol class="astro-rg-orte-liste astro-rg-sk-liste">
           {SK.objekte.map((o: any, i: number) => (
             <li class="astro-rg-ort-karte">
-              {o.foto && <img src={o.foto} alt="" loading="lazy" width="480" height="600" />}
+              {erstesFoto(o) && <img src={erstesFoto(o)} alt="" loading="lazy" width="480" height="600" />}
               <div class="astro-rg-ort-text">
                 {o.titel && <h3>{o.titel}</h3>}
                 {o.art && <p class="astro-rg-ort-lage">{o.art}</p>}
@@ -1542,20 +1544,43 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   const skDaten = daten.galerien?.find((g: any) => g.id === 'schatzkammer');
   let skNr = 0, skOffen = false, skZuletzt: HTMLElement | null = null;
   const skFluegel = () => sk!.querySelectorAll<HTMLElement>('.astro-rg-sk-fluegel');
+  // Mehrere Ansichten je Stück: Punkte unter dem Bild wechseln nur das Foto (Frank 2026-12-21)
+  const skFotos = (o: any): string[] => o.fotos || (o.foto ? [o.foto] : []);
+  let skAnsicht = 0;
+  function skBild(k: number) {
+    const o = skDaten.objekte[skNr], fotos = skFotos(o);
+    skAnsicht = fotos.length ? (k + fotos.length) % fotos.length : 0;
+    const bild = document.getElementById('astro-rg-sk-bild') as HTMLImageElement;
+    const ohneFoto = document.getElementById('astro-rg-sk-ohnefoto')!;
+    bild.classList.add('astro-rg-sk-wechsel');
+    setTimeout(() => {
+      // Stück ohne Foto: Strahlenkranz-Zeichen statt Bild, ohne Ankündigung
+      bild.hidden = !fotos.length; ohneFoto.hidden = !!fotos.length;
+      if (fotos.length) {
+        bild.src = fotos[skAnsicht];
+        const name = o.titel || `Gefäß aus der Schatzkammer, Stück ${skNr + 1}`;
+        bild.alt = fotos.length > 1 ? `${name}, Ansicht ${skAnsicht + 1}` : name;
+      }
+      bild.classList.remove('astro-rg-sk-wechsel');
+    }, 160);
+    document.querySelectorAll<HTMLButtonElement>('#astro-rg-sk-ansichten button').forEach((p, i) => p.setAttribute('aria-pressed', String(i === skAnsicht)));
+  }
   function skZeige(n: number) {
     if (!sk || !skDaten) return;
     const L = skDaten.objekte.length;
     skNr = (n + L) % L;
     const o = skDaten.objekte[skNr];
-    const bild = document.getElementById('astro-rg-sk-bild') as HTMLImageElement;
-    bild.classList.add('astro-rg-sk-wechsel');
-    const ohneFoto = document.getElementById('astro-rg-sk-ohnefoto')!;
-    setTimeout(() => {
-      // Stück ohne Foto (z. B. Monstranz): Strahlenkranz-Zeichen statt Bild, ohne Ankündigung
-      bild.hidden = !o.foto; ohneFoto.hidden = !!o.foto;
-      if (o.foto) { bild.src = o.foto; bild.alt = o.titel || `Gefäß aus der Schatzkammer, Stück ${skNr + 1}`; }
-      bild.classList.remove('astro-rg-sk-wechsel');
-    }, 160);
+    const punkte = document.getElementById('astro-rg-sk-ansichten')!;
+    punkte.replaceChildren();
+    const fotos = skFotos(o);
+    punkte.hidden = fotos.length < 2;
+    if (fotos.length > 1) fotos.forEach((_: string, k: number) => {
+      const p = el('button', '') as HTMLButtonElement; p.type = 'button';
+      p.setAttribute('aria-label', `Ansicht ${k + 1}`);
+      p.addEventListener('click', () => skBild(k));
+      punkte.appendChild(p);
+    });
+    skBild(0);
     const text = document.getElementById('astro-rg-sk-text')!;
     text.replaceChildren();
     // Allgemeine Einführung (Vasa sacra) beim ersten Stück – also auch gleich beim Öffnen (Frank 2026-12-18)
@@ -1576,10 +1601,14 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       text.appendChild(d);
     }
     text.scrollTop = 0;
-    sk.querySelectorAll<HTMLButtonElement>('.astro-rg-sk-fach').forEach((f, i) => f.setAttribute('aria-pressed', String(i === skNr)));
+    sk.querySelectorAll<HTMLButtonElement>('.astro-rg-sk-fach').forEach((f, i) => {
+      f.setAttribute('aria-pressed', String(i === skNr));
+      if (i === skNr) f.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
   }
   function oeffneSchatzkammer(gal: any, nr = 0) {
-    if (!sk || skOffen) return;
+    if (!sk) return;
+    if (skOffen) { skZeige(nr); return; } // schon offen (z. B. Knopf in der Übersicht): nur das Stück wechseln
     skOffen = true; skZuletzt = document.activeElement as HTMLElement;
     skZeige(nr);
     const fl = skFluegel();
@@ -1777,7 +1806,15 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-sk-zu:hover, .astro-rg-sk-zu:focus-visible { background: rgba(255, 255, 255, 0.2); outline: none; }
   .astro-rg-sk-kurz { display: none; }
   .astro-rg-sk-mitte { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: 8px 70px; min-height: 0; }
-  .astro-rg-sk-vitrine { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .astro-rg-sk-vitrine { height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .astro-rg-sk-vitrine img { min-height: 0; }
+  .astro-rg-sk-ansichten { display: flex; gap: 10px; flex: none; }
+  .astro-rg-sk-ansichten[hidden] { display: none; }
+  .astro-rg-sk-ansichten { gap: 2px; }
+  .astro-rg-sk-ansichten button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  .astro-rg-sk-ansichten button::before { content: ''; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #e6cf8f; }
+  .astro-rg-sk-ansichten button[aria-pressed='true']::before { background: #e6cf8f; }
+  .astro-rg-sk-ansichten button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .astro-rg-sk-vitrine img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; margin: 0; transition: opacity 0.3s;
     -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 75% 80% at 50% 48%, #000 60%, transparent 100%); }
   .astro-rg-sk-vitrine img.astro-rg-sk-wechsel { opacity: 0; }
@@ -1798,7 +1835,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
   .astro-rg-sk-pfeil:hover, .astro-rg-sk-pfeil:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
   .astro-rg-sk-pfeil-l { left: 12px; } .astro-rg-sk-pfeil-r { right: 12px; }
-  .astro-rg-sk-reihe { display: flex; justify-content: center; gap: 12px; padding: 8px 16px 30px; overflow-x: auto; }
+  .astro-rg-sk-reihe { display: flex; justify-content: safe center; gap: 12px; padding: 8px 16px 30px; overflow-x: auto; }
   .astro-rg-sk-fach { position: relative; flex: none; width: 70px; height: 86px; padding: 0; border-radius: 6px; border: 2px solid rgba(197, 165, 90, 0.35); background: #000;
     cursor: pointer; opacity: 0.6; transition: opacity 0.2s, border-color 0.2s, box-shadow 0.2s; }
   .astro-rg-sk-fach img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; margin: 0; }

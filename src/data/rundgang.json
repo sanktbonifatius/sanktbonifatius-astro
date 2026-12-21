@@ -340,7 +340,7 @@
       "station": "tabernakel",
       "yaw": -74.5,
       "pitch": -9,
-      "_hinweis": "Knopf auf der Tür der Südsakristei. Öffnet die Schatzkammer als Vitrinen-Ansicht über dem Panorama (Frank 2026-12-17). Fotos seit 18.12.2026 echt (Inputs/Rundgang-Panoramen/Bilder Vasa sacra); zu den meisten Stücken fehlen noch Informationen – dann „text“ weglassen, es erscheint ein kurzer Hinweis. Ohne „foto“ zeigt die Vitrine „Foto folgt“.",
+      "_hinweis": "Knopf auf der Tür der Südsakristei. Öffnet die Schatzkammer als Vitrinen-Ansicht über dem Panorama (Frank 2026-12-17). Stücke und Bezeichnungen seit 21.12.2026 nach dem Inventarverzeichnis vasa sacra (Stand 13.04.2018); „fotos“ = Liste von Ansichten (Punkte zum Wechseln). Ohne „text“ steht nur das Foto da – nichts ankündigen.",
       "untertitel": "Die heiligen Gefäße von St. Bonifatius",
       "vorzeile": "Schatzkammer · Vasa sacra",
       "hinweis": "Kelch, Ziborium, Monstranz und andere kostbare Gefäße für den Gottesdienst – Vasa sacra, „heilige Gefäße“.",
@@ -353,24 +353,178 @@
       },
       "objekte": [
         {
-          "id": "kelch-gotisch",
-          "foto": "/uploads/jubilaeum/schatzkammer/kelch-gotisch.webp"
+          "id": "kelch-krieg-schwarzer",
+          "titel": "Messkelch",
+          "art": "Krieg & Schwarzer, Mainz",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-krieg-schwarzer-1.webp"
+          ]
         },
         {
-          "id": "schale-aehren",
-          "foto": "/uploads/jubilaeum/schatzkammer/schale-modern.webp"
+          "id": "kelch-beuron-1935",
+          "titel": "Messkelch",
+          "art": "Goldschmiede-Werkstatt Beuron · 1935",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-beuron-1935-1.webp",
+            "/uploads/jubilaeum/schatzkammer/kelch-beuron-1935-2.webp"
+          ]
         },
         {
-          "id": "ziborium-kreuz",
-          "foto": "/uploads/jubilaeum/schatzkammer/ziborium-kreuzknauf.webp"
+          "id": "kelch-karst-1895",
+          "titel": "Messkelch",
+          "art": "1895 · Primizkelch von Joseph Karst",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-karst-1895-1.webp",
+            "/uploads/jubilaeum/schatzkammer/kelch-karst-1895-2.webp",
+            "/uploads/jubilaeum/schatzkammer/kelch-karst-1895-3.webp"
+          ]
+        },
+        {
+          "id": "kelch-schoepping",
+          "titel": "Messkelch",
+          "art": "Pfarrer Wolfgang Schöpping",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-schoepping-1.webp"
+          ]
         },
         {
           "id": "ziborium-kristall",
-          "foto": "/uploads/jubilaeum/schatzkammer/ziborium-kristallknauf.webp"
+          "titel": "Ziborium",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/ziborium-kristall-1.webp",
+            "/uploads/jubilaeum/schatzkammer/ziborium-kristall-2.webp"
+          ]
+        },
+        {
+          "id": "ziborium-kreuz",
+          "titel": "Ziborium",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/ziborium-kreuz-1.webp"
+          ]
+        },
+        {
+          "id": "kelch-schlank",
+          "titel": "Messkelch",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-schlank-1.webp"
+          ]
+        },
+        {
+          "id": "pyxis",
+          "titel": "Pyxis",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/pyxis-1.webp",
+            "/uploads/jubilaeum/schatzkammer/pyxis-2.webp"
+          ]
+        },
+        {
+          "id": "kelch-silber",
+          "titel": "Messkelch",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-silber-1.webp"
+          ]
+        },
+        {
+          "id": "hostienschale-aehren",
+          "titel": "Hostienschale",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/hostienschale-aehren-1.webp",
+            "/uploads/jubilaeum/schatzkammer/hostienschale-aehren-2.webp"
+          ]
+        },
+        {
+          "id": "ziborium-inri",
+          "titel": "Ziborium",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/ziborium-inri-1.webp"
+          ]
         },
         {
           "id": "hostienschale-deckel",
-          "foto": "/uploads/jubilaeum/schatzkammer/hostienschale-deckel.webp"
+          "titel": "Hostienschale mit Deckel",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/hostienschale-deckel-1.webp",
+            "/uploads/jubilaeum/schatzkammer/hostienschale-deckel-2.webp"
+          ]
+        },
+        {
+          "id": "hostienschale",
+          "titel": "Hostienschale",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/hostienschale-1.webp",
+            "/uploads/jubilaeum/schatzkammer/hostienschale-2.webp"
+          ]
+        },
+        {
+          "id": "hostiendose-1937",
+          "titel": "Hostiendose",
+          "art": "mit der Inschrift „1937“",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/hostiendose-1937-1.webp"
+          ]
+        },
+        {
+          "id": "hostiendose-steine",
+          "titel": "Hostiendose",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/hostiendose-steine-1.webp"
+          ]
+        },
+        {
+          "id": "kelch-rauscher",
+          "titel": "Messkelch",
+          "art": "Wilhelm Rauscher, Fulda",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-rauscher-1.webp"
+          ]
+        },
+        {
+          "id": "kelch-rauscher-1947",
+          "titel": "Messkelch",
+          "art": "Wilhelm Rauscher, Fulda · 1947",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-rauscher-1947-1.webp"
+          ]
+        },
+        {
+          "id": "kelch-knauf",
+          "titel": "Messkelch",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-knauf-1.webp"
+          ]
+        },
+        {
+          "id": "kelch-deutsch",
+          "titel": "Messkelch",
+          "art": "Eigentum von Peter Deutsch",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-deutsch-1.webp"
+          ]
+        },
+        {
+          "id": "hostienschale-deutsch",
+          "titel": "Hostienschale",
+          "art": "Eigentum von Peter Deutsch",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/hostienschale-deutsch-1.webp",
+            "/uploads/jubilaeum/schatzkammer/hostienschale-deutsch-2.webp"
+          ]
+        },
+        {
+          "id": "strahlenmonstranz",
+          "titel": "Strahlen-Monstranz",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/strahlenmonstranz-1.webp",
+            "/uploads/jubilaeum/schatzkammer/strahlenmonstranz-2.webp"
+          ]
+        },
+        {
+          "id": "kelch-heinzmann-1937",
+          "titel": "Messkelch",
+          "art": "1937 · Primizkelch von Erich Heinzmann",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-heinzmann-1937-1.webp"
+          ]
         },
         {
           "id": "festtagsmonstranz",
@@ -380,6 +534,18 @@
           "mehr": [
             "Bezahlt wurde sie aus Silber und Edelsteinen, die Menschen aus der Gemeinde über Jahre gespendet oder vererbt hatten – allen voran Cornelia Höster und Georg Anton Günther. In der Mitte sitzt ein kleines Gehäuse aus Silber und Elfenbein, umgeben von einem doppelten Strahlenkranz.",
             "Die Eichenblätter erinnern an Bonifatius, der der Legende nach die Donar-Eiche fällte. Amethyste schmücken Kreuz, Knauf und Fuß."
+          ],
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-1.webp",
+            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-2.webp",
+            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-3.webp"
+          ]
+        },
+        {
+          "id": "bonifatius-reliquiar",
+          "titel": "Bonifatius-Reliquiar",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/bonifatius-reliquiar-1.webp"
           ]
         }
       ]
