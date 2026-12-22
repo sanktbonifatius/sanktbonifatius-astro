@@ -153,10 +153,11 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   ist an 5, 6 und 7 in `verdecker` eingetragen, damit sie vor den Tafeln steht.
 - **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
   **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). **21 freie Plätze:** über den
-  bisherigen Tafeln drei Reihen (`hoehe` 3,72 / 4,84 / 5,96) – Nordwand 4 + 3 + 3 (einer davon mit Andrea und
-  Christopher belegt), Südwand 3 + 3 + 3 – und drei übereinander rechts neben der Marienfigur (`entlang` 0,93,
-  `hoehe` 1,44 / 2,54 / 3,72). In der Reihenfolge der Liste füllen: untere Reihen zuerst, die Plätze neben der Figur
-  zuletzt (von 5 und 6 aus steht sie teilweise, von 7 aus fast ganz vor den beiden unteren). Auf dem
+  bisherigen Tafeln drei Reihen (`hoehe` 3,72 / 4,84 / 5,96) – Nordwand 4 + 3 + 3, Südwand 4 + 3 + 3 – und
+  einer rechts unten neben der Marienfigur (`entlang` 0,93, `hoehe` 1,44; darüber bei 2,54 hängen Andrea und
+  Christopher). **Füllreihenfolge = Reihenfolge der Liste (Frank, 22.12.2026):** zuerst der Platz unter Andrea und
+  Christopher, danach reihenweise nach oben, jede Reihe über beide Wände gedacht und von links angefangen (erst
+  Nordwand, dann Südwand). Von 5 und 6 aus steht die Figur teilweise, von 7 aus fast ganz vor den beiden Tafeln. Auf dem
   Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle freien Plätze als Platten mit Nummer, 1 = nächster
   freier (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft; für Station 9 wurden
   Pfeiler und Vorhang in `verdecker` nach oben verlängert. Nicht möglich: Nordwand `entlang` 3,2 ab `hoehe` 4,84 und
