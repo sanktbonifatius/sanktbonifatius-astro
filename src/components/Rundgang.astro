@@ -757,6 +757,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // unter Pannellums Zieh-Fläche (Umschauen bleibt überall möglich); Klicks werden selbst zugeordnet.
   const GT = daten.gedenktafeln;
   const TAFELN_AN = !!GT?.aktiv;
+  // Nur auf dem Entwicklungsserver: Adresse mit `?plaetze` zeigt die freien Vorrats-Plätze als leere Platten
+  const PLAETZE_ZEIGEN = import.meta.env.DEV && new URLSearchParams(location.search).has('plaetze');
   // Detailstufen (wie Mipmaps): Die Tafel wird in etwa der Größe gezeichnet, in der sie gerade im Bild erscheint
   // (75/150/300/600 px breit). Zu groß gezeichnet und dann stark verkleinert flimmert sie pixelig, zu klein
   // gezeichnet und vergrößert verschwimmt sie. Alle Maße im CSS hängen an --u (= Breite / 200).
@@ -786,9 +788,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     const waende = Object.fromEntries(GT.waende.map((w: any) => [w.id, w]));
     for (const t of GT.tafeln) {
       const w = waende[t.wand];
-      // Tafel ohne `geschichte` = leere Messingplatte (Platz für kommende Beiträge), nicht anklickbar
+      // Tafel ohne `geschichte` = Vorrats-Platz (Frank 22.12.2026): bleibt unsichtbar, bis ein Beitrag eingetragen ist.
       const g = t.geschichte ? daten.geschichten.find((x: any) => x.id === t.geschichte) : null;
-      if (!w || (t.geschichte && !g)) continue;
+      if (!w || (!g && !PLAETZE_ZEIGEN)) continue;
       const ax = (w.a.x / 100) * W, ay = (w.a.y / 100) * H, bx = (w.b.x / 100) * W, by = (w.b.y / 100) * H;
       const L = Math.hypot(bx - ax, by - ay), dx = (bx - ax) / L, dy = (by - ay) / L;
       const n: [number, number] = [dy, -dx];             // Vorderseite: links von a→b
