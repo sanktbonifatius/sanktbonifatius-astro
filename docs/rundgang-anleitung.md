@@ -154,12 +154,13 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   schiebt sich die Figur vor die Tafeln).
 - **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
   **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). Über den bisherigen Tafeln
-  sind drei Reihen vorbereitet (`hoehe` 3,72 / 4,84 / 5,96): Nordwand 4 + 4 + 3 (der erste ist mit Andrea und
-  Christopher belegt), Südwand 3 + 3 + 3, macht **19 freie Plätze**. In der Reihenfolge der Liste füllen: untere
+  sind drei Reihen vorbereitet (`hoehe` 3,72 / 4,84 / 5,96): je Wand 3 + 3 + 2 (der erste links ist mit Andrea und
+  Christopher belegt), macht **15 freie Plätze**. In der Reihenfolge der Liste füllen: untere
   Reihen zuerst, sie sind am besten lesbar. Auf dem Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle
-  freien Plätze als leere Platten (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft;
-  für Station 9 wurden Pfeiler und Vorhang in `verdecker` nach oben verlängert. Bewusst weggelassen: oben links außen
-  an der Nordwand (Rippenbogen) und eine Spalte über der Marienfigur (`entlang` 1,175 – berührt von Station 6 aus
+  freien Plätze als Platten mit Nummer, 1 = nächster freier (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft;
+  für Station 9 wurden Pfeiler und Vorhang in `verdecker` nach oben verlängert. Bewusst weggelassen: links außen
+  an der Nordwand (`entlang` 3,2 ab `hoehe` 3,72 und 2,37 bei 5,96 – ragen an **Station 16** in den Rippenbogen,
+  Frank 22.12.; neue Plätze am Bogen immer zuerst von 16 und 18 aus prüfen) und eine Spalte über der Marienfigur (`entlang` 1,175 – berührt von Station 6 aus
   ihren Kopf).
 - Für jede Geschichte auf einer Tafel ein **`tafelbild`** anlegen: Hochformat 480 × 600 px als WebP,
   Gesicht mittig (ovales Medaillon). Ohne `tafelbild` wird das kleine `vorschaubild` genommen, ohne beides
