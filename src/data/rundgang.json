@@ -245,6 +245,11 @@
       { "id": "chor-nord", "titel": "Chorwand Nord", "a": { "x": 83.6, "y": 29.2 }, "b": { "x": 83.6, "y": 14.8 }, "boden": 1.5 },
       { "id": "chor-sued", "titel": "Chorwand Süd (bei der Marienfigur)", "a": { "x": 83.6, "y": 85.2 }, "b": { "x": 83.6, "y": 70.8 }, "boden": 1.5 }
     ],
+    "standort": {
+      "_hinweis": "Genauer Kamerastandort NUR für die Tafeln (Frank 22.12.2026): x/y in % des Grundrisses, augenhoehe in m über dem Kirchenboden, blickrichtung in Grad. Aus gemeinsamen Wandpunkten berechnet (16 passend zu 15, 18 passend zu 17). Pfeile, Grundriss und Infopunkte benutzen weiter die position der Station.",
+      "galerie-nord-nah": { "x": 80.479, "y": 21.416, "augenhoehe": 3.14, "blickrichtung": 5.48 },
+      "galerie-sued-nah": { "x": 80.512, "y": 78.33, "augenhoehe": 3.171, "blickrichtung": -5.45 }
+    },
     "korrektur": {
       "_hinweis": "Drehkorrektur in Grad je Station und Wand (positiv = im Bild nach rechts), gemessen an der Kante glatte Wand/Rippen in den Original-Panoramen und gegengeprüft an der Marienfigur (05.11.). Ausgleich für kleine Lagefehler der Stationen, die mit der Entfernung wachsen. Statt Zahl auch [Drehung, Neigung] möglich. 6 und 7 bewusst ohne (von Frank abgenommen).",
       "taufstein": { "chor-nord": -5.9, "chor-sued": -8.3 },
@@ -325,6 +330,7 @@
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 1.44, "geschichte": "mechthild-vogel" },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 1.44, "geschichte": "luitgard-lintl" },
       { "wand": "chor-nord", "entlang": 2.37, "hoehe": 3.72, "geschichte": "andrea-christopher-gloeckler" },
+      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 3.72 },
       { "wand": "chor-nord", "entlang": 1.53, "hoehe": 3.72 },
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 3.72 },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 3.72 },
@@ -336,12 +342,15 @@
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 4.84 },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 4.84 },
       { "wand": "chor-sued", "entlang": 2.025, "hoehe": 4.84 },
+      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 5.96 },
       { "wand": "chor-nord", "entlang": 1.53, "hoehe": 5.96 },
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 5.96 },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 5.96 },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 5.96 },
+      { "wand": "chor-sued", "entlang": 2.025, "hoehe": 5.96 },
       { "wand": "chor-sued", "entlang": 0.93, "hoehe": 1.44 },
-      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 2.54 }
+      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 2.54 },
+      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 3.72 }
     ]
   },
   "_geschichtenHinweis": "Videos liegen nicht gelistet auf YouTube (Kanal @bonifatiusffm), Feld „youtube“ = Video-ID. poster = lokales 16:9-Bild für die Zwei-Klick-Lösung, tafelbild = 480 × 600 Hochformat für die Tafel. abschrift = Wortlaut (Absätze) zum Nachlesen. Beiträge mit Foto: medium „text“ (oder „audio“ mit „datei“), Fotos in „bilder“, Text in „text“ (Absätze als Liste), mehrere Personen in „stimmen“. Kurze Texte ohne Foto: in „beitraege“ der Sammeltafel „stimmen-aus-der-gemeinde“ (name, auszug = eingravierter Satz, text).",

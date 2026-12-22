@@ -865,13 +865,18 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         const s = stationen[viewer.getScene()];
         const k = GT.korrektur?.[s.id]?.[w.id] ?? 0;
         const [kd, kn] = Array.isArray(k) ? k : [k, 0];
-        const [y0, p0] = winkel(s, tafel.mitte);
+        const [y0, p0] = winkel(fuerTafeln(s), tafel.mitte);
         const yaw = wrap(y0 + kd), pitch = p0 + kn;
         viewer.lookAt(pitch, yaw, Math.min(viewer.getHfov(), 70), ruhig ? false : 600);
       });
       tafelEbene.append(schatten, ...kanten.map((k) => k.el), el);
       tafeln.push(tafel);
     }
+  }
+  // `standort`: nachgemessener Kamerastandort nur für die Tafeln (ganz nah an der Wand zählt jeder Zentimeter)
+  function fuerTafeln(st: Station): Station {
+    const o = GT.standort?.[st.id];
+    return o ? { ...st, position: { x: o.x, y: o.y }, boden: 0, kamerahoehe: o.augenhoehe, blickrichtung: o.blickrichtung } : st;
   }
   function winkel(s: Station, [x, y, z]: [number, number, number]): Eck {
     const sx = (s.position.x / 100) * W, sy = (s.position.y / 100) * H;
@@ -893,7 +898,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // die Winkel aller Eckpunkte, welche Plattenkanten zur Kamera zeigen und wo der Glanz liegt
   type Sicht = { t: Tafel; winkel: Eck[]; meter: number; kanten: Kante[]; glanz: number };
   const tafelnProStation: Record<string, Sicht[]> = {};
-  for (const s of Object.values(stationen)) {
+  for (const st of Object.values(stationen)) {
+    const s = fuerTafeln(st);
     const sx = (s.position.x / 100) * W, sy = (s.position.y / 100) * H, sz = auge(s);
     tafelnProStation[s.id] = tafeln
       .filter((t) => !t.wand.verdecktVon?.includes(s.id) && (sx - t.mitte[0]) * t.n[0] + (sy - t.mitte[1]) * t.n[1] > 0.3)
