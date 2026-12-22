@@ -142,20 +142,22 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
 - `verdecker`: Dinge, die von einer Station aus **vor** den Tafeln stehen (das Foto kennt keine Tiefe):
   Umriss in Blickwinkeln `[Drehung, Neigung]` wie bei Pannellum. Dort wird die Tafelebene ausgeschnitten,
   das echte Objekt aus dem Foto bleibt sichtbar, Klicks darauf öffnen keine Tafel. Bisher: Lesepult am
-  Chorraum (Stationen 1–5, 10–13), Osterkerze (Empore), an Station 9 Pfeiler, Osterkerze und Vorhang.
+  Chorraum (Stationen 1–5, 10–13), Osterkerze (Empore), an Station 9 Pfeiler, Osterkerze und Vorhang, Marienfigur (Stationen 5, 6, 7, 18).
   Ausmessen: Ausschnitt des Panoramas mit Gradraster erzeugen, Ecken des Objekts ablesen.
 - **Belegung seit 18.12.2026:** Nordwand voll (4 × 2 Tafeln, zuletzt Norbert unten rechts). Südwand links der
   Marienfigur (Frank, 18.12.): oben die verkleinerte Sammeltafel „Stimmen aus der Gemeinde“ (`groesse` [1.4, 0.86],
   Mitte `entlang` 3,3 / `hoehe` 2,54, Oberkante 2,97 m wie die obere Nordreihe – höher wird die Wand durch den
   Rippenbogen schmaler), darunter zwei Einzeltafeln nebeneinander (`entlang` 3,725 und 2,875, `hoehe` 1,44):
   Mechthild links, Luitgard rechts – bündig mit der Sammeltafel. Die Gruppe sitzt 10 cm weiter zur Kirchenmitte als
-  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Ausprobiert und
-  verworfen: eine Spalte rechts neben der Marienfigur (rechts beginnt an Station 18 der Pfeiler, von 6/7 aus
-  schiebt sich die Figur vor die Tafeln).
+  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Rechts neben der Marienfigur ist genau eine
+  Spalte mit zwei Tafeln möglich (seit 22.12.2026 als Vorrats-Plätze): weiter rechts und höher beginnt der Bogen. Von
+  5, 6 und 7 aus steht die Figur davor – ihr Umriss ist dort in `verdecker` eingetragen; von 7 aus sind die beiden
+  Tafeln fast ganz verdeckt.
 - **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
   **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). Über den bisherigen Tafeln
   sind drei Reihen vorbereitet (`hoehe` 3,72 / 4,84 / 5,96): je Wand 3 + 3 + 2 (der erste links ist mit Andrea und
-  Christopher belegt), macht **15 freie Plätze**. In der Reihenfolge der Liste füllen: untere
+  Christopher belegt), dazu zwei Plätze übereinander rechts neben der Marienfigur
+  (`entlang` 0,93, `hoehe` 1,44 und 2,54), macht **17 freie Plätze**. In der Reihenfolge der Liste füllen: untere
   Reihen zuerst, sie sind am besten lesbar. Auf dem Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle
   freien Plätze als Platten mit Nummer, 1 = nächster freier (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft;
   für Station 9 wurden Pfeiler und Vorhang in `verdecker` nach oben verlängert. Bewusst weggelassen: links außen
