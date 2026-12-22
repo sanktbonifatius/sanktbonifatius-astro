@@ -149,21 +149,24 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   Mitte `entlang` 3,3 / `hoehe` 2,54, Oberkante 2,97 m wie die obere Nordreihe – höher wird die Wand durch den
   Rippenbogen schmaler), darunter zwei Einzeltafeln nebeneinander (`entlang` 3,725 und 2,875, `hoehe` 1,44):
   Mechthild links, Luitgard rechts – bündig mit der Sammeltafel. Die Gruppe sitzt 10 cm weiter zur Kirchenmitte als
-  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Rechts neben der Marienfigur ist genau eine
-  Spalte mit zwei Tafeln möglich (seit 22.12.2026 als Vorrats-Plätze): weiter rechts und höher beginnt der Bogen. Von
-  5, 6 und 7 aus steht die Figur davor – ihr Umriss ist dort in `verdecker` eingetragen; von 7 aus sind die beiden
-  Tafeln fast ganz verdeckt.
+  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Rechts neben der Marienfigur: siehe Vorrats-Plätze. Ihr Umriss
+  ist an 5, 6 und 7 in `verdecker` eingetragen, damit sie vor den Tafeln steht.
 - **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
-  **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). Über den bisherigen Tafeln
-  sind drei Reihen vorbereitet (`hoehe` 3,72 / 4,84 / 5,96): je Wand 3 + 3 + 2 (der erste links ist mit Andrea und
-  Christopher belegt), dazu zwei Plätze übereinander rechts neben der Marienfigur
-  (`entlang` 0,93, `hoehe` 1,44 und 2,54), macht **17 freie Plätze**. In der Reihenfolge der Liste füllen: untere
-  Reihen zuerst, sie sind am besten lesbar. Auf dem Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle
-  freien Plätze als Platten mit Nummer, 1 = nächster freier (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft;
-  für Station 9 wurden Pfeiler und Vorhang in `verdecker` nach oben verlängert. Bewusst weggelassen: links außen
-  an der Nordwand (`entlang` 3,2 ab `hoehe` 3,72 und 2,37 bei 5,96 – ragen an **Station 16** in den Rippenbogen,
-  Frank 22.12.; neue Plätze am Bogen immer zuerst von 16 und 18 aus prüfen) und eine Spalte über der Marienfigur (`entlang` 1,175 – berührt von Station 6 aus
-  ihren Kopf).
+  **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). **21 freie Plätze:** über den
+  bisherigen Tafeln drei Reihen (`hoehe` 3,72 / 4,84 / 5,96) – Nordwand 4 + 3 + 3 (einer davon mit Andrea und
+  Christopher belegt), Südwand 3 + 3 + 3 – und drei übereinander rechts neben der Marienfigur (`entlang` 0,93,
+  `hoehe` 1,44 / 2,54 / 3,72). In der Reihenfolge der Liste füllen: untere Reihen zuerst, die Plätze neben der Figur
+  zuletzt (von 5 und 6 aus steht sie teilweise, von 7 aus fast ganz vor den beiden unteren). Auf dem
+  Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle freien Plätze als Platten mit Nummer, 1 = nächster
+  freier (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft; für Station 9 wurden
+  Pfeiler und Vorhang in `verdecker` nach oben verlängert. Nicht möglich: Nordwand `entlang` 3,2 ab `hoehe` 4,84 und
+  Südwand weiter rechts als 0,93 (Rippenbogen), direkt über der Marienfigur (`entlang` 1,175 – berührt von Station 6
+  aus ihren Kopf).
+- `standort` (22.12.2026): genauer Kamerastandort **nur für die Tafeln** an Station 16 und 18. So nah an der Wand
+  verschiebt schon ein kleiner Lagefehler die Tafeln deutlich; vorher wirkte die Wand von 16 aus voller als von 15.
+  Berechnet aus gemeinsamen Putzstrukturen: beide Panoramen auf die Wandebene entzerrt, Merkmale zugeordnet
+  (OpenCV SIFT), Standort, Augenhöhe und Blickrichtung von 16 an 15 und von 18 an 17 angepasst (Restfehler im Mittel
+  unter 0,1°, vorher rund 3°). Pfeile, Grundriss und Infopunkte benutzen weiter `position`.
 - Für jede Geschichte auf einer Tafel ein **`tafelbild`** anlegen: Hochformat 480 × 600 px als WebP,
   Gesicht mittig (ovales Medaillon). Ohne `tafelbild` wird das kleine `vorschaubild` genommen, ohne beides
   die Initialen.
