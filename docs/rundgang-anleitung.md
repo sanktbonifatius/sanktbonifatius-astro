@@ -112,8 +112,8 @@ Testläufen als irritierend empfunden). Knopf: „Direkt zu den Lebenslinien“,
 (, ganz nah)“. Interne IDs (`galerie-nord` usw., `heiligengalerie`, `gedenktafeln`) und Dateinamen bleiben unverändert.
 
 Seit 05.11.2026 (Franks Konzept) hängen die Geschichten als **goldene Tafeln fest an den beiden glatten
-Chorwänden** links und rechts vom Hochaltar – 4 × 2 an der Nordwand, 2 × 2 an der Südwand neben der
-Marienfigur. Die Tafeln sind echte Rechtecke im Raum (55 × 74 cm, 2 cm stark, mit Wandschatten), die
+Chorwänden** links und rechts vom Hochaltar – links vom Hochaltar (Nordwand) und rechts neben der
+Marienfigur (Südwand). Die Tafeln sind echte Rechtecke im Raum (55 × 74 cm, 2 cm stark, mit Wandschatten), die
 für jede Station perspektivisch ins Bild gerechnet werden; sie wirken deshalb von überall „angeschraubt“.
 Antippen öffnet die Geschichte. Der Knopf „Direkt zur Bonifatianer Galerie“ springt zu Station 6 mit Blick
 auf beide Wände. Unter der Ortsliste stehen die Geschichten der Tafeln zusätzlich als Liste.
@@ -128,8 +128,9 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   Prozent wie die Stationen, Vorderseite links von a→b) mit Bodenhöhe davor.
 - `tafeln`: je Tafel `wand`, `entlang` (Mitte in m ab Punkt `a`, also vom Südende her; größere Zahl =
   weiter links im Bild), `hoehe` (Mitte in m über dem Boden des Altarraums) und `geschichte` (ID).
-  **Neue Geschichte aufhängen:** Geschichte unten anlegen (siehe Muster) und ihre ID bei einer Tafel
-  eintragen.
+  **Neue Geschichte aufhängen:** Geschichte unten anlegen (siehe Muster) und ihre ID beim nächsten freien
+  Vorrats-Platz eintragen (`"geschichte": "…"`), mehr ist nicht nötig. Kurze, allgemeine Statements ohne Foto
+  kommen als weiterer Eintrag in `beitraege` der Sammeltafel.
 - `korrektur`: kleine Drehkorrektur in Grad je Station und Wand. Die Stationen sind auf etwa einen halben
   Meter genau eingemessen; aus der Ferne wird daraus ein sichtbarer Versatz. Gemessen am Übergang glatte
   Wand → Rippen im Original-Panorama, gegengeprüft an der Marienfigur. Positiv = im Bild nach rechts.
@@ -148,11 +149,18 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   Mitte `entlang` 3,3 / `hoehe` 2,54, Oberkante 2,97 m wie die obere Nordreihe – höher wird die Wand durch den
   Rippenbogen schmaler), darunter zwei Einzeltafeln nebeneinander (`entlang` 3,725 und 2,875, `hoehe` 1,44):
   Mechthild links, Luitgard rechts – bündig mit der Sammeltafel. Die Gruppe sitzt 10 cm weiter zur Kirchenmitte als
-  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Damit sind beide Wände voll. Ausprobiert und
+  die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Ausprobiert und
   verworfen: eine Spalte rechts neben der Marienfigur (rechts beginnt an Station 18 der Pfeiler, von 6/7 aus
   schiebt sich die Figur vor die Tafeln).
-- Eine Tafel **ohne `geschichte`** bleibt als leere Messingplatte mit der Gravur (leere Gravur, seit 18.12.2026 ohne „Weitere Geschichten folgen“)
-  hängen (nicht anklickbar, nicht in der Liste). So bleibt die Wand gefüllt, bis weitere Beiträge kommen.
+- **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
+  **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). Über den bisherigen Tafeln
+  sind drei Reihen vorbereitet (`hoehe` 3,72 / 4,84 / 5,96): Nordwand 4 + 4 + 3 (der erste ist mit Andrea und
+  Christopher belegt), Südwand 3 + 3 + 3, macht **19 freie Plätze**. In der Reihenfolge der Liste füllen: untere
+  Reihen zuerst, sie sind am besten lesbar. Auf dem Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle
+  freien Plätze als leere Platten (auf der echten Seite wirkungslos). Alle Plätze sind von allen Stationen geprüft;
+  für Station 9 wurden Pfeiler und Vorhang in `verdecker` nach oben verlängert. Bewusst weggelassen: oben links außen
+  an der Nordwand (Rippenbogen) und eine Spalte über der Marienfigur (`entlang` 1,175 – berührt von Station 6 aus
+  ihren Kopf).
 - Für jede Geschichte auf einer Tafel ein **`tafelbild`** anlegen: Hochformat 480 × 600 px als WebP,
   Gesicht mittig (ovales Medaillon). Ohne `tafelbild` wird das kleine `vorschaubild` genommen, ohne beides
   die Initialen.
@@ -449,7 +457,7 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Infopunkt und Geschichte öffnen und mit × oder Esc schließen
 - [ ] Schatzkammer: Knopf auf der Südsakristei-Tür (Station 8), Türflügel öffnen sich, Blättern mit Pfeilen/Fächern/Wischen, „Zurück in die Kirche“ und Esc schließen die Flügel wieder; „In der Schatzkammer ansehen“ aus der Übersicht springt hin
 - [ ] Geschichte: erst Vorschaubild mit „Video abspielen“, nach Klick spielt das YouTube-Video; Schließen stoppt es; „Zum Nachlesen“ klappt auf
-- [ ] Leere Tafeln sind nicht anklickbar
+- [ ] Vorrats-Plätze ohne Geschichte sind unsichtbar (nur lokal mit `?plaetze` zu sehen)
 - [ ] Vollbild ein und aus
 - [ ] Nur Tastatur: Tab erreicht Wegpunkte und Punkte, Enter öffnet, Pfeiltasten drehen
 - [ ] Liste „Alle Orte im Überblick“: „Hier umschauen“ springt zur Station
