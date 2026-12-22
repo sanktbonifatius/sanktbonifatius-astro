@@ -316,7 +316,7 @@
         { "titel": "Vorhang mit Glasrahmen", "umriss": [[98.6, 27], [105.6, 27], [105.44, 20.05], [105.35, -18.07], [98.31, -18.2], [98.31, 20.2]] }
       ]
     },
-    "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ = Vorrats-Platz (Frank 22.12.2026): fertig eingemessen, aber unsichtbar, bis ein Beitrag eingetragen ist; Reihenfolge = in dieser Reihenfolge füllen (untere Reihen zuerst). Lokal mit ?plaetze in der Adresse sichtbar. „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ hängt seit 18.12.2026 verkleinert oben, darunter zwei Einzeltafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
+    "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ = Vorrats-Platz (Frank 22.12.2026): fertig eingemessen, aber unsichtbar, bis ein Beitrag eingetragen ist; Reihenfolge der Liste = Füllreihenfolge (Frank 22.12.2026): erst der Platz rechts unten neben der Marienfigur, dann reihenweise nach oben, jede Reihe über beide Wände von links nach rechts. Lokal mit ?plaetze in der Adresse sichtbar. „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ hängt seit 18.12.2026 verkleinert oben, darunter zwei Einzeltafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
     "tafeln": [
       { "wand": "chor-nord", "entlang": 3.2, "hoehe": 2.6, "geschichte": "barbara-lamprecht" },
       { "wand": "chor-nord", "entlang": 2.37, "hoehe": 2.6, "geschichte": "martina-laudan" },
@@ -329,13 +329,16 @@
       { "wand": "chor-sued", "entlang": 3.3, "hoehe": 2.54, "groesse": [1.4, 0.86], "geschichte": "stimmen-aus-der-gemeinde" },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 1.44, "geschichte": "mechthild-vogel" },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 1.44, "geschichte": "luitgard-lintl" },
-      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 3.72, "geschichte": "andrea-christopher-gloeckler" },
+      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 2.54, "geschichte": "andrea-christopher-gloeckler" },
+      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 1.44 },
       { "wand": "chor-nord", "entlang": 3.2, "hoehe": 3.72 },
+      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 3.72 },
       { "wand": "chor-nord", "entlang": 1.53, "hoehe": 3.72 },
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 3.72 },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 3.72 },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 3.72 },
       { "wand": "chor-sued", "entlang": 2.025, "hoehe": 3.72 },
+      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 3.72 },
       { "wand": "chor-nord", "entlang": 2.37, "hoehe": 4.84 },
       { "wand": "chor-nord", "entlang": 1.53, "hoehe": 4.84 },
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 4.84 },
@@ -347,10 +350,7 @@
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 5.96 },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 5.96 },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 5.96 },
-      { "wand": "chor-sued", "entlang": 2.025, "hoehe": 5.96 },
-      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 1.44 },
-      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 2.54 },
-      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 3.72 }
+      { "wand": "chor-sued", "entlang": 2.025, "hoehe": 5.96 }
     ]
   },
   "_geschichtenHinweis": "Videos liegen nicht gelistet auf YouTube (Kanal @bonifatiusffm), Feld „youtube“ = Video-ID. poster = lokales 16:9-Bild für die Zwei-Klick-Lösung, tafelbild = 480 × 600 Hochformat für die Tafel. abschrift = Wortlaut (Absätze) zum Nachlesen. Beiträge mit Foto: medium „text“ (oder „audio“ mit „datei“), Fotos in „bilder“, Text in „text“ (Absätze als Liste), mehrere Personen in „stimmen“. Kurze Texte ohne Foto: in „beitraege“ der Sammeltafel „stimmen-aus-der-gemeinde“ (name, auszug = eingravierter Satz, text).",
