@@ -757,7 +757,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // unter Pannellums Zieh-Fläche (Umschauen bleibt überall möglich); Klicks werden selbst zugeordnet.
   const GT = daten.gedenktafeln;
   const TAFELN_AN = !!GT?.aktiv;
-  // Nur auf dem Entwicklungsserver: Adresse mit `?plaetze` zeigt die freien Vorrats-Plätze als leere Platten
+  // Nur auf dem Entwicklungsserver: Adresse mit `?plaetze` zeigt die freien Vorrats-Plätze als leere, nummerierte Platten
   const PLAETZE_ZEIGEN = import.meta.env.DEV && new URLSearchParams(location.search).has('plaetze');
   // Detailstufen (wie Mipmaps): Die Tafel wird in etwa der Größe gezeichnet, in der sie gerade im Bild erscheint
   // (75/150/300/600 px breit). Zu groß gezeichnet und dann stark verkleinert flimmert sie pixelig, zu klein
@@ -784,6 +784,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // Viewer über allen Punkten (Frank 2026-12-15: Schrift verschwand von Station 5 hinter Infopunkten).
   rgViewerEl.appendChild(tafelLabel);
   const tafeln: Tafel[] = [];
+  let platzNr = 0;                                       // Nummer der freien Plätze (nur in der ?plaetze-Vorschau)
   if (TAFELN_AN) {
     const waende = Object.fromEntries(GT.waende.map((w: any) => [w.id, w]));
     for (const t of GT.tafeln) {
@@ -854,7 +855,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         el.classList.add('astro-rg-tafel-leer');
         el.tabIndex = -1;
         el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = '<span class="astro-rg-tafel-bild"></span><span class="astro-rg-tafel-titel"></span>';
+        el.innerHTML = `<span class="astro-rg-tafel-nummer">${++platzNr}</span>`;
       }
       const tafel: Tafel = { g, wand: w, mitte: [cx, cy, cz], n, el, stufe: 0, punkte, kanten, schatten,
         seiten: tho / tbr, mass: tbr / GT.format.breite, w: 0, h: 0 };
@@ -1995,8 +1996,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     text-shadow: 0 calc(0.7 * var(--u)) 0 rgba(255, 240, 196, 0.7), 0 calc(-0.5 * var(--u)) 0 rgba(30, 18, 2, 0.5); }
   /* leere Platte: nur Messing mit leerem Medaillon und kleiner Gravur */
   .astro-rg-tafel-leer { justify-content: center; }
-  .astro-rg-tafel-leer .astro-rg-tafel-bild { opacity: 0.55; }
-  .astro-rg-tafel-leer .astro-rg-tafel-titel { opacity: 0.75; font-size: calc(12 * var(--u)); }
+  .astro-rg-tafel-nummer { font-size: calc(110 * var(--u)); font-weight: 700; line-height: 1; }
   .astro-rg-tafel-initialen { font-size: calc(42 * var(--u)); letter-spacing: calc(2 * var(--u)); color: #4a330c;
     text-shadow: 0 calc(0.8 * var(--u)) 0 rgba(255, 240, 196, 0.75), 0 calc(-0.6 * var(--u)) 0 rgba(40, 25, 2, 0.55); }
   /* Gravur: dunkel vertieft – Schattenkante oben, Lichtkante unten */
