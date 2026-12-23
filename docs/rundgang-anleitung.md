@@ -124,6 +124,9 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   zurück (Einstellungen in `heiligengalerie`, Code ist noch vorhanden).
 - `titel`: Name überall auf der Seite („Bonifatianer Galerie“), dazu `untertitel` („Lebenslinien in St. Bonifatius“).
 - `direkt`: Ziel des Knopfs „Direkt zur Bonifatianer Galerie“ (Station und Blick in Grad).
+- **Blickwinkel (23.12.2026):** `hfov` in `startblick` einer Station und in `direkt` (Standard 100; größer = wie ein
+  Schritt zurück), `hfovHochkant` gilt am Handy. Station 16 hat 116 bzw. 80 und `"ankunft": "startblick"`, damit alle
+  drei Reihen der Nordwand im Bild sind.
 - `format`: Tafelgröße in Metern. `waende`: die beiden Wandflächen als Strecke im Grundriss (`a`, `b` in
   Prozent wie die Stationen, Vorderseite links von a→b) mit Bodenhöhe davor.
 - `tafeln`: je Tafel `wand`, `entlang` (Mitte in m ab Punkt `a`, also vom Südende her; größere Zahl =
@@ -144,7 +147,10 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   das echte Objekt aus dem Foto bleibt sichtbar, Klicks darauf öffnen keine Tafel. Bisher: Lesepult am
   Chorraum (Stationen 1–5, 10–13), Osterkerze (Empore), an Station 9 Pfeiler, Osterkerze und Vorhang, Marienfigur (Stationen 5, 6, 7, 18).
   Ausmessen: Ausschnitt des Panoramas mit Gradraster erzeugen, Ecken des Objekts ablesen.
-- **Belegung seit 18.12.2026:** Nordwand voll (4 × 2 Tafeln, zuletzt Norbert unten rechts). Südwand links der
+- **Belegung Nordwand seit 23.12.2026 (Werner):** Die acht Tafeln sind je eine Reihe nach oben gerückt (`hoehe` 3,72
+  und 2,6), darunter ist eine neue Reihe (1,48) mit Werner auf dem zweiten Platz von links (`entlang` 2,37). Den Platz
+  ganz links (3,2) verdeckt von Station 15 aus teilweise die Osterkerze, die beiden rechten das Lesepult.
+- **Belegung Südwand seit 18.12.2026:** Südwand links der
   Marienfigur (Frank, 18.12.): oben die verkleinerte Sammeltafel „Stimmen aus der Gemeinde“ (`groesse` [1.4, 0.86],
   Mitte `entlang` 3,3 / `hoehe` 2,54, Oberkante 2,97 m wie die obere Nordreihe – höher wird die Wand durch den
   Rippenbogen schmaler), darunter zwei Einzeltafeln nebeneinander (`entlang` 3,725 und 2,875, `hoehe` 1,44):
@@ -153,9 +159,10 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   ist an 5, 6 und 7 in `verdecker` eingetragen, damit sie vor den Tafeln steht.
 - **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
   **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). **20 freie Plätze (Stand 23.12.2026):** über den
-  bisherigen Tafeln drei Reihen (`hoehe` 3,72 / 4,84 / 5,96) – Nordwand 4 + 3 + 3, Südwand 4 + 3 + 3. Der
-  Platz rechts unten neben der Marienfigur (`entlang` 0,93, `hoehe` 1,44) ist seit 23.12.2026 mit Werner (Video)
-  belegt; darüber bei 2,54 hängen Andrea und Christopher. **Füllreihenfolge = Reihenfolge der Liste (Frank, 22.12.2026):** zuerst der Platz unter Andrea und
+  bisherigen Tafeln Reihen (`hoehe` 3,72 / 4,84 / 5,96) – Nordwand 3 + 3 (ab 4,84), Südwand 4 + 3 + 3 –, dazu drei in der unteren
+  Reihe der Nordwand (`hoehe` 1,48) und einer rechts unten neben der Marienfigur (`entlang` 0,93, `hoehe` 1,44;
+  darüber bei 2,54 hängen Andrea und Christopher). **Füllreihenfolge = Reihenfolge der Liste (Frank, 22.12.2026; untere Nordreihe ergänzt 23.12.2026):** zuerst die untere
+  Reihe der Nordwand, dann der Platz unter Andrea und
   Christopher, danach reihenweise nach oben, jede Reihe über beide Wände gedacht und von links angefangen (erst
   Nordwand, dann Südwand). Von 5 und 6 aus steht die Figur teilweise, von 7 aus fast ganz vor den beiden Tafeln. Auf dem
   Entwicklungsserver zeigt `/100-jahre/rundgang/?plaetze` alle freien Plätze als Platten mit Nummer, 1 = nächster
@@ -324,6 +331,20 @@ gemessene Lage im Bild (`yaw`, `pitch`), genau wie für die Empore.
 
 ## Schatzkammer (17.12.2026)
 
+**Zwei Ansichten, umschaltbar (Werner, 23.12.2026):** Feld `ansicht` bei `galerien[0]` in `rundgang.json`.
+
+- `"vitrinen"` (aktiv): Beim Betreten hängen alle Stücke zugleich in gläsernen Vitrinen (Computer 8 × 3 ohne Rollen,
+  Handy drei nebeneinander, rollbar). Antippen zeigt das Stück groß mit allen Fotos und dem **ganzen** Text (`text` und
+  `mehr` ohne Aufklappen). „Alle Vitrinen“ oder Esc führt zurück, „Was heißt ‚Vasa sacra‘?“ öffnet die Einführung.
+- `"reihe"`: **Franks Fassung vom 17.–21.12.2026** (Startseite „Vasa sacra“, ein Stück groß, Auswahlreihe unten). Ihr
+  Code ist unverändert vorhanden. **Rückgängig machen:** dieses eine Wort auf `"reihe"` ändern.
+- Nicht vom Schalter betroffen sind die Inhalte: Bonifatius-Kelch (`kelch-beuron-1935`, vorher „Messkelch“ ohne Text,
+  zweiter Platz), Festtagsmonstranz (vorher Platz 23) und Bonifatius-Reliquiar (vorher Platz 24, ohne Text; Text jetzt
+  vom Infopunkt I „Bonifatiusreliquie“) stehen seit 23.12.2026 am Anfang der Liste. Alter Stand komplett:
+  `git show d6d92c7:src/data/rundgang.json`.
+
+Beschreibung der Fassung `"reihe"`; Knopf, Türflügel und Übersicht gelten für beide:
+
 An Station 8 „Vor dem Tabernakel“ sitzt beim Blick nach links ein goldener, leicht pulsierender Knopf
 „Schatzkammer“ auf der Tür der **Südsakristei**. Antippen → zwei Türflügel schwingen auf, dahinter füllt die
 Schatzkammer das ganze Panoramabild: dunkler Raum mit Spotlicht, immer ein Stück groß „in der Vitrine“, daneben
@@ -462,6 +483,7 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Tafeln: beim Drüberfahren erscheint der Titel, Tab springt von Tafel zu Tafel und dreht den Blick dorthin
 - [ ] „Rundgang starten“: Weiter/Zurück, von „Vor der Kirche“ bis Station 14, „Rundgang beenden“
 - [ ] Infopunkt und Geschichte öffnen und mit × oder Esc schließen
+- [ ] Schatzkammer, Vitrinenwand: alle Stücke sichtbar, Antippen zeigt Fotos und ganzen Text, „Alle Vitrinen“/Esc zurück
 - [ ] Schatzkammer: Knopf auf der Südsakristei-Tür (Station 8), Türflügel öffnen sich, Blättern mit Pfeilen/Fächern/Wischen, „Zurück in die Kirche“ und Esc schließen die Flügel wieder; „In der Schatzkammer ansehen“ aus der Übersicht springt hin
 - [ ] Geschichte: erst Vorschaubild mit „Video abspielen“, nach Klick spielt das YouTube-Video; Schließen stoppt es; „Zum Nachlesen“ klappt auf
 - [ ] Vorrats-Plätze ohne Geschichte sind unsichtbar (nur lokal mit `?plaetze` zu sehen)
