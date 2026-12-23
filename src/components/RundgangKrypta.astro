@@ -1,0 +1,252 @@
+---
+// Schatzkammer als bildfüllende Krypta (Werner 23.12.2026), Ansicht "krypta" der Galerie „schatzkammer“ in rundgang.json.
+// Dunkler Raum als gezeichnete Silhouette (SVG), darin alle Stücke beleuchtet in Glasvitrinen auf goldenen Ständern.
+// Geöffnet wird von Rundgang.astro über das Ereignis „krypta:auf“ (detail.nr = Stück oder -1 = Raum).
+// Später: die Zeichnung `.astro-kr-kulisse` gegen ein 360°-Bild der echten Krypta tauschen.
+const { sk } = Astro.props;
+
+// Freigestellte Fotos liegen neben den Originalen im Unterordner „frei“ (scripts/freistellen.swift)
+const frei = (f: string) => f.replace('/schatzkammer/', '/schatzkammer/frei/');
+const fotos = (o: any): string[] => (o.fotos || (o.foto ? [o.foto] : [])).map(frei);
+
+// Bühne 1600 × 900: x/y = Fußpunkt des Ständers, s = Größe. Mitte = die drei wertvollsten Stücke.
+const MITTE: Record<string, { x: number; y: number; s: number }> = {
+  'bonifatius-reliquiar': { x: 556, y: 872, s: 1.1 },
+  'kelch-beuron-1935': { x: 800, y: 884, s: 1.26 },
+  festtagsmonstranz: { x: 1044, y: 872, s: 1.1 },
+};
+const PLAETZE = [
+  // vorne links und rechts
+  ...[78, 226, 374, 1226, 1374, 1522].map((x) => ({ x, y: 868, s: 0.72 })),
+  // auf der Stufe dahinter
+  ...[110, 246, 382, 1218, 1354, 1490].map((x) => ({ x, y: 624, s: 0.62 })),
+  // ganz hinten, oben an der Treppe
+  ...[176, 332, 488, 644, 800, 956, 1112, 1268, 1424].map((x) => ({ x, y: 402, s: 0.52 })),
+];
+let frei_nr = 0;
+const stuecke = sk.objekte.map((o: any, i: number) => {
+  const mitte = MITTE[o.id];
+  return { ...o, i, mitte: !!mitte, platz: mitte ?? PLAETZE[frei_nr++ % PLAETZE.length], bilder: fotos(o) };
+});
+// Reihenfolge für Tastatur und Handy: erst die drei Hauptstücke (Reliquiar, Kelch, Monstranz), dann der Rest
+const haupt = Object.keys(MITTE);
+const sortiert = [...stuecke].sort((a, b) => (a.mitte ? haupt.indexOf(a.id) : 99) - (b.mitte ? haupt.indexOf(b.id) : 99));
+
+// Gewölbe: Parabelbögen wie im Kirchenraum, von vorne (dunkel) nach hinten (warm)
+const boegen = [
+  { w: 1180, h: 1500, b: 900, f: '#100a07' },
+  { w: 880, h: 1010, b: 720, f: '#170e0a' },
+  { w: 640, h: 725, b: 580, f: '#20130d' },
+  { w: 450, h: 510, b: 470, f: '#2b1910' },
+  { w: 300, h: 365, b: 400, f: '#3a2013' },
+].map((g) => ({ ...g, d: `M${800 - g.w} ${g.b} Q800 ${g.b - 2 * g.h} ${800 + g.w} ${g.b}` }));
+const daten = JSON.stringify({
+  einfuehrung: sk.einfuehrung,
+  stuecke: stuecke.map((o: any) => ({ titel: o.titel, art: o.art, text: o.text, mehr: o.mehr, bilder: o.bilder })),
+});
+---
+<dialog class="astro-kr" id="astro-rg-krypta" aria-labelledby="astro-kr-titel" data-krypta={daten}>
+  <svg class="astro-kr-kulisse" viewBox="0 0 1600 900" aria-hidden="true">
+    <defs>
+      <radialGradient id="kr-glut" cx="0.5" cy="1" r="1"><stop offset="0" stop-color="#d9822f" stop-opacity="0.75" /><stop offset="0.45" stop-color="#8a431a" stop-opacity="0.4" /><stop offset="1" stop-color="#3a1c0d" stop-opacity="0" /></radialGradient>
+      <linearGradient id="kr-kante" x1="0" x2="1"><stop offset="0" stop-color="#6b4029" stop-opacity="0.15" /><stop offset="0.5" stop-color="#a8683f" stop-opacity="0.75" /><stop offset="1" stop-color="#6b4029" stop-opacity="0.15" /></linearGradient>
+      <linearGradient id="kr-fenster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5fa8" /><stop offset="0.5" stop-color="#7a2f4a" /><stop offset="1" stop-color="#c07a35" /></linearGradient>
+      <linearGradient id="kr-stufe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1610" /><stop offset="1" stop-color="#140b08" /></linearGradient>
+      <linearGradient id="kr-boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26140e" /><stop offset="0.4" stop-color="#150c08" /><stop offset="1" stop-color="#060403" /></linearGradient>
+    </defs>
+    <rect x="-3000" y="-2000" width="7600" height="5000" fill="#090605" />
+    {boegen.map((g) => <><path d={g.d + 'Z'} fill={g.f} /><path d={g.d} fill="none" stroke="#050302" stroke-width="26" /><path d={g.d} fill="none" stroke="url(#kr-kante)" stroke-width="3" /></>)}
+    <g opacity="0.5">{[-2, -1, 0, 1, 2].map((k) => <rect x={800 + k * 62 - 13} y={118 + Math.abs(k) * 26} width="26" height={230 - Math.abs(k) * 26} rx="13" fill="url(#kr-fenster)" />)}</g>
+    <ellipse class="astro-kr-glut" cx="800" cy="400" rx="560" ry="300" fill="url(#kr-glut)" />
+    {[[372, 60], [432, 0], [590, 60], [650, 0]].filter((_, i) => i % 2 === 0).map(([y, h]) => (
+      <><rect x="-3000" y={y} width="7600" height={h + 200} fill="url(#kr-boden)" /><rect x="-3000" y={y + h} width="7600" height="26" fill="url(#kr-stufe)" /><path d={`M-3000 ${y + h}H4600`} stroke="#7a4a30" stroke-opacity="0.45" stroke-width="2" /></>
+    ))}
+    <rect x="-3000" y="676" width="7600" height="2300" fill="url(#kr-boden)" />
+    <g stroke="#6b3f28" stroke-opacity="0.16" stroke-width="1.5">{Array.from({ length: 31 }, (_, k) => k - 15).map((k) => <path d={`M${800 + k * 95} 676L${800 + k * 210} 1500`} />)}{[712, 760, 824, 910, 1030, 1200].map((y) => <path d={`M-3000 ${y}H4600`} />)}</g>
+  </svg>
+  <div class="astro-kr-raum" id="astro-kr-raum">
+    <div class="astro-kr-buehne">
+      <h2 class="astro-kr-tafel" id="astro-kr-titel">Schatzkammer <span>von St. Bonifatius</span></h2>
+      {sortiert.map((o: any) => (
+        <button type="button" class:list={['astro-kr-v', o.mitte && 'astro-kr-v-mitte']} data-nr={o.i} aria-label={[o.titel, o.art].filter(Boolean).join(', ')}
+          style={`--x:${o.platz.x};--y:${o.platz.y};--s:${o.platz.s};z-index:${Math.round(o.platz.s * 100)}`}>
+          <span class="astro-kr-schein"></span>
+          <span class="astro-kr-staender"></span><span class="astro-kr-knauf"></span>
+          <span class="astro-kr-glas">{o.bilder[0] && <img src={o.bilder[0]} alt="" loading="lazy" />}</span>
+          <span class="astro-kr-name">{o.titel}</span>
+        </button>
+      ))}
+      {sk.einfuehrung && <button type="button" class="astro-kr-schild" id="astro-kr-schild">Was sind{' '}<br />Vasa sacra?</button>}
+    </div>
+  </div>
+  <div class="astro-kr-nah" id="astro-kr-nah" hidden>
+    <div class="astro-kr-bild" id="astro-kr-bild"></div>
+    <div class="astro-kr-text" id="astro-kr-text" tabindex="-1"></div>
+  </div>
+  <button type="button" class="astro-kr-zurueck" id="astro-kr-zurueck"><span aria-hidden="true">‹</span> Zurück</button>
+</dialog>
+
+<script>
+  const kr = document.getElementById('astro-rg-krypta') as HTMLDialogElement | null;
+  if (kr) {
+    const daten = JSON.parse(kr.dataset.krypta!);
+    const nah = document.getElementById('astro-kr-nah')!;
+    const bild = document.getElementById('astro-kr-bild')!;
+    const text = document.getElementById('astro-kr-text')!;
+    const raum = document.getElementById('astro-kr-raum')!;
+    const el = (t: string, inhalt = '', klasse = '') => { const e = document.createElement(t); if (inhalt) e.textContent = inhalt; if (klasse) e.className = klasse; return e; };
+    let ausloeser: HTMLElement | null = null; // Vitrine bzw. Schild, von dem aus die Nahansicht geöffnet wurde
+
+    function zeigeNah(inhalt: { titel: string; art?: string; absaetze: string[]; bilder: string[] }) {
+      bild.replaceChildren(); text.replaceChildren();
+      nah.classList.toggle('astro-kr-nah-ohnebild', !inhalt.bilder.length);
+      if (inhalt.bilder.length) {
+        const gross = el('img') as HTMLImageElement;
+        gross.src = inhalt.bilder[0]; gross.alt = inhalt.titel;
+        bild.appendChild(gross);
+      }
+      text.appendChild(el('h3', inhalt.titel));
+      if (inhalt.art) text.appendChild(el('p', inhalt.art, 'astro-kr-art'));
+      inhalt.absaetze.forEach((a) => text.appendChild(el('p', a)));
+      // Weitere Ansichten als kleine Bilder unter dem Text; Antippen tauscht das große Bild
+      if (inhalt.bilder.length > 1) {
+        const reihe = el('div', '', 'astro-kr-ansichten');
+        inhalt.bilder.forEach((b, k) => {
+          const knopf = el('button') as HTMLButtonElement; knopf.type = 'button';
+          knopf.setAttribute('aria-label', `Ansicht ${k + 1}`); knopf.setAttribute('aria-pressed', String(k === 0));
+          const klein = el('img') as HTMLImageElement; klein.src = b; klein.alt = ''; knopf.appendChild(klein);
+          knopf.addEventListener('click', () => {
+            (bild.firstElementChild as HTMLImageElement).src = b;
+            reihe.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === knopf)));
+          });
+          reihe.appendChild(knopf);
+        });
+        text.appendChild(reihe);
+      }
+      nah.hidden = false; nah.scrollTop = 0; text.scrollTop = 0;
+      kr!.classList.add('astro-kr-ist-nah'); raum.inert = true;
+      text.focus({ preventScroll: true });
+    }
+    function zeigeStueck(nr: number) {
+      const o = daten.stuecke[nr];
+      if (o) zeigeNah({ titel: o.titel, art: o.art, absaetze: [...(o.text ? [o.text] : []), ...(o.mehr || [])], bilder: o.bilder });
+    }
+    function zumRaum() {
+      nah.hidden = true; raum.inert = false; kr!.classList.remove('astro-kr-ist-nah');
+      ausloeser?.focus({ preventScroll: true });
+    }
+    function verlassen() {
+      kr!.classList.add('astro-kr-geht');
+      setTimeout(() => kr!.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
+    }
+    const zurueck = () => (nah.hidden ? verlassen() : zumRaum());
+
+    kr.addEventListener('krypta:auf', (e) => {
+      const nr = (e as CustomEvent).detail?.nr ?? -1;
+      if (!kr.open) { kr.classList.remove('astro-kr-geht'); kr.show(); raum.scrollTop = 0; }   // show() statt showModal(): die Menüleiste bleibt sichtbar und bedienbar
+      if (nr >= 0) { ausloeser = kr.querySelector(`.astro-kr-v[data-nr="${nr}"]`); zeigeStueck(nr); }
+      else document.getElementById('astro-kr-zurueck')!.focus({ preventScroll: true });
+    });
+    kr.addEventListener('close', () => { zumRaum(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kr.open) { e.preventDefault(); zurueck(); } });
+    document.getElementById('astro-kr-zurueck')!.addEventListener('click', zurueck);
+    kr.querySelectorAll<HTMLButtonElement>('.astro-kr-v').forEach((v) => v.addEventListener('click', () => { ausloeser = v; zeigeStueck(Number(v.dataset.nr)); }));
+    document.getElementById('astro-kr-schild')?.addEventListener('click', (e) => {
+      ausloeser = e.currentTarget as HTMLElement;
+      zeigeNah({ titel: daten.einfuehrung.titel, absaetze: daten.einfuehrung.text, bilder: [] });
+    });
+  }
+</script>
+
+<style is:global>
+  .astro-kr { position: fixed; z-index: 950; inset: 80px 0 auto; width: 100%; height: calc(100vh - 80px); height: calc(100dvh - 80px); max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden;
+    background: #060403; color: #efe5d0; container-type: size; font-family: 'Source Sans 3', sans-serif;
+    --gold: linear-gradient(90deg, #5e4417 0%, #c39a45 22%, #fbe9b0 42%, #cfa654 58%, #8a6826 80%, #4d3712 100%); }
+  .astro-kr button { font-family: inherit; }
+  .astro-kr[open] { animation: astro-kr-auf 1.1s ease-out; }
+  .astro-kr[open] .astro-kr-kulisse, .astro-kr[open] .astro-kr-raum { animation: astro-kr-hinein 1.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .astro-kr-geht { opacity: 0; transition: opacity 0.45s; }
+  @keyframes astro-kr-auf { from { opacity: 0; } }
+  @keyframes astro-kr-hinein { from { transform: scale(0.9); } }
+
+  /* Kulisse und Bühne teilen dasselbe Raster 1600 × 900, eingepasst ins Fenster; die Zeichnung läuft darüber hinaus */
+  .astro-kr-kulisse { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: filter 0.5s; }
+  .astro-kr-glut { animation: astro-kr-flackern 5s ease-in-out infinite; }
+  @keyframes astro-kr-flackern { 0%, 100% { opacity: 0.85; } 35% { opacity: 1; } 60% { opacity: 0.78; } }
+  .astro-kr-raum { position: absolute; inset: 0; z-index: 0; transition: filter 0.5s, opacity 0.5s; background: radial-gradient(ellipse 75% 80% at 50% 55%, transparent 45%, rgba(0, 0, 0, 0.6) 100%); }
+  .astro-kr-buehne { --e: min(100cqw / 1600, 100cqh / 900); position: absolute; left: 50%; top: 50%; width: calc(1600 * var(--e)); height: calc(900 * var(--e)); transform: translate(-50%, -50%); }
+
+  .astro-kr-tafel { position: absolute; left: 50%; top: calc(26 * var(--e)); transform: translateX(-50%); margin: 0; padding: calc(13 * var(--e)) calc(46 * var(--e)) calc(16 * var(--e)); white-space: nowrap; border-radius: calc(5 * var(--e));
+    font: 700 calc(37 * var(--e))/1.15 'Playfair Display', serif; color: #38260a; text-shadow: 0 1px 0 rgba(255, 246, 214, 0.65);
+    background: radial-gradient(circle at 14px 50%, #5e4417 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 14px) 50%, #5e4417 0 3px, transparent 4px), linear-gradient(105deg, #94702b, #e2c276 24%, #fbeab6 46%, #d3ad5c 62%, #9b762e);
+    box-shadow: 0 0 0 calc(3 * var(--e)) #6e5120, 0 0 0 calc(5 * var(--e)) #d8b568, 0 calc(10 * var(--e)) calc(40 * var(--e)) rgba(0, 0, 0, 0.8), 0 0 calc(70 * var(--e)) rgba(240, 200, 110, 0.28); }
+
+  /* Vitrine auf goldenem Ständer; --u = eine Einheit der Vitrine */
+  .astro-kr-v { --u: calc(var(--s) * var(--e)); position: absolute; left: calc(var(--x) * var(--e)); top: calc(var(--y) * var(--e)); width: calc(196 * var(--u)); height: calc(384 * var(--u)); transform: translate(-50%, -100%);
+    margin: 0; padding: 0; border: 0; background: none; color: #f6e7bd; cursor: pointer; }
+  .astro-kr-v:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+  .astro-kr-schein { position: absolute; left: 50%; bottom: calc(-20 * var(--u)); width: calc(260 * var(--u)); height: calc(56 * var(--u)); transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(246, 196, 104, 0.42), rgba(214, 140, 60, 0.14) 55%, transparent); }
+  .astro-kr-glas { position: absolute; left: calc(8 * var(--u)); right: calc(8 * var(--u)); top: 0; height: calc(246 * var(--u)); border: max(1px, calc(1.4 * var(--u))) solid rgba(222, 186, 108, 0.8); border-top-color: #ffe9b0; border-radius: calc(3 * var(--u));
+    background: radial-gradient(ellipse 60% 26% at 50% 96%, rgba(255, 214, 130, 0.55), transparent), radial-gradient(ellipse 78% 95% at 50% 0%, rgba(255, 238, 196, 0.5), rgba(255, 206, 120, 0.15) 48%, transparent 78%), rgba(26, 16, 9, 0.86);
+    box-shadow: 0 0 calc(46 * var(--u)) rgba(255, 205, 116, 0.32), inset 0 0 calc(26 * var(--u)) rgba(255, 226, 160, 0.2); transition: box-shadow 0.35s, filter 0.35s; }
+  .astro-kr-glas img { position: absolute; left: 7%; top: 8%; width: 86%; height: 88%; margin: 0; border-radius: 0; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 calc(5 * var(--u)) calc(7 * var(--u)) rgba(0, 0, 0, 0.75)) brightness(1.08); }
+  /* Spiegelung auf der Scheibe und Deckplatte */
+  .astro-kr-glas::after { content: ''; position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.05) 21%, transparent 22%, transparent 66%, rgba(255, 255, 255, 0.09) 67%, transparent 82%); }
+  .astro-kr-glas::before { content: ''; position: absolute; left: calc(-2 * var(--u)); right: calc(-2 * var(--u)); bottom: 100%; height: calc(13 * var(--u)); background: linear-gradient(rgba(255, 240, 200, 0.18), rgba(255, 232, 170, 0.6)); clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); }
+  /* Schlanke Säule mit kleinem Knauf, dünner Platte und flachem Fuß */
+  .astro-kr-staender { position: absolute; left: 50%; top: calc(246 * var(--u)); width: max(3px, calc(13 * var(--u))); bottom: calc(6 * var(--u)); transform: translateX(-50%);
+    background: linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(12, 6, 2, 0.45)), var(--gold); }
+  .astro-kr-staender::before { content: ''; position: absolute; left: 50%; top: 0; width: calc(184 * var(--u)); height: max(2px, calc(7 * var(--u))); transform: translateX(-50%); border-radius: calc(2 * var(--u)); background: var(--gold); box-shadow: 0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.6); }
+  .astro-kr-staender::after { content: ''; position: absolute; left: 50%; bottom: calc(-5 * var(--u)); width: calc(84 * var(--u)); height: calc(20 * var(--u)); transform: translateX(-50%); background: linear-gradient(rgba(12, 6, 2, 0), rgba(12, 6, 2, 0.45)), var(--gold); clip-path: polygon(43% 0, 57% 0, 62% 45%, 96% 72%, 100% 84%, 94% 100%, 6% 100%, 0 84%, 4% 72%, 38% 45%); }
+  .astro-kr-knauf { position: absolute; left: 50%; top: calc(266 * var(--u)); width: calc(27 * var(--u)); height: calc(15 * var(--u)); transform: translateX(-50%); border-radius: 50%; background: var(--gold); }
+  .astro-kr-v:hover .astro-kr-glas, .astro-kr-v:focus-visible .astro-kr-glas { filter: brightness(1.22); box-shadow: 0 0 calc(80 * var(--u)) rgba(255, 214, 130, 0.65), inset 0 0 calc(30 * var(--u)) rgba(255, 226, 160, 0.35); }
+  .astro-kr-name { position: absolute; left: 50%; top: calc(292 * var(--u)); transform: translateX(-50%); padding: 3px 10px; border-radius: 3px; white-space: nowrap; font-size: clamp(12px, calc(17 * var(--e)), 19px); line-height: 1.3; background: rgba(12, 7, 4, 0.88); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+  .astro-kr-v:hover, .astro-kr-v:focus-visible { z-index: 200 !important; }
+  .astro-kr-v:hover .astro-kr-name, .astro-kr-v:focus-visible .astro-kr-name, .astro-kr-v-mitte .astro-kr-name { opacity: 1; }
+
+  /* Kleines Messingschild an der Wand */
+  .astro-kr-schild { position: absolute; right: calc(40 * var(--e)); top: calc(34 * var(--e)); padding: calc(10 * var(--e)) calc(22 * var(--e)); min-width: 44px; min-height: 44px; border: max(1px, calc(2 * var(--e))) solid #d8b568; border-radius: calc(4 * var(--e)); cursor: pointer;
+    font: italic 600 clamp(13px, calc(21 * var(--e)), 26px)/1.25 'Playfair Display', serif !important; color: #f3dfa9; background: linear-gradient(120deg, #3a270d, #6a4b1c 45%, #3a270d); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 26px rgba(240, 200, 110, 0.18); }
+  .astro-kr-schild:hover, .astro-kr-schild:focus-visible { color: #fff; border-color: #fff0c2; outline: none; }
+
+  .astro-kr-zurueck { position: absolute; z-index: 300; left: max(18px, env(safe-area-inset-left)); top: max(18px, env(safe-area-inset-top)); min-height: 44px; padding: 8px 18px 8px 14px; border: 1px solid rgba(243, 223, 169, 0.45); border-radius: 999px; background: rgba(8, 5, 3, 0.82); color: #f3dfa9; font-size: 17px; line-height: 1.2; cursor: pointer; }
+  .astro-kr-zurueck:hover, .astro-kr-zurueck:focus-visible { background: rgba(80, 56, 22, 0.8); color: #fff; outline: none; border-color: #f3dfa9; }
+
+  /* Nahansicht: Gegenstand groß im Licht, daneben der ganze Text */
+  .astro-kr-ist-nah .astro-kr-kulisse { filter: blur(5px) brightness(0.55); }
+  .astro-kr-ist-nah .astro-kr-raum { filter: blur(9px) brightness(0.3); opacity: 0.55; }
+  .astro-kr-nah { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 4cqw; padding: 5cqh 7cqw; animation: astro-kr-auf 0.6s ease-out;
+    background: radial-gradient(ellipse 34% 62% at 30% 46%, rgba(255, 214, 134, 0.3), rgba(190, 120, 50, 0.1) 60%, transparent); }
+  .astro-kr-nah[hidden] { display: none; }
+  .astro-kr-bild { height: 86cqh; display: grid; place-items: center; }
+  .astro-kr-bild img { width: 100%; height: 86cqh; margin: 0; border-radius: 0; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.8)); }
+  .astro-kr-text { max-height: 86cqh; max-width: 620px; overflow: auto; outline: none; padding: 6px 12px 6px 0; }
+  .astro-kr-text h3 { margin: 0 0 8px; font: 700 clamp(28px, 3.6cqw, 52px)/1.15 'Playfair Display', serif; color: #f3dfa9; }
+  .astro-kr-text p { margin: 0 0 14px; font-size: clamp(17px, 1.35cqw, 21px); line-height: 1.6; color: #efe5d0; }
+  .astro-kr-text .astro-kr-art { color: #d3b26a; font-size: 16px; margin-bottom: 20px; }
+  .astro-kr-ansichten { display: flex; gap: 14px; margin-top: 24px; }
+  .astro-kr-ansichten button { width: 78px; height: 96px; padding: 6px; border: 1px solid rgba(216, 181, 104, 0.4); border-radius: 4px; background: rgba(255, 214, 134, 0.08); cursor: pointer; }
+  .astro-kr-ansichten img { width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: contain; }
+  .astro-kr-ansichten button[aria-pressed='true'], .astro-kr-ansichten button:hover, .astro-kr-ansichten button:focus-visible { border-color: #f3dfa9; background: rgba(255, 214, 134, 0.2); outline: none; }
+  .astro-kr-nah-ohnebild { grid-template-columns: minmax(0, 1fr); justify-items: center; background: none; }
+  .astro-kr-nah-ohnebild .astro-kr-bild { display: none; }
+  .astro-kr-nah-ohnebild .astro-kr-text { max-width: 720px; text-align: center; padding: 0; }
+
+  /* Hochformat (Handy, Tablet): der Raum bleibt stehen, die Vitrinen stehen zu dritt nebeneinander und rollen */
+  @container (max-aspect-ratio: 1/1) {
+    .astro-kr-kulisse { width: 177.8cqh; left: 50%; right: auto; transform: translateX(-50%); animation: none !important; }
+    .astro-kr-raum { overflow: hidden auto; overscroll-behavior: contain; }
+    .astro-kr-buehne { --e: calc(min(100cqw, 640px) / 700); position: relative; left: 0; top: 0; transform: none; width: min(100%, 640px); margin: 0 auto; height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; align-items: end; gap: 34px 0; padding: 78px 10px 60px; }
+    .astro-kr-tafel { grid-column: 1 / -1; position: relative; left: auto; top: auto; transform: none; margin-bottom: 6px; font-size: calc(39 * var(--e)); padding: calc(18 * var(--e)) calc(44 * var(--e)); }
+    .astro-kr-v { --u: calc(0.98 * var(--e)); position: relative; left: auto; top: auto; transform: none; }
+    .astro-kr-v-mitte { --u: calc(1.1 * var(--e)); margin-bottom: 34px; }
+    .astro-kr-v-mitte .astro-kr-name { top: calc(100% + 6px); background: none; }
+    .astro-kr-schild { order: 0; position: absolute; right: 14px; top: 16px; padding: 4px 14px; font-size: 14px !important; line-height: 1.2 !important; }
+    .astro-kr-schild br { display: none; }
+    .astro-kr-nah { display: block; overflow-y: auto; padding: 72px 22px 40px; background: radial-gradient(ellipse 80% 40% at 50% 28%, rgba(255, 214, 134, 0.28), transparent); }
+    .astro-kr-bild, .astro-kr-bild img { height: 48cqh; }
+    .astro-kr-bild { margin-bottom: 22px; }
+    .astro-kr-text { max-height: none; overflow: visible; margin: 0 auto; padding: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .astro-kr, .astro-kr * { animation: none !important; transition: none !important; } }
+</style>

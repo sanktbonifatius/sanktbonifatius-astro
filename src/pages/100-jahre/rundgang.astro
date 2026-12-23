@@ -16,32 +16,6 @@ const seo = SEO_STATIC['/100-jahre/rundgang/'];
 ---
 <Base seo={seo}>
   <SeitenZaehler name="kirchenfuehrer" />
-  <section class="jub-intro">
-    <p class="jub-zurueck"><a href="/100-jahre/">← Zur Jubiläumsseite „100 Jahre“</a></p>
-    <h1>Virtueller Rundgang durch Sankt Bonifatius</h1>
-    <p>
-      Schauen Sie sich in unserer Kirche um – vom Eingang über den Taufstein bis zum Chorraum und hinauf
-      auf die Orgelempore. Wie das geht, steht gleich hier darunter.
-    </p>
-  </section>
-
+  <!-- Überschrift, Kacheln, Kirche und Überblick: alles in Rundgang.astro (drei bildfüllende Ansichten) -->
   <Rundgang />
-
-  <style>
-    .jub-intro {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 104px 20px 20px;   /* feste Kopfleiste ist 80 px hoch */
-      text-align: center;
-    }
-    .jub-intro h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 4vw, 42px);
-      color: #1a1a1a;
-      margin-bottom: 12px;
-    }
-    .jub-intro p { color: #4a4a4a; max-width: 680px; margin: 0 auto; }
-    .jub-intro .jub-zurueck { margin: 0 0 18px; font-size: 15px; text-align: left; max-width: none; }
-    .jub-zurueck a { color: #1a1a1a; }
-  </style>
 </Base>

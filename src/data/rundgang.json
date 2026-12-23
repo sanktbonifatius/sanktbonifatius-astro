@@ -5,7 +5,7 @@
   "grundriss": { "bild": "/rundgang/grundriss.png", "bildHochkant": "/rundgang/grundriss-hochkant.png", "ausschnitt": { "_hinweis": "Ausschnitt des Hochkant-Bilds in % des Querformat-Plans (x = Länge, y = Breite)", "x0": 13.333, "x1": 98.889, "y0": 7.407, "y1": 95.37 }, "breiteMeter": 73.65, "hoeheMeter": 29.46 },
   "kamerahoeheMeter": 1.85,
   "infopunktAnzeige": { "_hinweis": "Infopunkte bis vollBisMeter in voller Größe, bis reichweiteMeter kleiner werdend, weiter weg ausgeblendet (Empore: alle sichtbaren, nach Entfernung abgestuft)", "vollBisMeter": 5, "reichweiteMeter": 15 },
-  "start": "vor-der-kirche",
+  "start": "taufstein",
   "fuehrung": [
     "vor-der-kirche", "taufstein", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe",
     "galerie-nord", "galerie-nord-nah", "hochaltar", "tabernakel", "galerie-sued-nah", "galerie-sued",
@@ -14,9 +14,9 @@
   "_blickZiel": "Station → Infopunkt(e), die beim Ankommen (Pfeil oder Knopf „Nächste/Vorherige Station“) im Bild bleiben sollen: man blickt in Laufrichtung, aber höchstens so weit gedreht, dass das Objekt noch gut zu sehen ist (Frank 2026-11-12).",
   "_bodenlinien": "Weiße Bänder auf dem Fußboden zu den Nachbarstationen. Seit 15.12.2026 ausgeschaltet (Frank: in Testläufen eher verwirrend); die weißen Wegpunkte bleiben. Wieder einschalten: bodenlinienZeigen auf true.",
   "bodenlinienZeigen": false,
-  "_laufweg": "Weg für die Knöpfe „Vorherige / Nächste Station“ unten im Bild (Frank 2026-11-12, erweitert 2026-11-24): wie beim echten Gehen immer nur zur Nachbarstation, Stationen dürfen mehrfach vorkommen. Start vor der Kirche, durch den Mittelgang nach vorn, links an den Lebenslinien hinauf, Sackgasse Chorraum 7–8 hin und zurück, rechts an den Lebenslinien wieder hinunter, über 11 und 5 zur Nordseite (9, 10), dann 3 → 12 → 13; 13 → 14 bewusst direkt, obwohl im Bild nur der Taufstein zur Empore führt.",
+  "_laufweg": "Weg für die Knöpfe „Vorherige / Nächste Station“ unten im Bild (Frank 2026-11-12, erweitert 2026-11-24): wie beim echten Gehen immer nur zur Nachbarstation, Stationen dürfen mehrfach vorkommen. Start am Taufstein (seit 23.12.2026, vorher vor der Kirche; die Pforte ist jetzt das Eingangsbild), durch den Mittelgang nach vorn, links an den Lebenslinien hinauf, Sackgasse Chorraum 7–8 hin und zurück, rechts an den Lebenslinien wieder hinunter, über 11 und 5 zur Nordseite (9, 10), dann 3 → 12 → 13; 13 → 14 bewusst direkt, obwohl im Bild nur der Taufstein zur Empore führt.",
   "laufweg": [
-    "vor-der-kirche", "taufstein", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe",
+    "taufstein", "mittelgang-empore", "mittelgang-pult", "vor-dem-altar", "hinter-dem-altar", "vor-der-treppe",
     "galerie-nord", "galerie-nord-nah", "hochaltar", "tabernakel", "hochaltar", "galerie-sued-nah", "galerie-sued",
     "nischen-krypta", "hinter-dem-altar", "reliquie", "jona-nischen", "mittelgang-pult", "trauer-madonna", "marienbild", "empore"
   ],
@@ -238,6 +238,13 @@
     "aktiv": true,
     "titel": "Bonifatianer Galerie",
     "untertitel": "Lebenslinien in St. Bonifatius",
+    "frontal": {
+      "_hinweis": "Stationen mit genau senkrechtem Blick auf die Tafelwand (Werner 23.12.2026): Tafeln erscheinen gerade statt schräg. Zahl = Luft um die Tafeln, 1 = formatfüllend. Eintrag löschen = alter Blick mit startblick.",
+      "galerie-nord-nah": 1.06,
+      "galerie-sued-nah": 1.1,
+      "galerie-nord": 1.5,
+      "galerie-sued": 1.5
+    },
     "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zur Bonifatianer Galerie“: Station und Blick (Grad), von dort alle Tafeln der linken Wand im Bild; hfovHochkant gilt am Handy", "station": "galerie-nord-nah", "yaw": 0, "pitch": 18, "hfov": 116, "hfovHochkant": 80 },
     "format": { "breite": 0.55, "hoehe": 0.74 },
     "reichweiteMeter": 45,
@@ -378,7 +385,7 @@
       "pitch": -9,
       "_hinweis": "Knopf auf der Tür der Südsakristei. Öffnet die Schatzkammer als Vitrinen-Ansicht über dem Panorama (Frank 2026-12-17). Stücke und Bezeichnungen seit 21.12.2026 nach dem Inventarverzeichnis vasa sacra (Stand 13.04.2018); „fotos“ = Liste von Ansichten (Punkte zum Wechseln). Ohne „text“ steht nur das Foto da – nichts ankündigen.",
       "untertitel": "Die heiligen Gefäße von St. Bonifatius",
-      "ansicht": "vitrinen",
+      "ansicht": "krypta",
       "_ansicht": "„vitrinen“ (Werner 2026-12-23) = alle Stücke zugleich in gläsernen Vitrinen, Antippen zeigt Fotos und ganzen Text. „reihe“ = Franks Fassung (Startseite, ein Stück groß, Auswahlreihe unten).",
       "vorzeile": "Schatzkammer · Vasa sacra",
       "hinweis": "Kelch, Ziborium, Monstranz und andere kostbare Gefäße für den Gottesdienst – Vasa sacra, „heilige Gefäße“.",
@@ -438,7 +445,7 @@
         {
           "id": "kelch-karst-1895",
           "titel": "Messkelch",
-          "art": "1895 · Primizkelch von Joseph Karst",
+          "art": "1895 · Primizkelch von Pfr. Joseph Karst",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-karst-1895-1.webp",
             "/uploads/jubilaeum/schatzkammer/kelch-karst-1895-2.webp",
@@ -554,7 +561,7 @@
         {
           "id": "kelch-schoepping",
           "titel": "Messkelch",
-          "art": "Pfarrer Wolfgang Schöpping",
+          "art": "Pfr. Wolfgang Schöpping",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-schoepping-1.webp"
           ]
@@ -562,7 +569,7 @@
         {
           "id": "kelch-deutsch",
           "titel": "Messkelch",
-          "art": "Eigentum von Peter Deutsch",
+          "art": "Primizkelch von Peter Deutsch",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-deutsch-1.webp"
           ]
@@ -570,7 +577,7 @@
         {
           "id": "hostienschale-deutsch",
           "titel": "Hostienschale",
-          "art": "Eigentum von Peter Deutsch",
+          "art": "von Peter Deutsch",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/hostienschale-deutsch-1.webp",
             "/uploads/jubilaeum/schatzkammer/hostienschale-deutsch-2.webp"
@@ -587,7 +594,7 @@
         {
           "id": "kelch-heinzmann-1937",
           "titel": "Messkelch",
-          "art": "1937 · Primizkelch von Erich Heinzmann",
+          "art": "1937 · Primizkelch von Pfr. Erich Heinzmann",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-heinzmann-1937-1.webp"
           ]
