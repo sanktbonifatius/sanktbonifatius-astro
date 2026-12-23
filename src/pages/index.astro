@@ -14,6 +14,7 @@ import NaechsteGottesdienste from '../components/NaechsteGottesdienste.astro';
 import WegeKacheln from '../components/WegeKacheln.astro';
 import ProgramGrid from '../components/ProgramGrid.astro';
 import Sacraments from '../components/Sacraments.astro';
+import SchwerpunktKacheln from '../components/SchwerpunktKacheln.astro';
 import EventCalendar from '../components/EventCalendar.astro';
 import NewsGrid from '../components/NewsGrid.astro';
 import ChurchLocations from '../components/ChurchLocations.astro';
@@ -35,6 +36,8 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate'
     <NaechsteGottesdienste />
     <WegeKacheln />
   </div>
+  {/* Drei feste Kacheln vor den Veranstaltungen (Werner, 2026-12-23) */}
+  <SchwerpunktKacheln />
   {/* TEMPORÄR (2026-08-22, Werner): EventCalendar direkt hinter den Begrüßungstext
       "Mitten im Leben ..." (Teil von QuickLinks) vorgezogen — Original-Reihenfolge
       (nach Sacraments) siehe Git-Historie dieser Datei. PROBEWEISE (2026-09-22, Werner):

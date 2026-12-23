@@ -125,9 +125,10 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       </li>
       {SK && (
         <li class="astro-rg-kachel-schatz">
-          <span class="astro-rg-schritt-bild astro-rg-sb-schatz" aria-hidden="true"><img src="/uploads/jubilaeum/schatzkammer/frei/kelch-beuron-1935-1.webp" alt="" /></span>
+          <span class="astro-rg-schritt-bild astro-rg-sb-schatz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 9.5V22 M12 21h4 M12 17h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <strong>{SK.titel}</strong>
           <span><span class="astro-rg-lang">Kelche, Monstranzen und die Reliquie des heiligen Bonifatius: {SK.objekte.length} kostbare Stücke aus unserer Kirche ganz aus der Nähe.</span><span class="astro-rg-kurz">{SK.objekte.length} kostbare Stücke ganz aus der Nähe.</span></span>
+          <button type="button" class="astro-rg-demo-knopf astro-rg-kachel-schatz-knopf" id="astro-rg-kachel-schatz-knopf">Ansehen</button>
         </li>
       )}
     </ol>
@@ -413,6 +414,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 </section>
 
 <script>
+  import { tuerEinzug } from '../lib/rundgang-einzug';
   type Pos = { x: number; y: number };
   type Station = {
     nr: number; id: string; titel: string; ort: string; position: Pos; karte?: Pos; blickrichtung: number;
@@ -1416,9 +1418,17 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     document.documentElement.style.setProperty('--rg-fuss-h', `${document.getElementById('astro-rg-hier')!.offsetHeight}px`);
   }).observe(buehne);
 
-  document.getElementById('astro-rg-start')!.addEventListener('click', () => {
+  // Einstieg mit Zufahrt auf die Türen (src/lib/rundgang-einzug.ts); bei „weniger Bewegung“ direkt hinein
+  let einzugLaeuft = false;
+  document.getElementById('astro-rg-start')!.addEventListener('click', async () => {
+    if (einzugLaeuft) return;
     if (viewer.getScene() !== daten.start) { const b = stationen[daten.start].startblick; viewer.loadScene(daten.start, b.pitch, b.yaw, blickweite(b)); }
-    zeigeAnsicht('kirche');
+    if (ruhig) { zeigeAnsicht('kirche'); return; }
+    einzugLaeuft = true;
+    try {
+      await tuerEinzug({ seite: seiteStart, kirche: seiteKirche, panorama: rgViewerEl, geladen: () => viewer.isLoaded(), wechseln: () => zeigeAnsicht('kirche') });
+    } catch { zeigeAnsicht('kirche'); }
+    einzugLaeuft = false;
   });
   document.getElementById('astro-rg-ende')!.addEventListener('click', () => zeigeAnsicht('start'));
   document.getElementById('astro-rg-zum-ueberblick')!.addEventListener('click', () => zeigeAnsicht('orte'));
@@ -1443,7 +1453,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     viewer.on('load', nachLaden);
     viewer.loadScene(gal.station, gal.pitch, gal.yaw, 100);
   }
-  ['astro-rg-zur-schatzkammer', 'astro-rg-fuss-schatz'].forEach((id) => document.getElementById(id)?.addEventListener('click', direktZurSchatzkammer));
+  ['astro-rg-zur-schatzkammer', 'astro-rg-fuss-schatz', 'astro-rg-kachel-schatz-knopf'].forEach((id) => document.getElementById(id)?.addEventListener('click', direktZurSchatzkammer));
   let vorKrypta: HTMLElement | null = null;
   krypta?.addEventListener('close', () => {
     sperren();
@@ -1574,7 +1584,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     if (i.foto) { const img = el('img') as HTMLImageElement; img.src = i.foto; img.alt = i.titel; teile.push(img); }
     teile.push(el('p', i.text || 'Infotext und Detailfoto folgen.', i.text ? '' : 'astro-rg-platzhalter'));
     if (i.mehr?.length) {
-      const d = el('details', '', 'astro-rg-mehr'); d.appendChild(el('summary', 'Mehr erfahren'));
+      const d = el('div', '', 'astro-rg-info-text');   // ganzer Text sofort sichtbar (Werner 24.12.2026)
       // Eintrag in `mehr`: Absatz (Text) oder Foto { "foto", "alt", "text" } zwischen den Absätzen (Frank 2026-12-17)
       i.mehr.forEach((absatz: any) => {
         if (typeof absatz === 'string') { d.appendChild(el('p', absatz)); return; }
@@ -1845,7 +1855,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 
   // ---------- Mini-Anleitungen „Zeigen, wie es geht“ (RundgangDemo.astro) ----------
   // Immer nur eine gleichzeitig; Neustart der CSS-Animation durch Klasse weg → Reflow → Klasse dran.
-  const demoKnoepfe = document.querySelectorAll<HTMLButtonElement>('.astro-rg-demo-knopf');
+  const demoKnoepfe = document.querySelectorAll<HTMLButtonElement>('.astro-rg-demo-knopf[data-demo]');
   function demoZeigen(knopf: HTMLButtonElement, an: boolean) {
     const film = document.getElementById(knopf.getAttribute('aria-controls')!)!;
     const li = knopf.closest('li')!;
@@ -2292,7 +2302,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 
   /* Start */
   .astro-rg-seite-start { min-height: 100vh; min-height: 100dvh; padding: 96px clamp(14px, 2.5vw, 40px) 20px; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.6vh, 30px); color: #fff;
-    background: linear-gradient(rgba(18, 11, 9, 0.66), rgba(18, 11, 9, 0.5) 24%, rgba(18, 11, 9, 0.02) 34%, rgba(18, 11, 9, 0.05) 50%, rgba(18, 11, 9, 0.6) 66%, rgba(18, 11, 9, 0.75)), var(--rg-pforte) 50% 66% / cover #1d1412; }
+    background: linear-gradient(rgba(18, 11, 9, 0.38), rgba(18, 11, 9, 0.26) 24%, rgba(18, 11, 9, 0) 36%, rgba(18, 11, 9, 0) 54%, rgba(18, 11, 9, 0.2) 70%, rgba(18, 11, 9, 0.34)), linear-gradient(rgba(255, 246, 232, 0.55), rgba(255, 246, 232, 0.55)), var(--rg-pforte) 50% 66% / cover #1d1412; background-blend-mode: normal, soft-light, normal; }
   .astro-rg-jub { margin: 0 0 auto; font-size: 15px; }
   .astro-rg-jub-link { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
   .astro-rg-seite-start h1 { margin: 0; text-align: center; font: 700 clamp(26px, 3.9vw, 56px)/1.15 'Playfair Display', serif; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); }
@@ -2358,6 +2368,18 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     .astro-rg-sogehts .astro-rg-leiste { margin-top: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { .astro-rg-seite-kirche.astro-rg-an { transition: none; } }
+
+  /* Einzug durch die Türen (src/lib/rundgang-einzug.ts): liegt kurz über der Kirche, unter der Navigation */
+  .astro-rg-einzug { position: fixed; inset: 0; z-index: 950; overflow: hidden; cursor: pointer; }
+  .astro-rg-einzug-szene { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .astro-rg-einzug-tueren { position: absolute; inset: 0; perspective: 1100px; }
+  .astro-rg-einzug-bild { position: absolute; background-repeat: no-repeat; background-blend-mode: soft-light, normal; }
+  .astro-rg-einzug-wand { inset: 0; }
+  .astro-rg-einzug-dunkel { position: absolute; background: linear-gradient(rgba(18, 11, 9, 0.38), rgba(18, 11, 9, 0.26) 24%, rgba(18, 11, 9, 0) 36%, rgba(18, 11, 9, 0) 54%, rgba(18, 11, 9, 0.2) 70%, rgba(18, 11, 9, 0.34)); }
+  .astro-rg-einzug-weiter { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); min-height: 44px; padding: 8px 20px; border: 1px solid rgba(246, 238, 224, 0.75); border-radius: 999px; background: rgba(26, 18, 14, 0.85); color: #fff; font: 600 15px/1.2 'Source Sans 3', sans-serif; cursor: pointer; }
+  .astro-rg-einzug-weiter:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .astro-rg-einzug-ausklang .astro-rg-fuss > *, .astro-rg-einzug-ausklang .astro-rg-buehne > :not(.astro-rg-viewer), .astro-rg-einzug-ausklang .astro-rg-viewer :is(.pnlm-hotspot-base, .pnlm-ui) { transition: opacity 0.5s; }
+  .astro-rg-einzug-laeuft .astro-rg-fuss > *, .astro-rg-einzug-laeuft .astro-rg-buehne > :not(.astro-rg-viewer), .astro-rg-einzug-laeuft .astro-rg-viewer :is(.pnlm-hotspot-base, .pnlm-ui) { opacity: 0 !important; }
 
   /* Kacheln der Startansicht */
   .astro-rg-schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
@@ -2468,7 +2490,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-seite-start .astro-rg-knopf:focus-visible, .astro-rg-orte .astro-rg-knopf:focus-visible, .astro-rg-schritte .astro-rg-demo-knopf:focus-visible, .astro-rg-orte .astro-rg-uebersicht > summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   /* Überblick: Pforte steht fest dahinter; clip-path begrenzt sie auf diesen Bereich (Fußzeile bleibt frei) */
   .astro-rg-orte { position: relative; clip-path: inset(0); isolation: isolate; color: var(--rg-stein); }
-  .astro-rg-orte::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 11, 9, 0.66), rgba(18, 11, 9, 0.6)), var(--rg-pforte) 50% 40% / cover #1d1412; }
+  .astro-rg-orte::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 11, 9, 0.36), rgba(18, 11, 9, 0.26)), linear-gradient(rgba(255, 246, 232, 0.55), rgba(255, 246, 232, 0.55)), var(--rg-pforte) 50% 40% / cover #1d1412; background-blend-mode: normal, soft-light, normal; }
   .astro-rg-orte h2 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7); }
   .astro-rg-orte-intro { color: var(--rg-stein); }
   .astro-rg-ort-karte { background-position: 50% 3px, 50% calc(100% - 3px), 0 0; padding: 14px 10px; }
@@ -2494,6 +2516,61 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   }
   @media (min-width: 761px) and (max-width: 1100px) and (max-height: 960px) { .astro-rg-schritte li { padding: 18px 12px 16px; } .astro-rg-unterzeile { margin-bottom: 8px; } }
   @media (min-width: 1101px) and (max-height: 780px) { .astro-rg-schritte li { padding-top: 20px; padding-bottom: 18px; } .astro-rg-unterzeile { margin-bottom: 10px; font-size: 19px; } }
+
+  /* ---------- Startkacheln „Pforte, heller“ (Werner 24.12.2026) ----------
+     Farben aus dem Hintergrundbild: rotbraune Bronze/Backstein als Fläche, Naturstein für Linien und Medaillons, Titel in Gold.
+     Heller als die ursprünglichen Bronzefelder, ohne Nieten; Lichtkante oben, feine Innenlinie.
+     Zurück zur dunklen Fassung: diesen Block löschen. */
+  .astro-rg-seite-start .astro-rg-schritte { gap: 16px; }
+  .astro-rg-seite-start .astro-rg-schritte li { padding: 24px 14px 20px; gap: 6px; border: 1.5px solid #d0b06a; border-radius: 14px; color: #fff;
+    background: radial-gradient(ellipse 95% 55% at 50% 0%, rgba(255, 226, 200, 0.17), rgba(255, 226, 200, 0) 100%), linear-gradient(170deg, rgba(108, 71, 58, 0.95), rgba(88, 56, 46, 0.95) 55%, rgba(72, 45, 37, 0.96));
+    box-shadow: inset 0 1px 0 rgba(255, 240, 222, 0.5), 0 12px 32px rgba(0, 0, 0, 0.42); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .astro-rg-seite-start .astro-rg-schritte li:hover { transform: translateY(-4px); border-color: #f0d797; box-shadow: inset 0 1px 0 rgba(255, 240, 222, 0.6), 0 18px 40px rgba(0, 0, 0, 0.5); }
+  .astro-rg-seite-start .astro-rg-schritt-bild { box-sizing: border-box; border: 0; background: linear-gradient(155deg, #f6eee0, #cdbca6); color: #5a3528; box-shadow: 0 0 0 4px rgba(246, 238, 224, 0.2), 0 6px 16px rgba(30, 14, 8, 0.4); }
+  .astro-rg-seite-start .astro-rg-sb-info { background: #c4101e; color: #fff; }
+  .astro-rg-seite-start .astro-rg-schritte strong { font: 700 clamp(17.5px, 1.28vw, 20px)/1.2 'Playfair Display', serif; color: #f0d797; margin-top: 8px; }
+  .astro-rg-seite-start .astro-rg-schritte strong::after { content: ''; display: block; width: 28px; height: 2px; margin: 8px auto 2px; background: #dcc48c; }
+  .astro-rg-seite-start .astro-rg-schritte li > span:not(.astro-rg-schritt-bild) { color: #f8f0e4; margin-bottom: 10px; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-schritt-unter { margin-top: -2px; color: #f8e8c4; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf { padding: 6px 16px 6px 12px; background: rgba(255, 244, 230, 0.12); border: 1px solid rgba(246, 238, 224, 0.75); color: #fff; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf svg { color: #f0dcae; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf:hover, .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf[aria-expanded='true'] { background: #f6eee0; border-color: #f6eee0; color: #3d241b; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf:hover svg, .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf[aria-expanded='true'] svg { color: #5a3528; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-kachel-schatz { border-color: #d0b06a; }
+  .astro-rg-seite-start .astro-rg-sb-schatz { background: linear-gradient(155deg, #f5e2ae, #c09a4c); }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-kachel-schatz strong { color: #f0d797; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-kachel-schatz-knopf { padding: 6px 18px; }
+  @media (min-width: 1101px) and (max-width: 1300px) { .astro-rg-seite-start .astro-rg-schritte li { padding-left: 8px; padding-right: 8px; } .astro-rg-seite-start .astro-rg-schritte strong { font-size: 17px; } }
+  @media (min-width: 1101px) and (max-height: 780px) { .astro-rg-seite-start .astro-rg-schritte li { padding-top: 18px; padding-bottom: 14px; } }
+  @media (max-width: 760px) {
+    .astro-rg-seite-start .astro-rg-schritte { gap: 9px; }
+    .astro-rg-seite-start .astro-rg-schritte li { padding: 12px 5px 11px; gap: 3px; border-radius: 11px; }
+    .astro-rg-seite-start .astro-rg-schritt-bild { box-shadow: 0 0 0 3px rgba(246, 238, 224, 0.2), 0 3px 8px rgba(30, 14, 8, 0.4); }
+    .astro-rg-seite-start .astro-rg-schritte strong { font: 700 14.5px/1.2 'Source Sans 3', sans-serif; margin-top: 5px; }
+    .astro-rg-seite-start .astro-rg-schritte strong::after { display: none; }
+    .astro-rg-seite-start .astro-rg-sb-tafel span { width: 18px; height: 24px; }
+    .astro-rg-seite-start .astro-rg-schritte li > span:not(.astro-rg-schritt-bild) { margin-bottom: 5px; }
+    .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf { padding: 5px 12px 5px 9px; }
+  }
+  /* Hintergrund seit 24.12.2026 heller (weniger Abdunklung + Aufhellung des Fotos per soft-light, s. .astro-rg-seite-start und .astro-rg-orte::before);
+     dafür trägt freistehende Schrift einen kräftigeren Schatten */
+  /* Überschriften in Gold (Werner 24.12.2026), etwas heller als die Kacheltitel, weil sie frei auf dem Foto stehen */
+  .astro-rg-seite-start h1, .astro-rg-seite-start .astro-rg-unterzeile, .astro-rg-orte h2, .astro-rg-orte .astro-rg-sk-liste-intro h3 { color: #f5dc98; }
+  .astro-rg-seite-start h1, .astro-rg-orte h2 { text-shadow: 0 0 3px rgba(14, 8, 6, 0.85), 0 2px 10px rgba(14, 8, 6, 0.85), 0 0 34px rgba(14, 8, 6, 0.8); }
+  .astro-rg-jub-link, .astro-rg-seite-start .astro-rg-hilfe, .astro-rg-orte .astro-rg-orte-intro { color: #fff; text-shadow: 0 0 3px #0e0806, 0 1px 6px #0e0806, 0 0 18px rgba(14, 8, 6, 0.95); }
+  /* Überblick über die Orte: gleiche Kacheln (Orte, Galerie, Schatzkammer), Foto randlos mit Goldlinie darunter */
+  .astro-rg-orte .astro-rg-ort-karte { padding: 0; border: 1.5px solid #d0b06a; border-radius: 14px; color: #f8f0e4;
+    background: linear-gradient(170deg, rgba(108, 71, 58, 0.95), rgba(88, 56, 46, 0.95) 55%, rgba(72, 45, 37, 0.96)); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); transition: border-color 0.2s, box-shadow 0.2s; }
+  .astro-rg-orte .astro-rg-ort-karte:hover { border-color: #f0d797; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52); }
+  .astro-rg-orte .astro-rg-ort-karte img { border-radius: 0; border-bottom: 2px solid #d0b06a; }
+  .astro-rg-orte .astro-rg-ort-text { padding: 16px 16px 18px; }
+  .astro-rg-orte .astro-rg-ort-text h3 { font-family: 'Playfair Display', serif; font-size: 19px; line-height: 1.25; color: #f0d797; }
+  .astro-rg-orte .astro-rg-ort-nr { font-family: 'Source Sans 3', sans-serif; }
+  .astro-rg-orte .astro-rg-ort-lage, .astro-rg-orte .astro-rg-ort-details em { color: #e3d5c3; }
+  .astro-rg-orte .astro-rg-ort-text .astro-rg-ort-details-titel { color: #f0d797; }
+  .astro-rg-orte .astro-rg-ort-karte .astro-rg-knopf { background: rgba(255, 244, 230, 0.12); border: 1px solid rgba(246, 238, 224, 0.75); color: #fff; }
+  .astro-rg-orte .astro-rg-ort-karte .astro-rg-knopf:hover { background: #f6eee0; border-color: #f6eee0; color: #3d241b; }
+  @media (prefers-reduced-motion: reduce) { .astro-rg-seite-start .astro-rg-schritte li { transition: none; } .astro-rg-seite-start .astro-rg-schritte li:hover { transform: none; } }
 
   /* Dialog */
   /* margin:auto zentriert das Fenster (das globale Stylesheet setzt margin:0 für alles) */
@@ -2538,7 +2615,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-zitat { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.45; }
   .astro-rg-dialog-vorzeile { margin: 0 0 4px; color: var(--rg-rot); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
   .astro-rg-platzhalter { color: #6b6b6b; font-style: italic; }
-  .astro-rg-dialog-box > div > img { max-height: 45vh; object-fit: contain; background: var(--rg-creme); }
+  .astro-rg-dialog-box > div > img { max-height: 41vh; object-fit: contain; background: var(--rg-creme); }
+  .astro-rg-info-text p { margin: 12px 0 0; }
+  .astro-rg-info-text .astro-rg-bild { margin: 14px 0 0; }
   .astro-rg-mehr { margin-top: 4px; border-top: 1px solid #e5e0d8; padding-top: 10px; }
   .astro-rg-mehr p { margin: 10px 0 0; }
   .astro-rg-mehr summary { cursor: pointer; font-weight: 700; color: var(--rg-rot); }
