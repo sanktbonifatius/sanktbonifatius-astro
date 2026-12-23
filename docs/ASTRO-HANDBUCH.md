@@ -828,6 +828,11 @@ Die Nav ist die wichtigste wiederverwendbare Komponente. Aufbau (Präfix `bh3a-`
   Kommunikationsumfrage `ihre-meinung-zaehlt`): roter
   Rahmen + Badge „Umfrage – jetzt mitmachen"; `getAktuelles(limit, pinSlug)` holt ihn an Position 1.
   **Pin setzen:** Slug des Beitrags in `PIN_SLUG` eintragen.
+  Beiträge mit eigener Schwerpunkt-Kachel (s. u.) stehen in `SCHON_ALS_KACHEL` und erscheinen hier nicht;
+  weitere Beiträge lassen sich über `AUSGEBLENDET` von der Startseite nehmen (im BoniBlog bleiben sie).
+- **`SchwerpunktKacheln.astro`** (`astro-sk`, seit 2026-12-23) — drei feste Kacheln auf der Startseite vor den
+  Veranstaltungen (Weihnachtsgottesdienste, 100 Jahre, Virtueller Kirchenführer). Austauschen: Eintrag in `kacheln`
+  ändern und `SCHON_ALS_KACHEL` in `NewsGrid.astro` nachziehen.
 - **`BlogGrid.astro`** (`astro-blog`/`astro-bc`) — BoniBlog-Seite, `getAktuelles()` (alle ~33),
   erste 9 sichtbar, „Mehr anzeigen" blendet weitere **bereits gerenderte** Karten ein
   (kein Client-Nachladen/-Mischen mehr nötig).

@@ -69,7 +69,7 @@
    Empfehlung nennen — umgesetzt wird nur, was er freigibt.
 
 7. **Netlify-Credits sparen (Werner, 2026-11-03):** Commits lokal sammeln, **nur gebündelt und
-   nach Franks Freigabe pushen** (jeder Push auf `main` = 1 Deploy = 15 Credits), Fotos vorher mit
+   nach Freigabe durch Werner ODER Frank pushen** (gleichwertig, eine Zustimmung reicht; Werner, 2026-12-24) (jeder Push auf `main` = 1 Deploy = 15 Credits), Fotos vorher mit
    `scripts/bilder-verkleinern.sh` verkleinern. Pre-Push-Hook `.githooks/pre-push` prüft Build +
    Dateien > 1 MB (Handbuch 1j).
 

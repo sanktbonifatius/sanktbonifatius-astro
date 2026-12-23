@@ -26,7 +26,7 @@ und Klammern stehen lassen.
 - **Titel einer Station:** `titel`, kurze Ortsangabe darunter: `ort`.
 - **Infopunkt-Text:** beim Infopunkt `"text": null` ersetzen durch `"text": "Ihr Text …"` (zwei bis
   drei Sätze, gleich sichtbar). Ausführlicheres optional als Liste `"mehr": ["Absatz 1", "Absatz 2"]`
-  – erscheint aufklappbar unter „Mehr erfahren“; das Infofenster scrollt dann. Ein Eintrag der Liste kann
+  – steht seit 24.12.2026 direkt unter dem Text (kein Aufklappen mehr); lange Texte scrollen im Infofenster. Ein Eintrag der Liste kann
   statt eines Absatzes auch ein **weiteres Foto** sein: `{ "foto": "/uploads/…", "alt": "…", "text": "Bildunterschrift" }`
   – es steht dann genau an dieser Stelle zwischen den Absätzen (seit 17.12.2026, erstes Beispiel: Himmelspost
   bei der Trauernische).
@@ -51,11 +51,16 @@ und Klammern stehen lassen.
 Jede Ansicht füllt den Bildschirm unter der Menüleiste; die Menüleiste bleibt immer sichtbar (auch in der Krypta).
 Umschalten mit `zeigeAnsicht()` in `Rundgang.astro`, die Zurück-Taste des Browsers geht mit.
 
-1. **Start** (`/100-jahre/rundgang/`): Hintergrund ist die Kirchenpforte, oben die Überschrift, unten „So funktioniert der virtuelle
+1. **Start** (`/100-jahre/rundgang/`): Hintergrund ist die Kirchenpforte (seit 24.12.2026 im CSS aufgehellt, Bilddatei unverändert), oben die Überschrift, unten „So funktioniert der virtuelle
    Rundgang“ mit sechs Kacheln (Umschauen, Weitergehen, Grundriss, Mehr erfahren, Bonifatianer Galerie, Schatzkammer) und vier Knöpfen.
-   Dazwischen bleibt die Pforte frei, darum überall die kurzen Kacheltexte (`astro-rg-kurz`). Kacheln und Überblick sehen aus wie Felder
-   der Bronzetüren (Abschnitt „Design Pforte“ im CSS, Farben `--rg-bronze`, `--rg-stein`, `--rg-niete`).
+   Dazwischen bleibt die Pforte frei, darum überall die kurzen Kacheltexte (`astro-rg-kurz`). Kacheln und Überblick nehmen die Farben
+   der Bronzetüren auf (Abschnitt „Design Pforte“ im CSS, Farben `--rg-bronze`, `--rg-stein`, `--rg-niete`). Seit 24.12.2026 sind die
+   sechs Startkacheln und die Kacheln im Überblick heller, ohne Nieten, mit Goldrand und goldenen Titeln (CSS-Abschnitt „Startkacheln Pforte, heller“, dort steht auch der Rückweg). Die Schatzkammer-Kachel hat einen eigenen Knopf „Ansehen“.
    Bild neu rechnen: `node scripts/rundgang-pforte.mjs` (aus den Kacheln von Station 0, getrennt für Computer und Handy).
+   „Rundgang starten“ spielt seit 24.12.2026 den Einzug ab (`src/lib/rundgang-einzug.ts`, ca. 4 Sekunden): Zufahrt auf die Türen,
+   Flügel öffnen sich, dahinter liegt schon das echte Panorama. Tippen, „Überspringen“ oder Esc kürzen ab; bei „weniger Bewegung“
+   am Gerät entfällt er. Die Türkanten stehen dort in Bildpixeln – nach neu gerechnetem Pfortenbild nachmessen.
+   Abschalten: im Klick auf `astro-rg-start` (`Rundgang.astro`) nur `zeigeAnsicht('kirche')` stehen lassen.
    „Rundgang starten“ führt direkt an den Taufstein (`start` und erster Eintrag in `laufweg`); Station 0 „Vor der Kirche“ bleibt
    über Grundriss, Überblick und Pfeil erreichbar.
 2. **Kirche** (`#<station>`, z. B. `#tabernakel`): Panorama in voller Größe, am unteren Rand die Leiste `.astro-rg-fuss` mit
