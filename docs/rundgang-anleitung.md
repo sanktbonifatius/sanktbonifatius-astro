@@ -46,7 +46,40 @@ und Klammern stehen lassen.
   übergangen. Seit 17.12.2026 an Station 12 (Frank): Startblick yaw 11,5 / pitch −7,4 zeigt Madonna,
   Mariengemälde und Trauernische zugleich.
 
-## Seitenaufbau (seit 05.11.2026)
+## Seitenaufbau seit 23.12.2026: drei bildfüllende Ansichten (Werner)
+
+Jede Ansicht füllt den Bildschirm unter der Menüleiste; die Menüleiste bleibt immer sichtbar (auch in der Krypta).
+Umschalten mit `zeigeAnsicht()` in `Rundgang.astro`, die Zurück-Taste des Browsers geht mit.
+
+1. **Start** (`/100-jahre/rundgang/`): Hintergrund ist die Kirchenpforte, oben die Überschrift, unten „So funktioniert der virtuelle
+   Rundgang“ mit sechs Kacheln (Umschauen, Weitergehen, Grundriss, Mehr erfahren, Bonifatianer Galerie, Schatzkammer) und vier Knöpfen.
+   Dazwischen bleibt die Pforte frei, darum überall die kurzen Kacheltexte (`astro-rg-kurz`). Kacheln und Überblick sehen aus wie Felder
+   der Bronzetüren (Abschnitt „Design Pforte“ im CSS, Farben `--rg-bronze`, `--rg-stein`, `--rg-niete`).
+   Bild neu rechnen: `node scripts/rundgang-pforte.mjs` (aus den Kacheln von Station 0, getrennt für Computer und Handy).
+   „Rundgang starten“ führt direkt an den Taufstein (`start` und erster Eintrag in `laufweg`); Station 0 „Vor der Kirche“ bleibt
+   über Grundriss, Überblick und Pfeil erreichbar.
+2. **Kirche** (`#<station>`, z. B. `#tabernakel`): Panorama in voller Größe, am unteren Rand die Leiste `.astro-rg-fuss` mit
+   Beschreibung („Mehr lesen“ zeigt den ganzen Text und „Von hier aus zu entdecken“) und „Direkt zur Bonifatianer Galerie“,
+   „Direkt zur Schatzkammer“, „Beenden“ (zurück zum Start). Weiter geht es mit „Vorherige/Nächste Station“ (`laufweg`).
+   Entfallen: Führungskarte mit Zurück/Weiter (`fuehrung` in `rundgang.json` wird nicht mehr gelesen), Vollbild-Knopf und die beiden
+   Knöpfe auf den Portalflügeln (stehen jetzt in Start und Leiste).
+3. **Überblick** (`#ueberblick`): alle Stationen als Karten, darunter aufklappbar Bonifatianer Galerie und Schatzkammer.
+
+**Bonifatianer Galerie frontal (Werner, 23.12.2026):** An den Stationen 15 bis 18 blickt die Kamera genau senkrecht auf die Wand, die
+Tafeln sind gerade Rechtecke. Stationen und Abstand stehen in `gedenktafeln.frontal` (Zahl = Luft um die Tafeln). Ausschnitt und Zoom
+richten sich von selbst nach den belegten Tafeln und dem Bildschirm; `startblick` und `direkt` (yaw/pitch/hfov) gelten dort nur noch,
+wenn der Eintrag in `frontal` gelöscht wird. Technik: `frontal()` und `setzeFlaeche()` in `Rundgang.astro`.
+
+Die Kirchen-Ansicht ist immer in voller Größe vorhanden und nur unsichtbar, sonst könnte das Panorama nicht vorab laden.
+
+**Rückweg zu Franks Aufbau:** Franks Seite (alles untereinander: Anleitung mit fünf Schritten, Bild, Karte „Hier stehen
+Sie“ bzw. Führungskarte mit Zurück/Weiter, drei aufklappbare Übersichten) steht vollständig im Commit `1ffd383`
+(lokale Markierung `rundgang-aufbau-frank`). Zurückholen:
+`git checkout 1ffd383 -- src/components/Rundgang.astro src/pages/100-jahre/rundgang.astro` und in `rundgang.json` bei
+der Schatzkammer `"ansicht"` auf `"vitrinen"` oder `"reihe"` stellen (die Krypta gab es dort noch nicht). Texte, Tafeln und Stationen in
+`rundgang.json` passen zu beiden Fassungen.
+
+## Franks Seitenaufbau (05.11.–23.12.2026, siehe Rückweg oben)
 
 Für ein wenig technikerfahrenes Publikum steht die Bedienung **vor** dem Bild und ist immer sichtbar:
 Überschrift mit einem Satz, darunter die Karte „So einfach navigieren Sie im virtuellen Kirchenraum“ mit fünf Schritten (Umschauen,
@@ -57,10 +90,10 @@ ziehen“, bis man es einmal getan hat. Unten mittig im Bild stehen **„Vorheri
 Station“** (am Handy „Zurück“ / „Weiter“; seit 12.11.2026 nach Nutzertest): der einfachste Weg durch die Kirche,
 ohne einen Pfeil treffen zu müssen. Weg aus `laufweg` in `rundgang.json` (nur Nachbarstationen; wer per Pfeil oder
 Grundriss springt, wird an der passenden Stelle des Wegs eingeordnet). Ein Schritt wirkt wie ein Pfeil im Bild: kurz in
-Laufrichtung hineinzoomen, Ankunft mit Blick in Laufrichtung (nicht Startblick). Am Anfang/Ende ausgegraut, Ziel steht im Tooltip; läuft die Führung, zieht die Führungskarte mit. Der frühere
+Laufrichtung hineinzoomen, Ankunft mit Blick in Laufrichtung (nicht Startblick). Am Anfang/Ende ausgegraut, Ziel steht im Tooltip. Der frühere
 Filter „Im Bild“ (Wege/Infopunkte/Geschichten ausblenden) ist dafür entfallen – so viele Elemente sind es nicht.
 Der Stationsname steht oben mittig, unter 1000 px direkt über den beiden Knöpfen. Unter dem Bild steht beim freien Umschauen die Karte „Hier stehen Sie · Station N“ (Titel,
-Lage, Begleittext, „Von hier aus zu entdecken“), im geführten Rundgang stattdessen die Führungskarte.
+Lage, Begleittext, „Von hier aus zu entdecken“).
 
 **Mini-Anleitungen (seit 12.11.2026):** Unter jedem der fünf Schritte steht „Zeigen, wie es geht“. Ein Tipp
 zeigt an Stelle des Symbols eine kurze Szene in Schleife (Hand tippt/zieht, Bild reagiert); es läuft immer nur
@@ -124,7 +157,7 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   zurück (Einstellungen in `heiligengalerie`, Code ist noch vorhanden).
 - `titel`: Name überall auf der Seite („Bonifatianer Galerie“), dazu `untertitel` („Lebenslinien in St. Bonifatius“).
 - `direkt`: Ziel des Knopfs „Direkt zur Bonifatianer Galerie“ (Station und Blick in Grad).
-- **Blickwinkel (23.12.2026):** `hfov` in `startblick` einer Station und in `direkt` (Standard 100; größer = wie ein
+- **Blickwinkel (23.12.2026, für die Stationen 15–18 ersetzt durch `gedenktafeln.frontal`):** `hfov` in `startblick` einer Station und in `direkt` (Standard 100; größer = wie ein
   Schritt zurück), `hfovHochkant` gilt am Handy. Station 16 hat 116 bzw. 80 und `"ankunft": "startblick"`, damit alle
   drei Reihen der Nordwand im Bild sind.
 - `format`: Tafelgröße in Metern. `waende`: die beiden Wandflächen als Strecke im Grundriss (`a`, `b` in
@@ -331,9 +364,20 @@ gemessene Lage im Bild (`yaw`, `pitch`), genau wie für die Empore.
 
 ## Schatzkammer (17.12.2026)
 
-**Zwei Ansichten, umschaltbar (Werner, 23.12.2026):** Feld `ansicht` bei `galerien[0]` in `rundgang.json`.
+**Eingang (Werner, 23.12.2026):** dunkel-goldene Kachel und Knopf „Direkt zur Schatzkammer“ auf der Startansicht, Knopf in der Leiste der Kirche.
+Die Adresse `/100-jahre/rundgang/#schatzkammer` öffnet die Schatzkammer ebenfalls sofort (z. B. für Links und QR-Codes).
 
-- `"vitrinen"` (aktiv): Beim Betreten hängen alle Stücke zugleich in gläsernen Vitrinen (Computer 8 × 3 ohne Rollen,
+**Drei Ansichten, umschaltbar (Werner, 23.12.2026):** Feld `ansicht` bei `galerien[0]` in `rundgang.json`.
+
+- `"krypta"` (aktiv, Probe): bildfüllender dunkler Raum, `src/components/RundgangKrypta.astro`. Reliquiar, Bonifatius-Kelch
+  und Festtagsmonstranz in der Mitte (`MITTE`, nach `id`), alle anderen auf `PLAETZE` ringsum (24 Plätze insgesamt; ab dem
+  25. Stück dort einen Platz ergänzen). Klick zeigt das Stück groß mit ganzem Text; einziger Knopf ist „Zurück“ (auch Esc).
+  Die Bilder sind **freigestellt** und liegen unter gleichem Namen in `schatzkammer/frei/`. Neues Foto:
+  `swift scripts/freistellen.swift <zielordner> <foto>` (nur Mac, erster Start dauert gut eine Minute), dann als WebP mit
+  Transparenz dort ablegen. Nachgearbeitet: Fuß von `ziborium-inri-1`, Wandreste im Strahlenkranz von `bonifatius-reliquiar-1`;
+  alle Stücke sind lotrecht gedreht (nur in `frei/`, die Originalfotos sind unverändert).
+  Der Raum ist eine Zeichnung (`.astro-kr-kulisse`) und soll später einem 360°-Bild der echten Krypta weichen.
+- `"vitrinen"`: Beim Betreten hängen alle Stücke zugleich in gläsernen Vitrinen (Computer 8 × 3 ohne Rollen,
   Handy drei nebeneinander, rollbar). Antippen zeigt das Stück groß mit allen Fotos und dem **ganzen** Text (`text` und
   `mehr` ohne Aufklappen). „Alle Vitrinen“ oder Esc führt zurück, „Was heißt ‚Vasa sacra‘?“ öffnet die Einführung.
 - `"reihe"`: **Franks Fassung vom 17.–21.12.2026** (Startseite „Vasa sacra“, ein Stück groß, Auswahlreihe unten). Ihr
@@ -361,8 +405,9 @@ Name, Herkunft, Text und „Mehr erfahren“. Blättern mit den Pfeilen, per Wis
 - **Stand 21.12.2026:** 24 Stücke nach dem **Inventarverzeichnis vasa sacra** (Stand 13.04.2018, liegt mit den
   Inventarfotos SVN_xxxx in `Inputs/Rundgang-Panoramen/Bilder Vasa sacra`). Bezeichnung = Eintrag der Liste, Zusätze
   der Liste (Goldschmied, Jahr, Primiz, Vorbesitzer) als `art`. Weggelassen: Leuchter, Tabernakel, Altarkreuz.
-  Bewusst drin: das Bonifatius-Reliquiar (Frank) und Kelch + Hostienschale „Eigentum von Peter Deutsch“ (er ist
-  einverstanden). Franks eigene Fotos (DSC065xx) jeweils als erste Ansicht; das Ziborium mit Kreuz (DSC06517) steht
+  Bewusst drin: das Bonifatius-Reliquiar (Frank) und Kelch + Hostienschale von Peter Deutsch (er ist
+  einverstanden). Schreibweise (Werner, 23.12.2026): „Primizkelch von Pfr. <Name>“, nur bei Peter Deutsch ohne „Pfr.“ und
+  nie „Eigentum von“. Franks eigene Fotos (DSC065xx) jeweils als erste Ansicht; das Ziborium mit Kreuz (DSC06517) steht
   nicht in der Liste, heißt schlicht „Ziborium“. Der Heinzmann-Kelch hat nur das Foto aus dem Inventar-PDF.
   Inventarfotos eng zugeschnitten (Vignette weg), leicht aufgehellt. Die Festtagsmonstranz ist die
   „Strahlen-Monstranz Karl Borromäus Berthold“ der Liste. **Grundregel (Frank 18.12.2026): nichts ankündigen** –
@@ -381,7 +426,7 @@ Neu aufgenommen am 24.11.2026 (Franks Dateinamen in `Inputs/Rundgang-Panoramen/`
 
 | Nr. | id | Datei | Lage |
 |-----|----|-------|------|
-| 0 | `vor-der-kirche` | Vor der Kirche.jpg | vor dem Hauptportal, **neuer Start** (`start`, Anfang von Führung und Laufweg) |
+| 0 | `vor-der-kirche` | Vor der Kirche.jpg | vor dem Hauptportal, bis 23.12.2026 Start des Rundgangs, jetzt Eingangsbild der Startseite |
 | 15 | `galerie-nord` | Lebenslinien links von Engelbild.jpg | unten an der Chortreppe vor dem Engelbild Nord |
 | 16 | `galerie-nord-nah` | Lebenslinien links nah.jpg | oben an der Treppe, ca. 2,1 m vor der linken Tafelwand |
 | 17 | `galerie-sued` | Lebenslinien rechts vor Engelbild.jpg | unten an der Chortreppe vor dem Engelbild Süd |
@@ -474,20 +519,21 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Ziehen mit der Maus dreht, Mausrad und +/− zoomen
 - [ ] Wegpunkte führen zur richtigen Station, der Wechsel wirkt wie ein paar Schritte
 - [ ] Bodenlinien liegen auf dem Boden und enden am Wegpunkt; beim Drüberfahren leuchtet die Linie auf
-- [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (0 vor der Kirche … 14, siehe Abschnitt Lebenslinien-Stationen), am Anfang „Vorherige“ ausgegraut, am Ende (Empore) wird „Nächste Station“ zu „Von vorne starten“ (zurück vor die Kirche, seit 17.12.2026); Führung beginnt vor der Kirche
+- [ ] „Vorherige / Nächste Station“ unten im Bild folgen dem Laufweg (1 Taufstein … 14, siehe Abschnitt Lebenslinien-Stationen), am Anfang „Vorherige“ ausgegraut, am Ende (Empore) wird „Nächste Station“ zu „Von vorne starten“ (zurück vor die Kirche, seit 17.12.2026); Führung beginnt vor der Kirche
 - [ ] Bonifatianer Galerie: Tafeln sitzen von allen Stationen auf den glatten Chorwänden, Pult/Kerze/Vorhang stehen davor, Antippen öffnet die Geschichte; „Direkt zur Bonifatianer Galerie“ springt zu Station 6
 - [ ] Hinweis „ins Bild tippen und ziehen“ erscheint beim Öffnen und verschwindet beim ersten Ziehen
-- [ ] Unter dem Bild wechselt „Hier stehen Sie“ mit jeder Station; in der Führung steht stattdessen die Führungskarte
+- [ ] Die Leiste am unteren Rand wechselt mit jeder Station; „Mehr lesen“ klappt den ganzen Text auf
 - [ ] Empore: Infopunkte sitzen an ihren Objekten und öffnen sich
 - [ ] Grundriss steht unten links (Handy: öffnet sich per Knopf), Klick auf eine Station springt dorthin, Blickkegel dreht mit
 - [ ] Tafeln: beim Drüberfahren erscheint der Titel, Tab springt von Tafel zu Tafel und dreht den Blick dorthin
 - [ ] „Rundgang starten“: Weiter/Zurück, von „Vor der Kirche“ bis Station 14, „Rundgang beenden“
 - [ ] Infopunkt und Geschichte öffnen und mit × oder Esc schließen
+- [ ] Drei Ansichten: Start passt auf einen Bildschirm, Kirche füllt den Platz unter dem Menü, Überblick springt zur Station; Beenden und Browser-Zurück
+- [ ] Schatzkammer, Krypta: 24 Vitrinen mit Bild, Antippen zeigt Stück und Text, Schild „Vasa sacra“, Zurück/Esc in zwei Schritten; auch am Handy
 - [ ] Schatzkammer, Vitrinenwand: alle Stücke sichtbar, Antippen zeigt Fotos und ganzen Text, „Alle Vitrinen“/Esc zurück
 - [ ] Schatzkammer: Knopf auf der Südsakristei-Tür (Station 8), Türflügel öffnen sich, Blättern mit Pfeilen/Fächern/Wischen, „Zurück in die Kirche“ und Esc schließen die Flügel wieder; „In der Schatzkammer ansehen“ aus der Übersicht springt hin
 - [ ] Geschichte: erst Vorschaubild mit „Video abspielen“, nach Klick spielt das YouTube-Video; Schließen stoppt es; „Zum Nachlesen“ klappt auf
 - [ ] Vorrats-Plätze ohne Geschichte sind unsichtbar (nur lokal mit `?plaetze` zu sehen)
-- [ ] Vollbild ein und aus
 - [ ] Nur Tastatur: Tab erreicht Wegpunkte und Punkte, Enter öffnet, Pfeiltasten drehen
 - [ ] Liste „Alle Orte im Überblick“: „Hier umschauen“ springt zur Station
 
