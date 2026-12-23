@@ -64,6 +64,8 @@ const kartePos = (p: any) => ({
 });
 // Schatzkammer: erste (einzige) Galerie in `galerien`
 const SK = (daten as any).galerien?.find((g: any) => g.id === 'schatzkammer');
+// `ansicht`: „vitrinen“ = alle Stücke in einer Vitrinenwand (Werner 23.12.2026), sonst Franks Auswahlreihe
+const SK_WAND = SK?.ansicht === 'vitrinen';
 // Erstes Foto je Stück (Stücke haben „fotos“ = mehrere Ansichten; altes Einzelfeld „foto“ geht weiter)
 const erstesFoto = (o: any) => (o.fotos && o.fotos[0]) || o.foto || '';
 const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
@@ -164,17 +166,29 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     <!-- Schatzkammer (Frank 2026-12-17): Knopf auf der Tür der Südsakristei → Türflügel öffnen sich,
          dahinter Vitrinen-Ansicht über dem ganzen Panorama; beim Zurück schließen sich die Flügel wieder. -->
     {SK && (
-      <div class="astro-rg-sk" id="astro-rg-sk" role="dialog" aria-modal="true" aria-labelledby="astro-rg-sk-titel" hidden>
+      <div class:list={['astro-rg-sk', SK_WAND && 'astro-rg-sk-mitwand']} id="astro-rg-sk" role="dialog" aria-modal="true" aria-labelledby="astro-rg-sk-titel" hidden>
         <div class="astro-rg-sk-kammer">
           <div class="astro-rg-sk-kopf">
             <div>
               <p class="astro-rg-sk-vorzeile">{SK.vorzeile}</p>
               <h2 id="astro-rg-sk-titel">{SK.untertitel || SK.titel}</h2>
             </div>
+            {SK_WAND && SK.einfuehrung && <button type="button" class="astro-rg-sk-zu astro-rg-sk-info" id="astro-rg-sk-info">Was heißt „Vasa sacra“?</button>}
+            {SK_WAND && <button type="button" class="astro-rg-sk-zu astro-rg-sk-zurwand" id="astro-rg-sk-zurwand"><span aria-hidden="true">‹</span> Alle Vitrinen</button>}
             <button type="button" class="astro-rg-sk-zu" id="astro-rg-sk-zu">
               <span aria-hidden="true">✕</span> <span class="astro-rg-sk-lang">Zurück in die Kirche</span><span class="astro-rg-sk-kurz">Zurück</span>
             </button>
           </div>
+          {SK_WAND && (
+            <div class="astro-rg-sk-wand" id="astro-rg-sk-wand" role="group" aria-label="Vitrinen der Schatzkammer">
+              {SK.objekte.map((o: any, i: number) => (
+                <button type="button" class="astro-rg-sk-glas" data-nr={i} aria-label={[o.titel || `Stück ${i + 1}`, o.art].filter(Boolean).join(', ')}>
+                  <span class="astro-rg-sk-kasten">{erstesFoto(o) && <img src={erstesFoto(o)} alt="" loading="lazy" />}</span>
+                  <span class="astro-rg-sk-schild">{o.titel}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <div class="astro-rg-sk-mitte">
             <button type="button" class="astro-rg-sk-pfeil astro-rg-sk-pfeil-l" id="astro-rg-sk-vor" aria-label="Voriges Stück">‹</button>
             <div class="astro-rg-sk-vitrine"><img id="astro-rg-sk-bild" alt="" /><span class="astro-rg-sk-ohnefoto" id="astro-rg-sk-ohnefoto" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STRAHLEN_D} stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span><div class="astro-rg-sk-ansichten" id="astro-rg-sk-ansichten" role="group" aria-label="Ansichten dieses Stücks" hidden></div></div>
@@ -387,7 +401,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   type Pos = { x: number; y: number };
   type Station = {
     nr: number; id: string; titel: string; ort: string; position: Pos; karte?: Pos; blickrichtung: number;
-    boden?: number; kamerahoehe?: number; ebene?: string; startblick: { yaw: number; pitch: number }; zusaetzlicheInfopunkte?: string[]; blickZiel?: string[]; ankunft?: string;
+    boden?: number; kamerahoehe?: number; ebene?: string; startblick: { yaw: number; pitch: number; hfov?: number; hfovHochkant?: number }; zusaetzlicheInfopunkte?: string[]; blickZiel?: string[]; ankunft?: string;
     verbindungen: (string | { ziel: string; yaw?: number; pitch?: number; label?: string; ueber?: Pos[]; wegpunkt?: 'umweg' })[];
     begleittext: string;
   };
@@ -1052,13 +1066,19 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   }
 
   // ---------- Viewer ----------
+  // Blickwinkel beim Ankommen (23.12.2026): Standard 100; größer = wie ein Schritt zurück (Station 16, drei Tafelreihen).
+  // Am Handy (Bild höher als breit) gilt `hfovHochkant`, sonst werden die Tafeln dort zu klein.
+  const blickweite = (b: { hfov?: number; hfovHochkant?: number }) => {
+    const v = document.getElementById('astro-rg-viewer')!;
+    return (v.clientHeight > v.clientWidth ? b.hfovHochkant : undefined) ?? b.hfov ?? 100;
+  };
   const szenen: Record<string, any> = {};
   for (const s of Object.values(stationen)) {
     const k = daten.kacheln[s.id];
     szenen[s.id] = {
       type: 'multires',
       multiRes: { basePath: `${daten.kachelBasis}/${s.id}`, path: '/%l/%s%y_%x', extension: 'jpg', tileResolution: k.tileResolution, maxLevel: k.maxLevel, cubeResolution: k.cubeResolution },
-      yaw: s.startblick.yaw, pitch: s.startblick.pitch, hfov: 100,
+      yaw: s.startblick.yaw, pitch: s.startblick.pitch, hfov: blickweite(s.startblick),
       hotSpots: hotspots(s),
     };
     // Bodenlinien seit 15.12.2026 aus (Frank: verwirren in Testläufen mehr, als sie helfen); Schalter in rundgang.json
@@ -1103,6 +1123,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     const von = stationen[viewer.getScene()];
     const ziel = stationen[id];
     let yaw = ziel.startblick.yaw, pitch = ziel.startblick.pitch;
+    const weite = blickweite(ziel.startblick);
     if (!opt.startblick && von) {
       const r = richtung(von, ziel.position);
       const lauf = r.yaw + von.blickrichtung;            // Himmelsrichtung der Bewegung
@@ -1124,7 +1145,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       }
     }
     if (ruhig || opt.ueber === undefined) {
-      viewer.loadScene(id, pitch, yaw, 100);
+      viewer.loadScene(id, pitch, yaw, weite);
       return;
     }
     laeuft = true;
@@ -1134,7 +1155,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       viewer.loadScene(id, pitch, yaw, hf * 0.6);
       viewer.on('load', function zurueck() {
         viewer.off('load', zurueck);
-        viewer.setHfov(100, 600);
+        viewer.setHfov(weite, 600);
         setTimeout(() => (laeuft = false), 600);
       });
     }, 460);
@@ -1324,8 +1345,8 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     anfangWeg();
     buehne.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
     if (laeuft || !stationen[z.station]) return;
-    if (viewer.getScene() === z.station) viewer.lookAt(z.pitch, z.yaw, z.hfov, ruhig ? false : 800);
-    else viewer.loadScene(z.station, z.pitch, z.yaw, z.hfov);
+    if (viewer.getScene() === z.station) viewer.lookAt(z.pitch, z.yaw, blickweite(z), ruhig ? false : 800);
+    else viewer.loadScene(z.station, z.pitch, z.yaw, blickweite(z));
   });
   function beende() {
     fuehrungAktiv = false;
@@ -1570,6 +1591,21 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   // Mehrere Ansichten je Stück: Punkte unter dem Bild wechseln nur das Foto (Frank 2026-12-21)
   const skFotos = (o: any): string[] => o.fotos || (o.foto ? [o.foto] : []);
   let skAnsicht = 0;
+  // Vitrinenwand (Werner 23.12.2026, `ansicht: "vitrinen"`): alle Stücke zugleich, Antippen öffnet das Stück
+  const skMitWand = skDaten?.ansicht === 'vitrinen';
+  const SK_WAND_NR = -2;
+  function skWand(fokus = false) {
+    if (!sk) return;
+    const vorher = skNr;
+    skNr = SK_WAND_NR;
+    sk.classList.remove('astro-rg-sk-auf-start');
+    sk.classList.add('astro-rg-sk-auf-wand');
+    if (fokus) (sk.querySelector<HTMLButtonElement>(`.astro-rg-sk-glas[data-nr="${vorher}"]`) ?? document.getElementById('astro-rg-sk-info'))?.focus();
+  }
+  function skAusWand(nr: number) {
+    skZeige(nr);
+    document.getElementById('astro-rg-sk-zurwand')?.focus({ preventScroll: true });
+  }
   function skBild(k: number) {
     const o = skDaten.objekte[skNr], fotos = skFotos(o);
     skAnsicht = fotos.length ? (k + fotos.length) % fotos.length : 0;
@@ -1591,7 +1627,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   function skZeige(n: number) {
     if (!sk || !skDaten) return;
     // Eigene Startseite „Vasa sacra“ (Position -1) vor dem ersten Stück (Frank 2026-12-21)
-    const L = skDaten.objekte.length, min = skDaten.einfuehrung ? -1 : 0, anzahl = L - min;
+    // Vitrinenwand: Blättern läuft nur über die Stücke, die Einführung hat dort einen eigenen Knopf
+    const L = skDaten.objekte.length, min = skDaten.einfuehrung && (!skMitWand || n === -1 && skNr === SK_WAND_NR) ? -1 : 0, anzahl = L - min;
+    sk.classList.remove('astro-rg-sk-auf-wand');
     skNr = ((((n - min) % anzahl) + anzahl) % anzahl) + min;
     const aufStart = skNr === -1;
     sk.classList.toggle('astro-rg-sk-auf-start', aufStart);
@@ -1622,18 +1660,19 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     if (o.art) text.appendChild(el('p', o.art, 'astro-rg-sk-art'));
     // Stücke ohne Erklärung: nur Betrachtung, ohne Ankündigung (Frank 18.12.2026: Ergänzungen kommen unangekündigt)
     if (o.text) text.appendChild(el('p', o.text));
-    if (o.mehr?.length) {
+    if (o.mehr?.length && skMitWand) o.mehr.forEach((absatz: string) => text.appendChild(el('p', absatz))); // ganzer Text sofort
+    else if (o.mehr?.length) {
       const d = el('details', '', 'astro-rg-sk-mehr'); d.appendChild(el('summary', 'Mehr erfahren'));
       o.mehr.forEach((absatz: string) => d.appendChild(el('p', absatz)));
       text.appendChild(d);
     }
-    text.scrollTop = 0;
+    text.scrollTop = 0; text.parentElement!.scrollTop = 0;
   }
-  function oeffneSchatzkammer(gal: any, nr = -1) {
+  function oeffneSchatzkammer(gal: any, nr = skMitWand ? SK_WAND_NR : -1) {
     if (!sk) return;
     if (skOffen) { skZeige(nr); return; } // schon offen (z. B. Knopf in der Übersicht): nur das Stück wechseln
     skOffen = true; skZuletzt = document.activeElement as HTMLElement;
-    skZeige(nr);
+    if (nr === SK_WAND_NR) { skWand(); document.getElementById('astro-rg-sk-wand')!.scrollTop = 0; } else skZeige(nr);
     const fl = skFluegel();
     fl.forEach((f) => (f.style.transition = 'none'));
     sk.classList.remove('astro-rg-sk-offen');
@@ -1663,10 +1702,14 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     document.getElementById('astro-rg-sk-vor')!.addEventListener('click', () => skZeige(skNr - 1));
     document.getElementById('astro-rg-sk-nach')!.addEventListener('click', () => skZeige(skNr + 1));
     sk.querySelectorAll<HTMLButtonElement>('.astro-rg-sk-fach').forEach((f) => f.addEventListener('click', () => skZeige(Number(f.dataset.nr))));
-    document.getElementById('astro-rg-sk-start-los')?.addEventListener('click', () => skZeige(0));
+    document.getElementById('astro-rg-sk-start-los')?.addEventListener('click', () => (skMitWand ? skWand(true) : skZeige(0)));
+    sk.querySelectorAll<HTMLButtonElement>('.astro-rg-sk-glas').forEach((f) => f.addEventListener('click', () => skAusWand(Number(f.dataset.nr))));
+    document.getElementById('astro-rg-sk-info')?.addEventListener('click', () => skAusWand(-1));
+    document.getElementById('astro-rg-sk-zurwand')?.addEventListener('click', () => skWand(true));
     // Tastatur: Esc schließt, Pfeile blättern; nichts davon an Pannellum durchreichen
     sk.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); schliesseSchatzkammer(); }
+      if (e.key === 'Escape') { e.preventDefault(); if (skMitWand && skNr !== SK_WAND_NR) skWand(true); else schliesseSchatzkammer(); }
+      else if (skNr === SK_WAND_NR) { /* Vitrinenwand: Pfeile rollen nur */ }
       else if (e.key === 'ArrowLeft' && !(e.target as HTMLElement).closest('summary')) skZeige(skNr - 1);
       else if (e.key === 'ArrowRight' && !(e.target as HTMLElement).closest('summary')) skZeige(skNr + 1);
       e.stopPropagation();
@@ -1677,6 +1720,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     sk.addEventListener('touchend', (e) => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (skNr === SK_WAND_NR) return;
       if (Math.abs(dx) > 50) skZeige(skNr + (dx < 0 ? 1 : -1));
     });
     ['pointerdown', 'mousedown', 'wheel'].forEach((t) => sk.addEventListener(t, (e) => e.stopPropagation()));
@@ -1875,6 +1919,43 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-sk-fach span { position: absolute; left: -10px; right: -10px; top: calc(100% + 3px); font-size: 11px; text-align: center; color: #cbbf9f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .astro-rg-sk-fach[aria-pressed='true'], .astro-rg-sk-fach:hover, .astro-rg-sk-fach:focus-visible { opacity: 1; border-color: #e6cf8f; outline: none; }
   .astro-rg-sk-fach[aria-pressed='true'] { box-shadow: 0 0 14px rgba(230, 207, 143, 0.45); }
+  /* Vitrinenwand (Werner 23.12.2026): alle Stücke zugleich hinter Glas */
+  .astro-rg-sk-mitwand .astro-rg-sk-kopf > div { flex: 1; min-width: 0; }
+  .astro-rg-sk-mitwand .astro-rg-sk-reihe, .astro-rg-sk-mitwand.astro-rg-sk-auf-start .astro-rg-sk-pfeil { display: none; }
+  .astro-rg-sk-mitwand .astro-rg-sk-mitte { padding-bottom: 24px; }
+  .astro-rg-sk-info, .astro-rg-sk-wand { display: none; }
+  .astro-rg-sk-auf-wand .astro-rg-sk-info { display: inline-flex; }
+  .astro-rg-sk-auf-wand .astro-rg-sk-zurwand, .astro-rg-sk-auf-wand .astro-rg-sk-mitte { display: none; }
+  .astro-rg-sk-auf-wand .astro-rg-sk-wand { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: minmax(135px, 1fr); gap: 10px;
+    padding: 12px 20px 14px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .astro-rg-sk-glas { display: flex; flex-direction: column; min-height: 0; padding: 0; border: 0; background: none; color: #f3ead6; font-family: inherit; cursor: pointer; }
+  .astro-rg-sk-kasten { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; border: 2px solid #a98a45; border-bottom-width: 5px; border-radius: 4px 4px 2px 2px;
+    background: radial-gradient(ellipse 75% 60% at 50% 45%, #6b5636, #2a2015 75%, #17110b);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(255, 236, 190, 0.18); transition: border-color 0.2s, box-shadow 0.2s; }
+  .astro-rg-sk-kasten img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; transition: transform 0.4s;
+    -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 62%, transparent 100%); }
+  /* Glasscheibe: schräge Spiegelung und heller Rand */
+  .astro-rg-sk-kasten::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, transparent 25%, transparent 58%, rgba(255, 255, 255, 0.1) 59%, rgba(255, 255, 255, 0.03) 70%, transparent 71%); }
+  .astro-rg-sk-schild { flex: none; margin-top: 5px; font-size: 13px; line-height: 1.25; text-align: center; }
+  @media (min-width: 1001px) { .astro-rg-sk-schild { font-size: 12.5px; letter-spacing: -0.01em; white-space: nowrap; } }
+  .astro-rg-sk-glas:hover .astro-rg-sk-kasten, .astro-rg-sk-glas:focus-visible .astro-rg-sk-kasten { border-color: #f0dca4; box-shadow: 0 0 20px rgba(230, 207, 143, 0.55); }
+  .astro-rg-sk-glas:hover img { transform: scale(1.05); }
+  .astro-rg-sk-glas:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+  @media (max-width: 1000px) { .astro-rg-sk-auf-wand .astro-rg-sk-wand { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); grid-auto-rows: 185px; } }
+  @media (max-width: 760px) {
+    .astro-rg-sk-mitwand .astro-rg-sk-kopf { flex-wrap: wrap; gap: 8px; }
+    .astro-rg-sk-mitwand .astro-rg-sk-kopf > div { flex-basis: 100%; }
+    .astro-rg-sk-auf-wand .astro-rg-sk-wand { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 165px; gap: 12px 10px; padding: 10px 14px 18px; }
+    .astro-rg-sk-schild { font-size: 12px; hyphens: auto; }
+    /* Einzelnes Stück am Handy: großes Bild, Bild und Text rollen gemeinsam */
+    .astro-rg-sk-mitwand:not(.astro-rg-sk-auf-wand) .astro-rg-sk-kopf h2 { display: none; }
+    .astro-rg-sk-mitwand:not(.astro-rg-sk-auf-wand) .astro-rg-sk-mitte { display: block; overflow-y: auto; overscroll-behavior: contain; }
+    .astro-rg-sk-mitwand .astro-rg-sk-vitrine { height: auto; margin-bottom: 14px; }
+    .astro-rg-sk-mitwand .astro-rg-sk-vitrine img { height: 270px; }
+    .astro-rg-sk-mitwand .astro-rg-sk-text { max-height: none; overflow: visible; }
+  }
+  @media (prefers-reduced-motion: reduce) { .astro-rg-sk-kasten img { transition: none; } }
   /* Türflügel: liegen über der Kammer, schwingen beim Öffnen nach außen und beim Zurück wieder zu */
   .astro-rg-sk-tuer { position: absolute; inset: 0; display: none; perspective: 1400px; pointer-events: none; transition: opacity 0.45s; }
   .astro-rg-sk-tuer-an .astro-rg-sk-tuer { display: block; }

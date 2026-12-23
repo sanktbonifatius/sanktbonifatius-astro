@@ -181,7 +181,7 @@
       "ort": "Oben an der Chortreppe, direkt vor der Wand (+1,50 m)",
       "datei": "Heiligengalerie links nah.jpg",
       "position": { "x": 80.74, "y": 22.94 }, "blickrichtung": 1.5, "boden": 1.5, "kamerahoehe": 1.53,
-      "startblick": { "yaw": 0, "pitch": 12 },
+      "startblick": { "yaw": 0, "pitch": 18, "hfov": 116, "hfovHochkant": 80 }, "ankunft": "startblick",
       "verbindungen": ["galerie-nord", "hochaltar", "tabernakel", "vor-der-treppe"],
       "begleittext": "Direkt vor der Wand können Sie die Tafeln der Bonifatianer Galerie in Ruhe aus der Nähe anschauen. Links neben Ihnen steht die Osterkerze."
     },
@@ -238,7 +238,7 @@
     "aktiv": true,
     "titel": "Bonifatianer Galerie",
     "untertitel": "Lebenslinien in St. Bonifatius",
-    "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zur Bonifatianer Galerie“: Station und Blick (Grad), von dort beide Tafelgruppen im Bild", "station": "galerie-nord-nah", "yaw": 0, "pitch": 12, "hfov": 100 },
+    "direkt": { "_hinweis": "Ziel des Knopfs „Direkt zur Bonifatianer Galerie“: Station und Blick (Grad), von dort alle Tafeln der linken Wand im Bild; hfovHochkant gilt am Handy", "station": "galerie-nord-nah", "yaw": 0, "pitch": 18, "hfov": 116, "hfovHochkant": 80 },
     "format": { "breite": 0.55, "hoehe": 0.74 },
     "reichweiteMeter": 45,
     "waende": [
@@ -316,25 +316,25 @@
         { "titel": "Vorhang mit Glasrahmen", "umriss": [[98.6, 27], [105.6, 27], [105.44, 20.05], [105.35, -18.07], [98.31, -18.2], [98.31, 20.2]] }
       ]
     },
-    "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ = Vorrats-Platz (Frank 22.12.2026): fertig eingemessen, aber unsichtbar, bis ein Beitrag eingetragen ist; Reihenfolge der Liste = Füllreihenfolge (Frank 22.12.2026): erst der Platz rechts unten neben der Marienfigur, dann reihenweise nach oben, jede Reihe über beide Wände von links nach rechts. Lokal mit ?plaetze in der Adresse sichtbar. „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ hängt seit 18.12.2026 verkleinert oben, darunter zwei Einzeltafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
+    "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ = Vorrats-Platz (Frank 22.12.2026): fertig eingemessen, aber unsichtbar, bis ein Beitrag eingetragen ist; Reihenfolge der Liste = Füllreihenfolge (Frank 22.12.2026): erst die untere Reihe der Nordwand, dann der Platz rechts unten neben der Marienfigur, dann reihenweise nach oben, jede Reihe über beide Wände von links nach rechts. Lokal mit ?plaetze in der Adresse sichtbar. „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ hängt seit 18.12.2026 verkleinert oben, darunter zwei Einzeltafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
     "tafeln": [
-      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 2.6, "geschichte": "barbara-lamprecht" },
-      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 2.6, "geschichte": "martina-laudan" },
-      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 2.6, "geschichte": "olaf-eickmeier" },
-      { "wand": "chor-nord", "entlang": 0.7, "hoehe": 2.6, "geschichte": "christine-fiebig" },
-      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 1.48, "geschichte": "hannelore-becker" },
-      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 1.48, "geschichte": "marianne-vogel" },
-      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 1.48, "geschichte": "familie-lehrnbecher-lanzeni" },
-      { "wand": "chor-nord", "entlang": 0.7, "hoehe": 1.48, "geschichte": "norbert-mueller" },
+      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 3.72, "geschichte": "barbara-lamprecht" },
+      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 3.72, "geschichte": "martina-laudan" },
+      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 3.72, "geschichte": "olaf-eickmeier" },
+      { "wand": "chor-nord", "entlang": 0.7, "hoehe": 3.72, "geschichte": "christine-fiebig" },
+      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 2.6, "geschichte": "hannelore-becker" },
+      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 2.6, "geschichte": "marianne-vogel" },
+      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 2.6, "geschichte": "familie-lehrnbecher-lanzeni" },
+      { "wand": "chor-nord", "entlang": 0.7, "hoehe": 2.6, "geschichte": "norbert-mueller" },
+      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 1.48, "geschichte": "werner-otto" },
       { "wand": "chor-sued", "entlang": 3.3, "hoehe": 2.54, "groesse": [1.4, 0.86], "geschichte": "stimmen-aus-der-gemeinde" },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 1.44, "geschichte": "mechthild-vogel" },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 1.44, "geschichte": "luitgard-lintl" },
       { "wand": "chor-sued", "entlang": 0.93, "hoehe": 2.54, "geschichte": "andrea-christopher-gloeckler" },
-      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 1.44, "geschichte": "werner-otto" },
-      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 3.72 },
-      { "wand": "chor-nord", "entlang": 2.37, "hoehe": 3.72 },
-      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 3.72 },
-      { "wand": "chor-nord", "entlang": 0.7, "hoehe": 3.72 },
+      { "wand": "chor-nord", "entlang": 3.2, "hoehe": 1.48 },
+      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 1.48 },
+      { "wand": "chor-nord", "entlang": 0.7, "hoehe": 1.48 },
+      { "wand": "chor-sued", "entlang": 0.93, "hoehe": 1.44 },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 3.72 },
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 3.72 },
       { "wand": "chor-sued", "entlang": 2.025, "hoehe": 3.72 },
@@ -378,6 +378,8 @@
       "pitch": -9,
       "_hinweis": "Knopf auf der Tür der Südsakristei. Öffnet die Schatzkammer als Vitrinen-Ansicht über dem Panorama (Frank 2026-12-17). Stücke und Bezeichnungen seit 21.12.2026 nach dem Inventarverzeichnis vasa sacra (Stand 13.04.2018); „fotos“ = Liste von Ansichten (Punkte zum Wechseln). Ohne „text“ steht nur das Foto da – nichts ankündigen.",
       "untertitel": "Die heiligen Gefäße von St. Bonifatius",
+      "ansicht": "vitrinen",
+      "_ansicht": "„vitrinen“ (Werner 2026-12-23) = alle Stücke zugleich in gläsernen Vitrinen, Antippen zeigt Fotos und ganzen Text. „reihe“ = Franks Fassung (Startseite, ein Stück groß, Auswahlreihe unten).",
       "vorzeile": "Schatzkammer · Vasa sacra",
       "hinweis": "Kelch, Ziborium, Monstranz und andere kostbare Gefäße für den Gottesdienst – Vasa sacra, „heilige Gefäße“.",
       "einfuehrung": {
@@ -389,20 +391,48 @@
       },
       "objekte": [
         {
+          "id": "kelch-beuron-1935",
+          "titel": "Bonifatius-Kelch",
+          "art": "Goldschmiede-Werkstatt Beuron · 1935",
+          "text": "Der Bonifatius-Kelch gehört zu den ältesten Schätzen unserer Kirche und ist sehr wertvoll. Er trägt das Bildnis des heiligen Bonifatius, nach dem unsere Kirche benannt ist.",
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/kelch-beuron-1935-1.webp",
+            "/uploads/jubilaeum/schatzkammer/kelch-beuron-1935-2.webp"
+          ]
+        },
+        {
+          "id": "festtagsmonstranz",
+          "titel": "Festtagsmonstranz",
+          "art": "Goldschmied Karl Borromäus Berthold, Frankfurt · um 1927",
+          "text": "In der Monstranz wird an hohen Feiertagen die gewandelte Hostie gezeigt, damit alle sie sehen können. Unsere Festtagsmonstranz ist ein kleines Gesamtkunstwerk aus Silber, Elfenbein und Edelsteinen.",
+          "mehr": [
+            "Bezahlt wurde sie aus Silber und Edelsteinen, die Menschen aus der Gemeinde über Jahre gespendet oder vererbt hatten – allen voran Cornelia Höster und Georg Anton Günther. In der Mitte sitzt ein kleines Gehäuse aus Silber und Elfenbein, umgeben von einem doppelten Strahlenkranz.",
+            "Die Eichenblätter erinnern an Bonifatius, der der Legende nach die Donar-Eiche fällte. Amethyste schmücken Kreuz, Knauf und Fuß."
+          ],
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-1.webp",
+            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-2.webp",
+            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-3.webp"
+          ]
+        },
+        {
+          "id": "bonifatius-reliquiar",
+          "titel": "Bonifatius-Reliquiar",
+          "text": "In dem goldenen Gefäß wird eine Reliquie des heiligen Bonifatius aufbewahrt, nach dem unsere Kirche benannt ist. Der Bischof von Fulda hat sie der Gemeinde 1927 zur Kirchweihe geschenkt.",
+          "mehr": [
+            "Eine Reliquie ist ein Überrest eines Heiligen, etwa ein kleines Stück Knochen oder Stoff. Das kostbare Gefäß hat der Fuldaer Domgoldschmied Wilhelm Rauscher gestaltet.",
+            "Bonifatius, eigentlich Wynfreth, kam um 673 in England zur Welt und zog als Missionar durch das damalige Germanien. Er gründete mehrere Klöster, darunter Fulda, und wird deshalb „Apostel der Deutschen“ genannt. Berühmt ist die Geschichte, wie er bei Geismar die Donar-Eiche fällte – und der befürchtete Zorn des Gottes einfach ausblieb."
+          ],
+          "fotos": [
+            "/uploads/jubilaeum/schatzkammer/bonifatius-reliquiar-1.webp"
+          ]
+        },
+        {
           "id": "kelch-krieg-schwarzer",
           "titel": "Messkelch",
           "art": "Krieg & Schwarzer, Mainz",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-krieg-schwarzer-1.webp"
-          ]
-        },
-        {
-          "id": "kelch-beuron-1935",
-          "titel": "Messkelch",
-          "art": "Goldschmiede-Werkstatt Beuron · 1935",
-          "fotos": [
-            "/uploads/jubilaeum/schatzkammer/kelch-beuron-1935-1.webp",
-            "/uploads/jubilaeum/schatzkammer/kelch-beuron-1935-2.webp"
           ]
         },
         {
@@ -560,28 +590,6 @@
           "art": "1937 · Primizkelch von Erich Heinzmann",
           "fotos": [
             "/uploads/jubilaeum/schatzkammer/kelch-heinzmann-1937-1.webp"
-          ]
-        },
-        {
-          "id": "festtagsmonstranz",
-          "titel": "Festtagsmonstranz",
-          "art": "Goldschmied Karl Borromäus Berthold, Frankfurt · um 1927",
-          "text": "In der Monstranz wird an hohen Feiertagen die gewandelte Hostie gezeigt, damit alle sie sehen können. Unsere Festtagsmonstranz ist ein kleines Gesamtkunstwerk aus Silber, Elfenbein und Edelsteinen.",
-          "mehr": [
-            "Bezahlt wurde sie aus Silber und Edelsteinen, die Menschen aus der Gemeinde über Jahre gespendet oder vererbt hatten – allen voran Cornelia Höster und Georg Anton Günther. In der Mitte sitzt ein kleines Gehäuse aus Silber und Elfenbein, umgeben von einem doppelten Strahlenkranz.",
-            "Die Eichenblätter erinnern an Bonifatius, der der Legende nach die Donar-Eiche fällte. Amethyste schmücken Kreuz, Knauf und Fuß."
-          ],
-          "fotos": [
-            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-1.webp",
-            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-2.webp",
-            "/uploads/jubilaeum/schatzkammer/festtagsmonstranz-3.webp"
-          ]
-        },
-        {
-          "id": "bonifatius-reliquiar",
-          "titel": "Bonifatius-Reliquiar",
-          "fotos": [
-            "/uploads/jubilaeum/schatzkammer/bonifatius-reliquiar-1.webp"
           ]
         }
       ]
