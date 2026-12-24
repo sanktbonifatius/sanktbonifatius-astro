@@ -52,10 +52,10 @@ Jede Ansicht füllt den Bildschirm unter der Menüleiste; die Menüleiste bleibt
 Umschalten mit `zeigeAnsicht()` in `Rundgang.astro`, die Zurück-Taste des Browsers geht mit.
 
 1. **Start** (`/100-jahre/rundgang/`): Hintergrund ist die Kirchenpforte (seit 24.12.2026 im CSS aufgehellt, Bilddatei unverändert), oben die Überschrift, unten „So funktioniert der virtuelle
-   Rundgang“ mit sechs Kacheln (Umschauen, Weitergehen, Grundriss, Mehr erfahren, Bonifatianer Galerie, Schatzkammer) und vier Knöpfen.
+   Rundgang“ mit sechs Kacheln (Umschauen, Weitergehen, Grundriss, Mehr erfahren, Bonifatianer Galerie, Schatzkammer) und drei Knöpfen.
    Dazwischen bleibt die Pforte frei, darum überall die kurzen Kacheltexte (`astro-rg-kurz`). Kacheln und Überblick nehmen die Farben
    der Bronzetüren auf (Abschnitt „Design Pforte“ im CSS, Farben `--rg-bronze`, `--rg-stein`, `--rg-niete`). Seit 24.12.2026 sind die
-   sechs Startkacheln und die Kacheln im Überblick heller, ohne Nieten, mit Goldrand und goldenen Titeln (CSS-Abschnitt „Startkacheln Pforte, heller“, dort steht auch der Rückweg). Die Schatzkammer-Kachel hat einen eigenen Knopf „Ansehen“.
+   sechs Startkacheln und die Kacheln im Überblick heller, ohne Nieten, mit Goldrand und goldenen Titeln (CSS-Abschnitt „Startkacheln Pforte, heller“, dort steht auch der Rückweg). Die Schatzkammer-Kachel hat keinen Knopf, sie weist nur darauf hin, dass die Schatzkammer gefunden werden will.
    Bild neu rechnen: `node scripts/rundgang-pforte.mjs` (aus den Kacheln von Station 0, getrennt für Computer und Handy).
    „Rundgang starten“ spielt seit 24.12.2026 den Einzug ab (`src/lib/rundgang-einzug.ts`, ca. 4 Sekunden): Zufahrt auf die Türen,
    Flügel öffnen sich, dahinter liegt schon das echte Panorama. Tippen, „Überspringen“ oder Esc kürzen ab; bei „weniger Bewegung“
@@ -65,7 +65,7 @@ Umschalten mit `zeigeAnsicht()` in `Rundgang.astro`, die Zurück-Taste des Brows
    über Grundriss, Überblick und Pfeil erreichbar.
 2. **Kirche** (`#<station>`, z. B. `#tabernakel`): Panorama in voller Größe, am unteren Rand die Leiste `.astro-rg-fuss` mit
    Beschreibung („Mehr lesen“ zeigt den ganzen Text und „Von hier aus zu entdecken“) und „Direkt zur Bonifatianer Galerie“,
-   „Direkt zur Schatzkammer“, „Beenden“ (zurück zum Start). Weiter geht es mit „Vorherige/Nächste Station“ (`laufweg`).
+   „Beenden“ (zurück zum Start). Weiter geht es mit „Vorherige/Nächste Station“ (`laufweg`).
    Entfallen: Führungskarte mit Zurück/Weiter (`fuehrung` in `rundgang.json` wird nicht mehr gelesen), Vollbild-Knopf und die beiden
    Knöpfe auf den Portalflügeln (stehen jetzt in Start und Leiste).
 3. **Überblick** (`#ueberblick`): alle Stationen als Karten, darunter aufklappbar Bonifatianer Galerie und Schatzkammer.
@@ -369,13 +369,24 @@ gemessene Lage im Bild (`yaw`, `pitch`), genau wie für die Empore.
 
 ## Schatzkammer (17.12.2026)
 
-**Eingang (Werner, 23.12.2026):** dunkel-goldene Kachel und Knopf „Direkt zur Schatzkammer“ auf der Startansicht, Knopf in der Leiste der Kirche.
+**Eingang (Werner, 24.12.2026): Die Schatzkammer will gefunden werden.** Es gibt keine Direktknöpfe mehr, nur den Hinweis in der Startkachel.
+Eingang ist die geheimnisvolle Tür an Station 8 „Vor dem Tabernakel“, beim Blick nach links. Der Abschnitt „Schatzkammer im Überblick“
+erscheint in der Ortsübersicht erst, wenn die Tür in diesem Besuch gefunden wurde (nichts wird gespeichert; nach dem Neuladen ist er wieder weg).
+
+- Tür, Beschläge, Lichtschein und Messingschild sind eine Zeichnung (SVG) genau über der echten Tür, `src/lib/rundgang-schatztuer.ts`.
+  Die Lage steht dort in `TUER` und `FELD` (Blick senkrecht auf die Wand, yaw −90). Bei neuem Panorama von Station 8 nachmessen;
+  das Türfoto dahinter ist `public/uploads/jubilaeum/schatzkammer/tuer.webp`.
+- Klick auf Tür oder Schild: Kamera fährt heran, der Flügel öffnet sich nach innen, man fliegt langsam hinein (zusammen ca. 6,5 Sekunden).
+  Zeiten: `HERAN`, `OEFFNEN`, `FLUG_AB`, `FLUG` in Millisekunden. Tippen, „Überspringen“ oder Esc kürzen ab; bei „weniger Bewegung“
+  am Gerät und in den Ansichten „vitrinen“/„reihe“ entfällt der Flug.
+- Rückweg zu den Direktknöpfen: `git show a40ccd8:src/components/Rundgang.astro` (Stellen `astro-rg-zur-schatzkammer`, `astro-rg-fuss-schatz`).
+
 Die Adresse `/100-jahre/rundgang/#schatzkammer` öffnet die Schatzkammer ebenfalls sofort (z. B. für Links und QR-Codes).
 
 **Drei Ansichten, umschaltbar (Werner, 23.12.2026):** Feld `ansicht` bei `galerien[0]` in `rundgang.json`.
 
-- `"krypta"` (aktiv, Probe): bildfüllender dunkler Raum, `src/components/RundgangKrypta.astro`. Reliquiar, Bonifatius-Kelch
-  und Festtagsmonstranz in der Mitte (`MITTE`, nach `id`), alle anderen auf `PLAETZE` ringsum (24 Plätze insgesamt; ab dem
+- `"krypta"` (aktiv, Probe): bildfüllender dunkler Raum, `src/components/RundgangKrypta.astro`. Festtagsmonstranz in der
+  Mitte, links das Reliquiar, rechts der Bonifatius-Kelch (`MITTE`, nach `id`), alle anderen auf `PLAETZE` ringsum (24 Plätze insgesamt; ab dem
   25. Stück dort einen Platz ergänzen). Klick zeigt das Stück groß mit ganzem Text; einziger Knopf ist „Zurück“ (auch Esc).
   Die Bilder sind **freigestellt** und liegen unter gleichem Namen in `schatzkammer/frei/`. Neues Foto:
   `swift scripts/freistellen.swift <zielordner> <foto>` (nur Mac, erster Start dauert gut eine Minute), dann als WebP mit
@@ -536,7 +547,8 @@ der Maus, auf Handy und Tablet beim ersten Antippen. Erst der zweite Tipp öffne
 - [ ] Drei Ansichten: Start passt auf einen Bildschirm, Kirche füllt den Platz unter dem Menü, Überblick springt zur Station; Beenden und Browser-Zurück
 - [ ] Schatzkammer, Krypta: 24 Vitrinen mit Bild, Antippen zeigt Stück und Text, Schild „Vasa sacra“, Zurück/Esc in zwei Schritten; auch am Handy
 - [ ] Schatzkammer, Vitrinenwand: alle Stücke sichtbar, Antippen zeigt Fotos und ganzen Text, „Alle Vitrinen“/Esc zurück
-- [ ] Schatzkammer: Knopf auf der Südsakristei-Tür (Station 8), Türflügel öffnen sich, Blättern mit Pfeilen/Fächern/Wischen, „Zurück in die Kirche“ und Esc schließen die Flügel wieder; „In der Schatzkammer ansehen“ aus der Übersicht springt hin
+- [ ] Schatzkammer: Tür an Station 8 (Blick nach links) antippen, Flug hinein, „Überspringen“, Esc, „Zurück“ und Browser-Zurück; Überblick zeigt die Schätze erst danach
+- [ ] Schatzkammer, Ansichten „vitrinen“/„reihe“: Türflügel öffnen sich, Blättern mit Pfeilen/Fächern/Wischen, „Zurück in die Kirche“ und Esc schließen die Flügel wieder; „In der Schatzkammer ansehen“ aus der Übersicht springt hin
 - [ ] Geschichte: erst Vorschaubild mit „Video abspielen“, nach Klick spielt das YouTube-Video; Schließen stoppt es; „Zum Nachlesen“ klappt auf
 - [ ] Vorrats-Plätze ohne Geschichte sind unsichtbar (nur lokal mit `?plaetze` zu sehen)
 - [ ] Nur Tastatur: Tab erreicht Wegpunkte und Punkte, Enter öffnet, Pfeiltasten drehen

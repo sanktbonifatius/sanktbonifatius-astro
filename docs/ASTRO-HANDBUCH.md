@@ -830,8 +830,8 @@ Die Nav ist die wichtigste wiederverwendbare Komponente. Aufbau (Präfix `bh3a-`
   **Pin setzen:** Slug des Beitrags in `PIN_SLUG` eintragen.
   Beiträge mit eigener Schwerpunkt-Kachel (s. u.) stehen in `SCHON_ALS_KACHEL` und erscheinen hier nicht;
   weitere Beiträge lassen sich über `AUSGEBLENDET` von der Startseite nehmen (im BoniBlog bleiben sie).
-- **`SchwerpunktKacheln.astro`** (`astro-sk`, seit 2026-12-23) — drei feste Kacheln auf der Startseite vor den
-  Veranstaltungen (Weihnachtsgottesdienste, 100 Jahre, Virtueller Kirchenführer). Austauschen: Eintrag in `kacheln`
+- **`SchwerpunktKacheln.astro`** (`astro-sk`, seit 2026-12-23) — drei feste Kacheln auf der Startseite vor
+  „Aktuelles" und (seit 2026-12-24) danach den Veranstaltungen (Weihnachtsgottesdienste, 100 Jahre, Virtueller Kirchenführer). Austauschen: Eintrag in `kacheln`
   ändern und `SCHON_ALS_KACHEL` in `NewsGrid.astro` nachziehen.
 - **`BlogGrid.astro`** (`astro-blog`/`astro-bc`) — BoniBlog-Seite, `getAktuelles()` (alle ~33),
   erste 9 sichtbar, „Mehr anzeigen" blendet weitere **bereits gerenderte** Karten ein
