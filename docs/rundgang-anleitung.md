@@ -195,6 +195,13 @@ Alles steht in `gedenktafeln` (`rundgang.json`):
   Mechthild links, Luitgard rechts – bündig mit der Sammeltafel. Die Gruppe sitzt 10 cm weiter zur Kirchenmitte als
   die früheren Südtafeln, damit mehr Luft zur Figur bleibt. Rechts neben der Marienfigur: siehe Vorrats-Plätze. Ihr Umriss
   ist an 5, 6 und 7 in `verdecker` eingetragen, damit sie vor den Tafeln steht.
+- **Fotos auf den Tafeln (Werner, 24.12.2026):** Oval 77 % der Tafelbreite statt 60 %, kaum noch getönt und heller
+  (`.astro-rg-tafel-portraet` in `Rundgang.astro`); bei langen Namen 69 %, damit Name und Titel Platz haben.
+- **Mitmach-Tafel „Ihr Beitrag“ (Werner, 24.12.2026):** rote Tafel rechts neben Werner (Nordwand, `entlang` 1,53, `hoehe` 1,48),
+  Klick führt auf `/meinboni/`. Texte und Ziel stehen in `gedenktafeln.einladung`, der Platz ist die Tafel mit
+  `"einladung": true`. Braucht eine neue Geschichte diesen Platz: `einladung` zu einer anderen freien Tafel umziehen.
+  Die vier Beispielkacheln auf `/meinboni/` (Videos von Barbara und Olaf, Texte von Christiane und Verena) kommen direkt aus
+  `rundgang.json`; Auswahl in `src/pages/meinboni.astro` (`beispiele`).
 - **Vorrats-Plätze (Frank, 22.12.2026):** Eine Tafel **ohne `geschichte`** ist ein fertig eingemessener Platz, der
   **unsichtbar** bleibt, bis ein Beitrag eingetragen ist (vorher: leere Messingplatte). **20 freie Plätze (Stand 23.12.2026):** über den
   bisherigen Tafeln Reihen (`hoehe` 3,72 / 4,84 / 5,96) – Nordwand 3 + 3 (ab 4,84), Südwand 4 + 3 + 3 –, dazu drei in der unteren
