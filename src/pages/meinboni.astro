@@ -10,6 +10,7 @@
 // Bildschirm: „im Kirchenraum unter der Empore" (Werner, 09.11.2026). Mail-Kopie an Frank: Standard in der API-Route.
 import Base from '../layouts/Base.astro';
 import JubMitmachForm from '../components/JubMitmachForm.astro';
+import rundgang from '../data/rundgang.json';
 
 // SEO-Kopf (Titel ≤ 60 Zeichen, Vorschaubild 1200×630 unter public/uploads/og/meinboni.jpg) — Seite bleibt noindex.
 const seoKopf = `<title>Mitmachen: IHR St. Bonifatius – 100 Jahre Pfarrkirche</title>
@@ -29,13 +30,22 @@ const seoKopf = `<title>Mitmachen: IHR St. Bonifatius – 100 Jahre Pfarrkirche<
 <meta name="twitter:description" content="Was verbindet Sie mit St. Bonifatius? Machen Sie mit bei unserer virtuellen Kirche zum 100-jährigen Jubiläum: mit Video oder Foto und ein paar Sätzen.">
 <meta name="twitter:image" content="https://sanktbonifatius.de/uploads/og/meinboni.jpg">`;
 
-// Beispielkacheln (Entwurf 09.11.2026): sollen später mit den ersten beiden echten Beiträgen gefüllt werden.
-// Leer lassen = Platzhalter. Foto: `foto` = '/uploads/2027/jubilaeum/<datei>.webp' + `alt` (beschreibt das Bild);
-// Video: `video` = '/uploads/2027/jubilaeum/<datei>.mp4' (+ optional `poster`, `untertitel` = .vtt-Datei).
+// Beispielkacheln (Werner 24.12.2026): zwei Original-Videos, zwei Texte, direkt aus der Bonifatianer Galerie
+// (src/data/rundgang.json). Ändert sich dort ein Beitrag, ändert er sich auch hier.
+// Videos: YouTube wird erst beim Klick geladen (wie im Rundgang); ohne JavaScript öffnet der Link YouTube.
+// `absatz` = welcher Absatz gezeigt wird.
+const geschichte = (id: string): any => rundgang.geschichten.find((g: any) => g.id === id);
+const stimme = (name: string): any => geschichte('stimmen-aus-der-gemeinde')?.beitraege.find((b: any) => b.name === name);
+const kurz = (text: any, absatz: number, max = 230) => {
+  const t = [text].flat()[absatz] ?? '';
+  return t.length <= max ? t : t.slice(0, t.lastIndexOf(' ', max)).replace(/[,;:.–\s]+$/, '') + ' …';
+};
 const beispiele = [
-  { typ: 'foto', label: 'Foto mit Text', name: 'Name der Person', text: '', foto: '', alt: '' },
-  { typ: 'video', label: 'Video', name: 'Name der Person', text: '', video: '', poster: '', untertitel: '' },
-];
+  ...['barbara-lamprecht', 'olaf-eickmeier'].map((id) => { const g = geschichte(id); return g && { label: 'Video', name: g.person, video: g, zitat: g.text, text: '' }; }),
+  ...[{ name: 'Christiane', absatz: 0 }, { name: 'Verena', absatz: 1 }]
+    .map(({ name, absatz }) => { const b = stimme(name); return b && { label: 'Text', name, video: null, zitat: `„${b.auszug}“`, text: kurz(b.text, absatz) }; }),
+]
+  .filter(Boolean);
 
 // Tafelwand im Seitenkopf (reine Grafik): 3 Reihen, eine Tafel „Ihr Name"
 const cols = 6, rows = 3, w = 96, h = 56, gap = 14;
@@ -73,30 +83,29 @@ const breite = cols * (w + gap) - gap, hoehe = rows * (h + gap) - gap;
         <p>Für die Bonifatianer Galerie sammeln wir beeindruckende Zeugnisse von Gemeindemitgliedern: Foto, Text oder kleines Video. Sie hängen als Tafeln in der virtuellen Kirche und laufen im Jubiläumsjahr auch auf einem Bildschirm im Kirchenraum unter der Empore. So wächst aus vielen persönlichen Geschichten ein lebendiges Bild unserer Kirche, so bunt wie die Menschen, die hier zu Hause sind.</p>
 
         <h2 class="astro-mb-h2">So könnte Ihr Beitrag aussehen</h2>
-        <p>Die ersten beiden Beiträge, die wir erhalten, zeigen wir hier als Beispiel.</p>
+        <p>Vier Beispiele aus unserer Bonifatianer Galerie, zwei Videos und zwei Texte. Auch ein Foto mit ein paar Sätzen ist willkommen.</p>
         <div class="astro-mb-bsp">
           {beispiele.map((b, i) => (
-            <article class="astro-mb-kachel" aria-labelledby={`mb-bsp${i}`}>
-              <div class="astro-mb-kachel__media">
-                {b.typ === 'foto' && b.foto && <img src={b.foto} alt={b.alt} loading="lazy" />}
-                {b.typ === 'video' && b.video && <video controls preload="metadata" poster={b.poster || undefined}><source src={b.video} type="video/mp4" />{b.untertitel && <track kind="captions" src={b.untertitel} srclang="de" label="Deutsch" default />}</video>}
-                {!(b.foto || b.video) && (
-                  <div class="astro-mb-kachel__leer" role="img" aria-label={b.typ === 'video' ? 'Platzhalter für ein Beispielvideo' : 'Platzhalter für ein Beispielfoto'}>
-                    {b.typ === 'video'
-                      ? <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><path d="M19 15l16 9-16 9z" /></svg>
-                      : <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3" /><circle cx="17" cy="21" r="4" /><path d="M7 37l12-11 8 7 6-5 9 9z" /></svg>}
-                    <span>{b.typ === 'video' ? 'Beispielvideo folgt' : 'Beispielfoto folgt'}</span>
-                  </div>
-                )}
-              </div>
+            <article class:list={['astro-mb-kachel', !b.video && 'astro-mb-kachel--text']} aria-labelledby={`mb-bsp${i}`}>
+              {b.video && (
+                <div class="astro-mb-kachel__media">
+                  <a class="astro-mb-video" href={`https://www.youtube.com/watch?v=${b.video.youtube}`} data-youtube={b.video.youtube} data-titel={`${b.video.titel} – ${b.video.person}`} aria-label={`Video abspielen: ${b.video.titel} – ${b.video.person}`}>
+                    <img src={b.video.poster} alt="" width="960" height="540" loading="lazy" />
+                    <span class="astro-mb-video__knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>Video abspielen</span>
+                  </a>
+                </div>
+              )}
               <div class="astro-mb-kachel__body">
                 <p class="astro-mb-kachel__tag">{b.label}</p>
                 <h3 id={`mb-bsp${i}`} class="astro-mb-kachel__name">{b.name}</h3>
-                <p class="astro-mb-kachel__text">{b.text || 'Hier steht, was dieser Mensch mit St. Bonifatius verbindet: ein paar Sätze oder ein kurzer Gruß zum Video.'}</p>
+                {b.zitat && <p class="astro-mb-kachel__zitat">{b.zitat}</p>}
+                {b.text && <p class="astro-mb-kachel__text">{b.text}</p>}
               </div>
             </article>
           ))}
         </div>
+        <p class="astro-mb-hinweis">Die Videos werden erst beim Abspielen von YouTube geladen. <a href="/datenschutz/">Mehr zum Datenschutz</a></p>
+        <p class="astro-mb-galerie"><a href="/100-jahre/rundgang/#galerie-nord-nah">Alle Beiträge in der Bonifatianer Galerie ansehen</a></p>
 
         <h2 class="astro-mb-h2">Ihre Ansprechpartner</h2>
         <ul class="astro-mb-kontakt">
@@ -115,6 +124,21 @@ const breite = cols * (w + gap) - gap, hoehe = rows * (h + gap) - gap;
     </main>
   </div>
 </Base>
+
+<script>
+  // Klick spielt das Original-Video direkt in der Kachel; Strg/Cmd-Klick öffnet es wie gewohnt auf YouTube
+  document.querySelectorAll<HTMLAnchorElement>('.astro-mb-video').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.youtube}?autoplay=1&rel=0&playsinline=1&hl=de&cc_lang_pref=de`;
+    f.title = `Video: ${a.dataset.titel}`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    a.replaceWith(f);
+    f.focus();
+  }));
+</script>
 
 <style is:global>
 .astro-mb{--mb-bg:#f7f3ef;--mb-bg-alt:#ede4d5;--mb-ink:#1e1512;--mb-muted:#5b4d44;--mb-accent:#9a2d2d;--mb-border:#e0d8cf;--mb-serif:'Playfair Display',Georgia,serif;color:var(--mb-ink);font-size:17px;line-height:1.65}
@@ -148,13 +172,23 @@ const breite = cols * (w + gap) - gap, hoehe = rows * (h + gap) - gap;
 .astro-mb-schluss span{font-style:italic}
 .astro-mb-bsp{display:grid;gap:16px;margin:0 0 8px}
 .astro-mb-kachel{background:#fff;border:1px solid var(--mb-border);border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(30,21,18,.06)}
-.astro-mb-kachel__media{aspect-ratio:16/10;background:var(--mb-bg-alt);display:flex}
-.astro-mb-kachel__media img,.astro-mb-kachel__media video{width:100%;height:100%;object-fit:cover;display:block}
-.astro-mb-kachel__leer{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mb-muted);font-size:15px}
-.astro-mb-kachel__leer svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.astro-mb-kachel__media{aspect-ratio:16/9;background:var(--mb-bg-alt);display:flex}
+.astro-mb-kachel__media img{width:100%;height:100%;object-fit:cover;display:block}
 .astro-mb-kachel__body{padding:14px 18px 18px;border-top:4px solid var(--mb-accent)}
 .astro-mb-kachel__tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mb-muted);margin:0 0 2px!important}
 .astro-mb-kachel__name{font-family:var(--mb-serif);font-size:21px;margin:0 0 6px}
+.astro-mb-kachel--text{background:var(--mb-bg)}
+.astro-mb-kachel__zitat{font-family:var(--mb-serif);font-style:italic;font-size:20px;line-height:1.4;color:var(--mb-accent);margin:0 0 10px!important}
+.astro-mb-kachel__media iframe{width:100%;height:100%;border:0}
+.astro-mb-text .astro-mb-video{position:relative;display:block;width:100%;height:100%;text-decoration:none;color:#fff}
+.astro-mb-video__knopf{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--mb-accent);color:#fff;font-size:16px;font-weight:600;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.35);transition:background .2s}
+.astro-mb-video__knopf svg{width:24px;height:24px}
+.astro-mb-video:hover .astro-mb-video__knopf{background:#7a2020}
+.astro-mb-video:focus-visible{outline:3px solid var(--mb-accent);outline-offset:-3px}
+.astro-mb-hinweis{font-size:14px;color:var(--mb-muted);margin:0 0 4px!important}
+.astro-mb-galerie a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .astro-mb-kachel__text{margin:0!important;font-size:16px;line-height:1.55}
+/* Handy: höchstens vier Textzeilen, damit das Formular nicht zu weit unten steht */
+@media(max-width:699px){.astro-mb-kachel__text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.astro-mb-kachel__zitat{font-size:18px}}
 @media(min-width:700px){.astro-mb-bsp{grid-template-columns:1fr 1fr}.astro-mb-opts{grid-template-columns:1fr 1fr}.astro-mb-opt{padding:62px 20px 6px 20px}.astro-mb-kontakt li{flex-direction:row;justify-content:space-between;align-items:center}}
 </style>

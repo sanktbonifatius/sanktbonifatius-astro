@@ -323,6 +323,7 @@
         { "titel": "Vorhang mit Glasrahmen", "umriss": [[98.6, 27], [105.6, 27], [105.44, 20.05], [105.35, -18.07], [98.31, -18.2], [98.31, 20.2]] }
       ]
     },
+    "einladung": { "_hinweis": "Rote Mitmach-Tafel (Werner 24.12.2026): hängt an der Tafel mit \"einladung\": true, ein Klick führt auf `link`. Zum Umhängen den Eintrag bei einer anderen freien Tafel setzen.", "titel": "Ihr Beitrag", "kopf": "Hier könnten Sie stehen", "knopf": "Mitmachen", "link": "/meinboni/" },
     "_tafelnHinweis": "Reihenfolge = links oben beginnend. Tafel ohne „geschichte“ = Vorrats-Platz (Frank 22.12.2026): fertig eingemessen, aber unsichtbar, bis ein Beitrag eingetragen ist; Reihenfolge der Liste = Füllreihenfolge (Frank 22.12.2026): erst die untere Reihe der Nordwand, dann der Platz rechts unten neben der Marienfigur, dann reihenweise nach oben, jede Reihe über beide Wände von links nach rechts. Lokal mit ?plaetze in der Adresse sichtbar. „groesse“ [Breite, Höhe] in m für Sondertafeln: die Sammeltafel „Stimmen aus der Gemeinde“ hängt seit 18.12.2026 verkleinert oben, darunter zwei Einzeltafeln. Neue Geschichte: Eintrag unten in „geschichten“ anlegen und hier bei einer freien Tafel „geschichte“ setzen.",
     "tafeln": [
       { "wand": "chor-nord", "entlang": 3.2, "hoehe": 3.72, "geschichte": "barbara-lamprecht" },
@@ -339,7 +340,7 @@
       { "wand": "chor-sued", "entlang": 2.875, "hoehe": 1.44, "geschichte": "luitgard-lintl" },
       { "wand": "chor-sued", "entlang": 0.93, "hoehe": 2.54, "geschichte": "andrea-christopher-gloeckler" },
       { "wand": "chor-nord", "entlang": 3.2, "hoehe": 1.48 },
-      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 1.48 },
+      { "wand": "chor-nord", "entlang": 1.53, "hoehe": 1.48, "einladung": true },
       { "wand": "chor-nord", "entlang": 0.7, "hoehe": 1.48 },
       { "wand": "chor-sued", "entlang": 0.93, "hoehe": 1.44 },
       { "wand": "chor-sued", "entlang": 3.725, "hoehe": 3.72 },
