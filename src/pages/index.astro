@@ -36,17 +36,13 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate'
     <NaechsteGottesdienste />
     <WegeKacheln />
   </div>
-  {/* Drei feste Kacheln vor den Veranstaltungen (Werner, 2026-12-23) */}
+  {/* Drei feste Highlight-Kacheln (Werner, 2026-12-23) */}
   <SchwerpunktKacheln />
-  {/* TEMPORÄR (2026-08-22, Werner): EventCalendar direkt hinter den Begrüßungstext
-      "Mitten im Leben ..." (Teil von QuickLinks) vorgezogen — Original-Reihenfolge
-      (nach Sacraments) siehe Git-Historie dieser Datei. PROBEWEISE (2026-09-22, Werner):
-      tripleHero-Layout "3 Kacheln + CTA-Button" (miniGrid verworfen), siehe EventCalendar.astro. */}
-  <EventCalendar tripleHero heading="Aktuelle Veranstaltungen" anchorId="veranstaltungen" />
-  {/* TEMPORÄR (2026-08-23, Werner): Beiträge (NewsGrid) direkt hinter die Termine gezogen,
-      damit Termine und Beiträge untereinanderstehen. ProgramGrid/Sacraments folgen danach
-      (Original-Reihenfolge: ProgramGrid, Sacraments, NewsGrid — siehe Git-Historie). */}
+  {/* Beiträge („Aktuelles") vor den Veranstaltungen (Werner, 2026-12-24). Ursprüngliche Reihenfolge aller
+      Abschnitte (ProgramGrid, Sacraments, NewsGrid …) siehe Git-Historie dieser Datei. */}
   <NewsGrid />
+  {/* PROBEWEISE (2026-09-22, Werner): tripleHero-Layout "3 Kacheln + CTA-Button", siehe EventCalendar.astro. */}
+  <EventCalendar tripleHero heading="Aktuelle Veranstaltungen" anchorId="veranstaltungen" />
   <ProgramGrid seoH1={false} />
   <Sacraments />
   <ChurchLocations />

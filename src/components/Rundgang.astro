@@ -126,9 +126,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       {SK && (
         <li class="astro-rg-kachel-schatz">
           <span class="astro-rg-schritt-bild astro-rg-sb-schatz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 9.5V22 M12 21h4 M12 17h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <strong>{SK.titel}</strong>
-          <span><span class="astro-rg-lang">Kelche, Monstranzen und die Reliquie des heiligen Bonifatius: {SK.objekte.length} kostbare Stücke aus unserer Kirche ganz aus der Nähe.</span><span class="astro-rg-kurz">{SK.objekte.length} kostbare Stücke ganz aus der Nähe.</span></span>
-          <button type="button" class="astro-rg-demo-knopf astro-rg-kachel-schatz-knopf" id="astro-rg-kachel-schatz-knopf">Ansehen</button>
+          <strong>Die Schatzkammer</strong>
+          <em class="astro-rg-schritt-unter astro-rg-schatz-unter">will gefunden werden</em>
+          <span><span class="astro-rg-lang">Irgendwo in der Kirche verbirgt sich eine geheimnisvolle Tür. Wer sie entdeckt, steht vor {SK.objekte.length} kostbaren Schätzen.</span><span class="astro-rg-kurz">Suchen Sie die geheimnisvolle Tür.</span></span>
         </li>
       )}
     </ol>
@@ -144,12 +144,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
             <span class="astro-rg-lang">Direkt zur Bonifatianer Galerie</span><span class="astro-rg-kurz">Direkt zur Galerie</span>
           </button>
         )}
-        {SK && (
-          <button type="button" class="astro-rg-knopf astro-rg-knopf-gold" id="astro-rg-zur-schatzkammer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3z M3 10l2-5h14l2 5 M10 14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            Direkt zur Schatzkammer
-          </button>
-        )}
         <button type="button" class="astro-rg-knopf" id="astro-rg-zum-ueberblick">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
           <span class="astro-rg-lang">Überblick über die Orte</span><span class="astro-rg-kurz">Alle Orte im Überblick</span>
@@ -162,7 +156,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       <ul>
         <li>Näher heranholen: mit zwei Fingern im Bild auseinanderziehen, mit dem Mausrad oder mit den Knöpfen + und − oben links.</li>
         <li>Mit der Tastatur: Pfeiltasten drehen, Plus und Minus zoomen, mit der Tabulatortaste erreichen Sie Pfeile, Punkte und Tafeln.</li>
-        <li>Unter „Überblick über die Orte“ stehen alle Orte, Geschichten und Schätze noch einmal als Liste – zum Lesen oder um direkt dorthin zu springen.</li>
+        <li>Unter „Überblick über die Orte“ stehen alle Orte und Geschichten noch einmal als Liste – zum Lesen oder um direkt dorthin zu springen.</li>
       </ul>
     </details>
   </div>
@@ -307,7 +301,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     </div>
     <div class="astro-rg-fuss-knoepfe">
       {TF?.direkt && <button type="button" class="astro-rg-knopf astro-rg-knopf-gold" id="astro-rg-fuss-galerie"><span class="astro-rg-lang">Direkt zur Bonifatianer Galerie</span><span class="astro-rg-kurz">Galerie</span></button>}
-      {SK && <button type="button" class="astro-rg-knopf astro-rg-knopf-gold" id="astro-rg-fuss-schatz"><span class="astro-rg-lang">Direkt zur Schatzkammer</span><span class="astro-rg-kurz">Schatzkammer</span></button>}
       <button type="button" class="astro-rg-knopf astro-rg-knopf-hell" id="astro-rg-ende">Beenden</button>
     </div>
   </div>
@@ -369,8 +362,9 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
       </ol>
     </details>
 
+    {/* Erst sichtbar, wenn die Tür gefunden ist (Werner 24.12.2026) */}
     {SK && (
-      <details class="astro-rg-uebersicht">
+      <details class="astro-rg-uebersicht" id="astro-rg-sk-uebersicht" hidden>
         <summary>
           <span class="astro-rg-uebersicht-kopf">
             <h2>Schatzkammer im Überblick</h2>
@@ -415,6 +409,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 
 <script>
   import { tuerEinzug } from '../lib/rundgang-einzug';
+  import { baueTuer, schatzFlug, TUER_ECKEN, FELD_ECKEN, TUER_MITTE, TUER_B, TUER_H, FELD_B, FELD_H } from '../lib/rundgang-schatztuer';
   type Pos = { x: number; y: number };
   type Station = {
     nr: number; id: string; titel: string; ort: string; position: Pos; karte?: Pos; blickrichtung: number;
@@ -465,7 +460,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2" fill="currentColor"/><path d="M17 10l4-2v8l-4-2z" fill="currentColor"/></svg>',
     audio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="currentColor"/></svg>',
     text: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-    schatz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3z M3 10l2-5h14l2 5 M10 14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     galerie: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11z M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   };
   ICON.foto = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="currentColor"/><circle cx="12" cy="12.5" r="3.4" fill="#c5a55a"/><path d="M8 6l1.5-2h5L16 6z" fill="currentColor"/></svg>';
@@ -547,13 +541,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
         yaw: r.yaw, pitch: r.pitch, type: 'custom', cssClass: 'astro-rg-hs-geschichte',
         createTooltipFunc: (div: HTMLElement) =>
           knopf(div, 'astro-rg-hg-knopf', `${ICON.galerie}<span>${GAL.titel}</span>`, `${GAL.titel} öffnen – ${daten.geschichten.length} Geschichten`, oeffneGalerie, 0, '1'),
-      });
-    }
-    for (const gal of daten.galerien.filter((x: any) => x.station === s.id)) {
-      liste.push({
-        yaw: gal.yaw, pitch: gal.pitch, type: 'custom', cssClass: 'astro-rg-hs-info',
-        createTooltipFunc: (div: HTMLElement) =>
-          knopf(div, 'astro-rg-sk-knopf', `${ICON.schatz}<span>${gal.titel}</span>`, `${gal.titel} öffnen`, () => oeffneSchatzkammer(gal), 0, '1'),
       });
     }
     // Knöpfe auf den Portalflügeln vor der Kirche (Frank 2026-11-24)
@@ -1081,6 +1068,63 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     rgViewerEl.addEventListener('pointerleave', () => { tafelUeber = null; rgViewerEl.classList.remove('astro-rg-zeiger'); });
   }
 
+  // ---------- Geheimnisvolle Tür zur Schatzkammer (src/lib/rundgang-schatztuer.ts, Werner 24.12.2026) ----------
+  const TUER_STATION = daten.galerien?.find((g: any) => g.id === 'schatzkammer')?.station;
+  let flugLaeuft = false;
+  let tuerQuad: Eck[] | null = null;
+  let tuerStand = '';
+  const tuer = baueTuer(durchDieTuer, () => { if (!flugLaeuft) viewer.lookAt(TUER_MITTE[1], TUER_MITTE[0], Math.min(viewer.getHfov(), 70), ruhig ? false : 600); });
+  async function durchDieTuer() {
+    if (flugLaeuft) return;
+    const gal = daten.galerien.find((g: any) => g.id === 'schatzkammer');
+    const kr = document.getElementById('astro-rg-krypta') as HTMLDialogElement | null;
+    if (!kr || ruhig) { oeffneSchatzkammer(gal); return; }
+    flugLaeuft = true;
+    tuer.knopf.focus({ preventScroll: true });
+    try {
+      await schatzFlug({ viewer, bild: rgViewerEl, kirche: document.getElementById('astro-rg-seite-kirche')!, krypta: kr, ecken: () => tuerQuad, matrix: matrixFuer, oeffnen: () => oeffneSchatzkammer(gal) });
+    } finally { flugLaeuft = false; }
+  }
+  function zeichneTuer() {
+    const canvas = viewer.getRenderer()?.getCanvas();
+    if (!canvas) return;
+    if (tuer.ebene.parentNode !== canvas.parentNode) canvas.parentNode.insertBefore(tuer.ebene, tafelEbene.nextSibling);
+    const v = { yaw: viewer.getYaw(), pitch: viewer.getPitch(), hfov: viewer.getHfov(), w: canvas.clientWidth, h: canvas.clientHeight };
+    const hier = viewer.getScene() === TUER_STATION;
+    const stand = [hier, v.yaw.toFixed(3), v.pitch.toFixed(3), v.hfov.toFixed(3), v.w, v.h].join('|');
+    if (stand === tuerStand) return;
+    tuerStand = stand;
+    tuer.ebene.style.visibility = hier ? 'visible' : 'hidden';
+    const t = TUER_ECKEN.map((e) => projPunkt(e, v)), f = FELD_ECKEN.map((e) => projPunkt(e, v));
+    const da = hier && !t.includes(null) && !f.includes(null);
+    tuerQuad = da ? (t as Eck[]) : null;
+    tuer.knopf.style.transform = (da && matrixFuer(f as Eck[], FELD_B / 2, FELD_H / 2)) || 'translate(-99999px, 0)';
+    tuer.fluegel.style.transform = (da && matrixFuer(t as Eck[], TUER_B / 2, TUER_H / 2)) || 'translate(-99999px, 0)';
+  }
+  // Trefferfläche: Tür samt Schild, am Handy mindestens 48 px breit
+  function aufTuer(px: number, py: number) {
+    if (!tuerQuad || !tuer.ebene.isConnected) return false;
+    const xs = tuerQuad.map((p) => p[0]), ys = tuerQuad.map((p) => p[1]);
+    const l = Math.min(...xs), r = Math.max(...xs), o = Math.min(...ys), u = Math.max(...ys), rand = Math.max(4, (48 - (r - l)) / 2);
+    return px >= l - rand && px <= r + rand && py >= o - (u - o) * 0.2 && py <= u + 4;
+  }
+  {
+    const lokal = (e: PointerEvent): Eck => { const r = (viewer.getRenderer()?.getCanvas() as HTMLElement).getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    let druck: { x: number; y: number; t: number } | null = null;
+    rgViewerEl.addEventListener('pointerdown', (e) => { druck = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    rgViewerEl.addEventListener('pointerup', (e) => {
+      const d = druck; druck = null;
+      if (!d || (e.target as HTMLElement).closest?.('.astro-rg-hs, .pnlm-controls-container')) return;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6 && performance.now() - d.t < 600 && aufTuer(...lokal(e))) durchDieTuer();
+    });
+    rgViewerEl.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || e.buttons) return;
+      const an = !(e.target as HTMLElement).closest?.('.astro-rg-hs') && aufTuer(...lokal(e));
+      rgViewerEl.classList.toggle('astro-rg-tuer-zeiger', an);
+      tuer.ebene.classList.toggle('astro-rg-skt-an', an);
+    });
+  }
+
   // ---------- Viewer ----------
   // Blickwinkel beim Ankommen (23.12.2026): Standard 100; größer = wie ein Schritt zurück (Station 16, drei Tafelreihen).
   // Am Handy (Bild höher als breit) gilt `hfovHochkant`, sonst werden die Tafeln dort zu klein.
@@ -1185,7 +1229,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
 
   // Linien bei jedem Bild nachführen (nur neu zeichnen, wenn sich Blick oder Größe geändert haben);
   // während der Überblendung zur nächsten Station ausblenden.
-  (function schleife() { haltMitte(); zeichneLinien(); zeichneTafeln(); requestAnimationFrame(schleife); })();
+  (function schleife() { haltMitte(); zeichneLinien(); zeichneTafeln(); zeichneTuer(); requestAnimationFrame(schleife); })();
   viewer.on('scenechange', () => { schliesseGalerie(true); linienSvg.classList.add('astro-rg-linien-weg'); tafelEbene.classList.add('astro-rg-linien-weg'); tafelLabel.classList.remove('astro-rg-tafel-label-an'); rgViewerEl.classList.remove('astro-rg-zeiger'); tafelUeber = null; hervorgehoben = null; titelAus(); });
   viewer.on('scenechange', (id: string) => { frontalFrei = false; zMitte = null; setzeFlaeche(id); viewer.resize(); });
   viewer.on('load', () => { const f = setzeFlaeche(viewer.getScene()); if (f) { viewer.resize(); if (!frontalFrei) blickeFrontal(f); } });
@@ -1440,7 +1484,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   rgViewerEl.addEventListener('keydown', anfangWeg, { once: true });
   // Pannellum meldet beim ersten Laden auch einen „Wechsel“ zur Startstation – nur echte Wechsel zählen
   viewer.on('scenechange', (id: string) => { if (id !== erste) anfangWeg(); });
-  // „Direkt zur Schatzkammer“ und Adresse #schatzkammer: der Krypta-Raum öffnet sich sofort,
+  // Adresse #schatzkammer (Links, QR-Codes; Knöpfe gibt es seit 24.12.2026 nicht mehr): der Krypta-Raum öffnet sich sofort,
   // die beiden anderen Ansichten liegen im Bild und brauchen vorher die Station am Tabernakel
   function direktZurSchatzkammer() {
     const gal = (daten as any).galerien?.find((g: any) => g.id === 'schatzkammer');
@@ -1453,7 +1497,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     viewer.on('load', nachLaden);
     viewer.loadScene(gal.station, gal.pitch, gal.yaw, 100);
   }
-  ['astro-rg-zur-schatzkammer', 'astro-rg-fuss-schatz', 'astro-rg-kachel-schatz-knopf'].forEach((id) => document.getElementById(id)?.addEventListener('click', direktZurSchatzkammer));
   let vorKrypta: HTMLElement | null = null;
   krypta?.addEventListener('close', () => {
     sperren();
@@ -1776,6 +1819,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     text.scrollTop = 0; text.parentElement!.scrollTop = 0;
   }
   function oeffneSchatzkammer(gal: any, nr = skMitWand ? SK_WAND_NR : -1) {
+    document.getElementById('astro-rg-sk-uebersicht')?.removeAttribute('hidden');   // gefunden: ab jetzt auch im Überblick
     if (krypta) {
       if (!krypta.open) vorKrypta = document.activeElement as HTMLElement;
       krypta.dispatchEvent(new CustomEvent('krypta:auf', { detail: { nr } }));
@@ -1964,18 +2008,26 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-weg .astro-rg-hs-label { background: #fff; }
   .astro-rg-weg:focus-visible { outline: none; }
 
-  /* Schatzkammer-Knopf auf der Tür der Südsakristei: gold wie die Bonifatianer Galerie, pulsiert leicht (Frank 2026-12-17) */
-  .astro-rg-sk-knopf { display: inline-flex; align-items: center; gap: 7px; transform: translate(-50%, -50%); white-space: nowrap; padding: 9px 16px 9px 11px;
-    border-radius: 999px; border: 2px solid #fff; background: linear-gradient(135deg, #d9bd74, #a8873c); color: #2a1d05; font-weight: 700; font-size: 15px;
-    animation: astro-rg-sk-puls 2.4s infinite; }
-  .astro-rg-sk-knopf svg { width: 20px; height: 20px; }
-  .astro-rg-sk-knopf:hover, .astro-rg-sk-knopf:focus-visible { outline: none; transform: translate(-50%, -50%) scale(1.06); }
-  @keyframes astro-rg-sk-puls {
-    0% { box-shadow: 0 0 0 0 rgba(230, 207, 143, 0.75), 0 3px 12px rgba(0, 0, 0, 0.45); }
-    70% { box-shadow: 0 0 0 16px rgba(230, 207, 143, 0), 0 3px 12px rgba(0, 0, 0, 0.45); }
-    100% { box-shadow: 0 0 0 0 rgba(230, 207, 143, 0), 0 3px 12px rgba(0, 0, 0, 0.45); }
-  }
-  @media (prefers-reduced-motion: reduce) { .astro-rg-sk-knopf { animation: none; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45); } }
+  /* Geheimnisvolle Tür zur Schatzkammer mit Messingschild (src/lib/rundgang-schatztuer.ts) */
+  .astro-rg-skt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .astro-rg-skt-knopf, .astro-rg-skt-fluegel { position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 0; border: 0; background: none; }
+  .astro-rg-skt-knopf { width: 450px; height: 915px; }
+  .astro-rg-skt-fluegel { width: 270px; height: 500px; transition: filter 0.4s; }
+  .astro-rg-skt svg, .astro-rg-skt-decke svg { display: block; width: 100%; height: 100%; }
+  .astro-rg-skt-knopf:focus-visible { outline: 6px solid #fff; outline-offset: -4px; }
+  .astro-rg-einzug-laeuft .astro-rg-skt-knopf:focus-visible { outline: none; }
+  .astro-rg-skt-an .astro-rg-skt-fluegel { filter: brightness(1.35); }
+  .astro-rg-tuer-zeiger .pnlm-dragfix, .astro-rg-tuer-zeiger .pnlm-ui { cursor: pointer !important; }
+  .astro-rg-skt-name { font: 700 66px 'Playfair Display', serif; fill: #3a2408; paint-order: stroke; stroke: rgba(255, 244, 205, 0.55); stroke-width: 1.5px; }
+  .astro-rg-skt-glut { animation: astro-rg-skt-glimmen 4.5s ease-in-out infinite; }
+  @keyframes astro-rg-skt-glimmen { 0%, 100% { opacity: 0.55; } 40% { opacity: 1; } 65% { opacity: 0.7; } }
+  @media (prefers-reduced-motion: reduce) { .astro-rg-skt-glut { animation: none; } }
+  /* Flug durch die Tür: Flügel und Türlaibung liegen über der Krypta (z 950), unter der Navigation */
+  .astro-rg-skt-decke { position: fixed; inset: 0; z-index: 951; overflow: hidden; cursor: pointer; }
+  .astro-rg-skt-oeffnung { position: absolute; left: 0; top: 0; width: 540px; height: 1000px; transform-origin: 0 0; perspective: 1300px; }
+  .astro-rg-skt-oeffnung::before { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 90px 24px rgba(4, 2, 1, 0.95); opacity: var(--tiefe, 1); }
+  .astro-rg-skt-blatt { position: absolute; inset: 0; transform-origin: 100% 50%; }
+  .astro-rg-skt-decke .astro-rg-skt-glut { animation: none; }
 
   /* Schatzkammer: Vitrinen-Ansicht über dem Panorama, mit Türflügeln */
   .astro-rg-sk { position: absolute; inset: 0; z-index: 20; color: #f3ead6; }
@@ -2347,6 +2399,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
     .astro-rg-seite-start { padding: 90px 12px 14px; gap: 12px; }
     .astro-rg-jub { font-size: 14px; }
     .astro-rg-seite-start .astro-rg-leiste-start { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .astro-rg-seite-start .astro-rg-leiste-start > :last-child:nth-child(odd) { grid-column: 1 / -1; }
     .astro-rg-seite-start .astro-rg-knopf { font-size: 15px; padding: 8px 10px; justify-content: center; line-height: 1.15; }
     .astro-rg-fuss h2 { font-size: 18px; }
     .astro-rg-fuss p { font-size: 15px; }
@@ -2532,6 +2585,7 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-seite-start .astro-rg-schritte strong::after { content: ''; display: block; width: 28px; height: 2px; margin: 8px auto 2px; background: #dcc48c; }
   .astro-rg-seite-start .astro-rg-schritte li > span:not(.astro-rg-schritt-bild) { color: #f8f0e4; margin-bottom: 10px; }
   .astro-rg-seite-start .astro-rg-schritte .astro-rg-schritt-unter { margin-top: -2px; color: #f8e8c4; }
+  .astro-rg-seite-start .astro-rg-schritte .astro-rg-schatz-unter { display: block; line-height: 1.3; }
   .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf { padding: 6px 16px 6px 12px; background: rgba(255, 244, 230, 0.12); border: 1px solid rgba(246, 238, 224, 0.75); color: #fff; }
   .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf svg { color: #f0dcae; }
   .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf:hover, .astro-rg-seite-start .astro-rg-schritte .astro-rg-demo-knopf[aria-expanded='true'] { background: #f6eee0; border-color: #f6eee0; color: #3d241b; }
@@ -2539,7 +2593,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-seite-start .astro-rg-schritte .astro-rg-kachel-schatz { border-color: #d0b06a; }
   .astro-rg-seite-start .astro-rg-sb-schatz { background: linear-gradient(155deg, #f5e2ae, #c09a4c); }
   .astro-rg-seite-start .astro-rg-schritte .astro-rg-kachel-schatz strong { color: #f0d797; }
-  .astro-rg-seite-start .astro-rg-schritte .astro-rg-kachel-schatz-knopf { padding: 6px 18px; }
   @media (min-width: 1101px) and (max-width: 1300px) { .astro-rg-seite-start .astro-rg-schritte li { padding-left: 8px; padding-right: 8px; } .astro-rg-seite-start .astro-rg-schritte strong { font-size: 17px; } }
   @media (min-width: 1101px) and (max-height: 780px) { .astro-rg-seite-start .astro-rg-schritte li { padding-top: 18px; padding-bottom: 14px; } }
   @media (max-width: 760px) {
@@ -2624,7 +2677,6 @@ const clientDaten = JSON.stringify({ ...daten, stationen, kacheln });
   .astro-rg-mehr summary:focus-visible { outline: 3px solid var(--rg-rot); outline-offset: 2px; border-radius: 4px; }
 
   @media (max-width: 640px) {
-    .astro-rg-sk-knopf { font-size: 13px; padding: 7px 12px 7px 9px; }
     .astro-rg-portrait { width: calc(52px * var(--rg-gross, 1)); height: calc(52px * var(--rg-gross, 1)); }
     .astro-rg-punkt { width: 20px; height: 20px; font-size: 10px; border-width: 1.5px; }
     .astro-rg-karte { padding: 10px; }

@@ -383,7 +383,7 @@
       "station": "tabernakel",
       "yaw": -74.5,
       "pitch": -9,
-      "_hinweis": "Knopf auf der Tür der Südsakristei. Öffnet die Schatzkammer als Vitrinen-Ansicht über dem Panorama (Frank 2026-12-17). Stücke und Bezeichnungen seit 21.12.2026 nach dem Inventarverzeichnis vasa sacra (Stand 13.04.2018); „fotos“ = Liste von Ansichten (Punkte zum Wechseln). Ohne „text“ steht nur das Foto da – nichts ankündigen.",
+      "_hinweis": "Eingang ist seit 24.12.2026 die geheimnisvolle Tür über der Tür der Südsakristei (Lage und Zeichnung in src/lib/rundgang-schatztuer.ts); yaw/pitch gelten nur noch für die Ansichten „vitrinen“ und „reihe“. Stücke und Bezeichnungen seit 21.12.2026 nach dem Inventarverzeichnis vasa sacra (Stand 13.04.2018); „fotos“ = Liste von Ansichten (Punkte zum Wechseln). Ohne „text“ steht nur das Foto da – nichts ankündigen.",
       "untertitel": "Die heiligen Gefäße von St. Bonifatius",
       "ansicht": "krypta",
       "_ansicht": "„vitrinen“ (Werner 2026-12-23) = alle Stücke zugleich in gläsernen Vitrinen, Antippen zeigt Fotos und ganzen Text. „reihe“ = Franks Fassung (Startseite, ein Stück groß, Auswahlreihe unten).",

@@ -12,8 +12,8 @@ const fotos = (o: any): string[] => (o.fotos || (o.foto ? [o.foto] : [])).map(fr
 // Bühne 1600 × 900: x/y = Fußpunkt des Ständers, s = Größe. Mitte = die drei wertvollsten Stücke.
 const MITTE: Record<string, { x: number; y: number; s: number }> = {
   'bonifatius-reliquiar': { x: 556, y: 872, s: 1.1 },
-  'kelch-beuron-1935': { x: 800, y: 884, s: 1.26 },
-  festtagsmonstranz: { x: 1044, y: 872, s: 1.1 },
+  festtagsmonstranz: { x: 800, y: 884, s: 1.26 },   // Mitte (Werner 24.12.2026)
+  'kelch-beuron-1935': { x: 1044, y: 872, s: 1.1 },
 };
 const PLAETZE = [
   // vorne links und rechts
@@ -28,7 +28,7 @@ const stuecke = sk.objekte.map((o: any, i: number) => {
   const mitte = MITTE[o.id];
   return { ...o, i, mitte: !!mitte, platz: mitte ?? PLAETZE[frei_nr++ % PLAETZE.length], bilder: fotos(o) };
 });
-// Reihenfolge für Tastatur und Handy: erst die drei Hauptstücke (Reliquiar, Kelch, Monstranz), dann der Rest
+// Reihenfolge für Tastatur und Handy: erst die drei Hauptstücke (Reliquiar, Monstranz, Kelch), dann der Rest
 const haupt = Object.keys(MITTE);
 const sortiert = [...stuecke].sort((a, b) => (a.mitte ? haupt.indexOf(a.id) : 99) - (b.mitte ? haupt.indexOf(b.id) : 99));
 
@@ -147,7 +147,7 @@ const daten = JSON.stringify({
       if (nr >= 0) { ausloeser = kr.querySelector(`.astro-kr-v[data-nr="${nr}"]`); zeigeStueck(nr); }
       else document.getElementById('astro-kr-zurueck')!.focus({ preventScroll: true });
     });
-    kr.addEventListener('close', () => { zumRaum(); });
+    kr.addEventListener('close', () => { zumRaum(); kr.classList.remove('astro-kr-flug', 'astro-kr-flug-ende'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kr.open) { e.preventDefault(); zurueck(); } });
     document.getElementById('astro-kr-zurueck')!.addEventListener('click', zurueck);
     kr.querySelectorAll<HTMLButtonElement>('.astro-kr-v').forEach((v) => v.addEventListener('click', () => { ausloeser = v; zeigeStueck(Number(v.dataset.nr)); }));
@@ -166,6 +166,10 @@ const daten = JSON.stringify({
   .astro-kr[open] { animation: astro-kr-auf 1.1s ease-out; }
   .astro-kr[open] .astro-kr-kulisse, .astro-kr[open] .astro-kr-raum { animation: astro-kr-hinein 1.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .astro-kr-geht { opacity: 0; transition: opacity 0.45s; }
+  /* Ankunft im Flug durch die Tür (src/lib/rundgang-schatztuer.ts): eigene Bewegung statt Einblenden */
+  .astro-kr.astro-kr-flug, .astro-kr.astro-kr-flug .astro-kr-kulisse, .astro-kr.astro-kr-flug .astro-kr-raum { animation: none; }
+  .astro-kr-flug .astro-kr-zurueck { opacity: 0; }
+  .astro-kr-flug-ende .astro-kr-zurueck { opacity: 1; transition: opacity 0.5s; }
   @keyframes astro-kr-auf { from { opacity: 0; } }
   @keyframes astro-kr-hinein { from { transform: scale(0.9); } }
 
