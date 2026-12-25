@@ -16,8 +16,8 @@ const WEIHNACHTEN = true;
 const TITEL = WEIHNACHTEN
   ? ['Sankt Bonifatius wünscht Ihnen ein gesegnetes Weihnachtsfest!']
   : ['Mitten in Frankfurt.', 'Mitten im Leben.', 'Mitten im Glauben.'];
-const weihnachtsLasche = { id: 'wn', name: 'Weihnachten', img: 'hero-weihnachten', mobil: 'hero-weihnachten-mobil', w: 1600, h: 1200,
-  fest: true, alt: 'Altarraum von St. Bonifatius an Weihnachten: zwei Christbäume mit Lichtern und Strohsternen neben Altar und Kreuz, dahinter die rot angestrahlte Wand' };
+const weihnachtsLasche = { id: 'wn', name: 'Weihnachten', img: 'hero-weihnachten-2026-licht', mobil: 'hero-weihnachten-2026-licht-mobil', w: 1600, h: 950,
+  fest: true, alt: 'Altarraum von St. Bonifatius an Weihnachten: zwei hohe Christbäume mit Lichtern neben Hochaltar und Kreuz, die Wände blau und violett angestrahlt' };
 const orte = [
   ...(WEIHNACHTEN ? [weihnachtsLasche] : []),
   { id: 'bo', name: 'St. Bonifatius', img: 'hero-pfarrkirche', w: 1600, h: 1066,
@@ -35,7 +35,7 @@ const orte = [
       <picture class={`astro-hn__pic astro-hn__pic--${o.fest ? 'fest' : o.id}${i === 0 ? ' is-on' : ''}`} data-ort={o.id}>
         <source media="(max-width:860px)" srcset={`${IMG}${o.mobil || o.img + '-800'}.webp`} type="image/webp" />
         <img src={`${IMG}${o.img}-1600.webp`} width={o.w} height={o.h} alt={i === 0 ? o.alt : ''} data-alt={o.alt}
-          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding="async" />
+          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} decoding={i === 0 ? 'sync' : 'async'} />
       </picture>
     ))}
   </div>
@@ -137,26 +137,25 @@ const orte = [
   .astro-hn__orte button[aria-pressed="true"]{box-shadow:none;border-color:var(--hn-gold)}
 }
 
-/* WEIHNACHTEN: Foto (4:3), ohne Farbverstärkung. Desktop: ganzes Foto in voller Höhe rechts, linker
-   Rand läuft weich ins Dunkle aus → der Gruß steht links daneben, beide Christbäume bleiben sichtbar.
-   Foto vergrößert und nach unten geschoben (beginnt hinter der Nav): mehr Ewiges Licht, weniger
-   dunkler Altar; Foto selbst aufgehellt (Werner, 2026-12-23). */
+/* WEIHNACHTEN: Foto vom Heiligabend 2026 (Werner, 2026-12-25), Lichter der Christbäume aufgehellt. Desktop: Foto rechts,
+   linker Rand läuft weich ins Nachtblau aus → der Gruß steht links, beide Christbäume bleiben sichtbar. */
+.astro-hn--fest[data-ort="wn"]{background:#0c0730}
 .astro-hn__pic--fest img{filter:none;object-position:50% 70%}
 .astro-hn--fest .astro-hn__txt{max-width:min(560px,42vw)}
 .astro-hn--fest h1{margin-bottom:0}
 @media (min-width:861px){
-  .astro-hn__pic--fest img{width:auto;height:116%;max-width:none;inset:40px -30px auto auto;
+  .astro-hn__pic--fest img{width:clamp(1040px,76vw,1200px);height:auto;max-width:none;inset:auto -6.5vw 0 auto;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
 }
 .astro-hn--fest[data-ort="wn"]::after{background:
-  linear-gradient(90deg,rgba(20,10,2,.62) 0%,rgba(20,10,2,.50) 34%,rgba(20,10,2,0) 50%)}
+  linear-gradient(90deg,rgba(10,5,40,.62) 0%,rgba(10,5,40,.45) 30%,rgba(10,5,40,0) 42%)}
 .astro-hn--fest h1 .astro-hn__dk{display:none}
 @media (max-width:860px){
   .astro-hn--fest{height:410px}
-  .astro-hn__pic--fest img{inset:60px 0 auto 0;height:380px;object-position:52% 10%}
+  .astro-hn__pic--fest img{inset:28px 0 auto 0;height:345px;object-position:50% 40%}
   .astro-hn--fest .astro-hn__txt{max-width:none}
   .astro-hn--fest h1{font-size:26px}
-  .astro-hn--fest[data-ort="wn"]::after{background:linear-gradient(0deg,rgba(20,10,2,.84) 0%,rgba(20,10,2,.66) 37%,rgba(20,10,2,0) 60%)}
+  .astro-hn--fest[data-ort="wn"]::after{background:linear-gradient(0deg,rgba(10,5,40,.94) 0%,rgba(10,5,40,.72) 37%,rgba(10,5,40,0) 60%)}
   /* Fünf statt vier Laschen: kompakter, damit sie in einer Reihe bleiben. Höhe 36 px bleibt. */
   .astro-hn--fest .astro-hn__orte{gap:2px;padding-left:2px}
   .astro-hn--fest .astro-hn__orte button{font-size:11px;padding:6px 5px;letter-spacing:0}
